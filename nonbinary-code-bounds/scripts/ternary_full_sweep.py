@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Task A (C86D9-20261214-02): Full Sweep of Ternary Codes A_3(n, d) for n in [8, 16], d in {3, 4, 5, 6, 7}
+Full Sweep of Ternary Codes A_3(n, d) for n in [8, 16], d in {3, 4, 5, 6, 7}
 with:
   - Upgraded C99 pricer (greedy + 1-vector basis-swap + single-coordinate mutation hill-climbing)
   - Cascading shortening capacity U_s propagation along ascending n for each d
@@ -24,7 +24,8 @@ from scipy.optimize import linprog
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
 
 # Load upgraded C99 ternary subspace pricer
-_LIB_PATH = Path("/workspace/llmwork/bpcp-codes-202612/c_pricer/libternary_pricer.so")
+_BASE_DIR = Path(__file__).resolve().parent.parent
+_LIB_PATH = _BASE_DIR / "c_pricer" / "libternary_pricer.so"
 _LIB = ctypes.CDLL(str(_LIB_PATH))
 _LIB.price_f3_subspace.argtypes = [
     ctypes.c_int,
@@ -931,7 +932,7 @@ def sweep_one_distance(d: int) -> dict:
 
 def main():
     t0 = time.time()
-    out_dir = Path("/workspace/llmwork/bpcp-codes-202612/certificates")
+    out_dir = Path(__file__).resolve().parent.parent / "certificates"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     all_rows = []

@@ -1,10 +1,11 @@
 cff-version: 1.2.0
 message: "If you use this software, certificates, or formal proofs, please cite this work as below."
 type: software
-title: "Wreath-Equivariant Multiplier Lifting, Explicit Periodic T-Matrices of Prime Order 271, and Cyclotomic Obstructions"
+title: "Wreath-Equivariant Multiplier Lifting and Spectral Parity Dichotomy for Prime-Order T-Matrices and Cyclotomic Hadamard Designs"
 authors:
   - family-names: "Gui"
     given-names: "Lin"
+    affiliation: "Independent Researcher"
     email: "guileen@gmail.com"
 date-released: "2026-12-14"
 repository-code: "https://github.com/guileen/formal-math/tree/main/hadamard-wreath-t271"
@@ -19,9 +20,10 @@ keywords:
   - "Lean 4"
 preferred-citation:
   type: article
-  title: "Wreath-Equivariant Multiplier Lifting, Explicit Periodic T-Matrices of Prime Order 271, and Cyclotomic Obstructions"
+  title: "Wreath-Equivariant Multiplier Lifting and Spectral Parity Dichotomy for Prime-Order T-Matrices and Cyclotomic Hadamard Designs"
   authors:
     - family-names: "Gui"
       given-names: "Lin"
+      affiliation: "Independent Researcher"
       email: "guileen@gmail.com"
   year: 2026

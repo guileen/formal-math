@@ -18,7 +18,10 @@
   colorlinks=true,
   linkcolor=blue!60!black,
   citecolor=green!45!black,
-  urlcolor=blue!65!black
+  urlcolor=blue!65!black,
+  pdftitle={Wreath-Equivariant Multiplier Lifting and Spectral Parity Dichotomy for Prime-Order T-Matrices and Cyclotomic Hadamard Designs},
+  pdfauthor={Lin Gui},
+  pdfkeywords={Circulant T-matrices, Hadamard matrices, wreath-equivariant multiplier lifting, Gaussian periods, spectral parity dichotomy, Butson Hadamard matrices, skew-Hadamard matrices, Lean 4}
 }
 
 \newtheorem{theorem}{Theorem}[section]
@@ -97,7 +100,7 @@ The present work contributes both a general algebraic-spectral theory and zero-c
 \end{enumerate}
 
 % ============================================================================
-\section{Preliminaries: Circulant $T$-Matrices, Monomial Actions, and Gaussian Periods}
+\section{Preliminaries: Circulant \texorpdfstring{$T$}{T}-Matrices, Monomial Actions, and Gaussian Periods}
 \label{sec:prelim}
 % ============================================================================
 
@@ -145,7 +148,7 @@ Because $\rho(u)$ preserves $0$, the normalization $T_1(0) = 1$ requires $\rho(U
 \label{sec:theory}
 % ============================================================================
 
-\subsection{The $U_{3m}/U_m$ Wreath Ansatz and Quadratic Golden Series}
+\subsection{The \texorpdfstring{$U_{3m}/U_m$}{U\_3m/U\_m} Wreath Ansatz and Quadratic Golden Series}
 
 Suppose $3m \mid (t-1)$, let $g$ be a primitive root modulo $t$, set $n_{\mathrm{cos}} = (t-1)/(3m)$, let $h = g^{n_{\mathrm{cos}}} \bmod t$ generate $U_{3m} \le \F_t^*$ of order $3m$, and let $u_{\mathrm{sub}} = h^3 = g^{3n_{\mathrm{cos}}} \bmod t$ generate the index-$3$ subgroup $U_m \le U_{3m}$. Define $\rho: U_{3m} \to S_3 \subset B_4$ by $\rho(h) = (2\;3\;4)$ (fixing block~$1$, kernel $U_m$). Under~\eqref{eq:monomial}, each of the $n_{\mathrm{cos}}$ cosets $C_j = g^j U_{3m}$ ($0 \le j < n_{\mathrm{cos}}$) decomposes into three $U_m$-subcosets $C_{j,c} = g^j h^c U_m$ ($c \in \{0,1,2\}$) and admits exactly $8$ valid wreath states:
 \begin{itemize}[leftmargin=1.5em]
@@ -228,7 +231,7 @@ Attempting to break pure $U_9$-invariance down to $U_3$-invariance on only a sin
 \end{proposition}
 
 % ============================================================================
-\section{Explicit Classifications, Zero-Collision $T(271)$, and Exhaustive Exclusions}
+\section{Explicit Classifications, Zero-Collision \texorpdfstring{$T(271)$}{T(271)}, and Exhaustive Exclusions}
 \label{sec:results}
 % ============================================================================
 
@@ -250,7 +253,7 @@ For a prime $t$ and odd $m$ with $U_{3m}/U_m$ wreath structure, write $n_{\mathr
 Because $\F_t$ is a prime field, $\Aut(\Z_t, +) = \F_t^*$ acts on the coset space $\F_t^*/U_{3m} \cong \Z_{n_{\mathrm{cos}}}$ purely by cyclic translations $j \mapsto j + s \pmod{n_{\mathrm{cos}}}$ (order $n_{\mathrm{cos}}$; note $-1 \in C_{n_{\mathrm{cos}}/2}$ for odd $m$ is already a translation). Multiplicative automorphisms $j \mapsto \alpha j \pmod{n_{\mathrm{cos}}}$ ($\alpha \in \Z_{n_{\mathrm{cos}}}^*$) correspond to non-additive exponentiation $x \mapsto x^\alpha$ on $\F_t^*$ and do \emph{not} preserve Fourier power spectra $|\widehat{T}_1(a)|^2$. Accordingly, our exhaustive DFS proofs quotient strictly by $\Z_{n_{\mathrm{cos}}}$ (never by $\Aut(\Z_{n_{\mathrm{cos}}})$), guaranteeing $100\%$ mathematical soundness of all exclusion counts.
 \end{remark}
 
-\subsection{Complete Classification of $T(127)$ in $U_9/U_3$}
+\subsection{Complete Classification of \texorpdfstring{$T(127)$}{T(127)} in \texorpdfstring{$U_9/U_3$}{U\_9/U\_3}}
 
 With exact precomputed Gaussian periods $\eta_{f,j,c}$ (eliminating index-wrap $h$-twist approximations when $\gcd(n_{\mathrm{cos}}, 3m) > 1$), exhaustive DFS for $t = 127$ ($g = 3$, $h = 3^{14} \equiv 22 \pmod{127}$, $u_{\mathrm{sub}} = 3^{42} \equiv 107 \pmod{127}$, $n_{\mathrm{cos}} = 14$, $n_{\mathrm{freq}} = 7$, $r = (10,3,3,3)$) visits all $3{,}230$ $\Z_{14}$-canonical $T_1$ survivors ($360.76 \times 10^6$ DFS nodes in $7.09\text{ s}$) and classifies \textbf{exactly $1{,}508$ canonical $U_9/U_3$ solutions}, each verified on the unreduced $127 \times 127$ matrices. An explicit representative witness ($p_+ = 4, p_- = 3, k_w = 7$, $T_1(0) = +1$) is given by:
 \begin{align*}
@@ -261,7 +264,7 @@ With exact precomputed Gaussian periods $\eta_{f,j,c}$ (eliminating index-wrap $
 \end{align*}
 This completely classifies the $U_9/U_3$ wreath space of $T(127)$, complementing Kolpakov's single finite-field Butson scalar-restriction instance~\cite{Kolpakov2611a}.
 
-\subsection{World-Record Zero-Collision Explicit Construction of $T(271)$}
+\subsection{World-Record Zero-Collision Explicit Construction of \texorpdfstring{$T(271)$}{T(271)}}
 \label{sec:t271}
 
 The prime $t = 271 = t_-(5) = 12\cdot 5^2 - 6\cdot 5 + 1$ had no previously known $T$-matrix in any literature or preprint. For $g = 6$, $n_{\mathrm{cos}} = 18$, $h = 6^{18} \equiv 90 \pmod{271}$ (order $15$), and $u_{\mathrm{sub}} = 6^{54} \equiv 10 \pmod{271}$ (order $5$), the $U_{15}/U_5$ wreath lift resolves $271 = (-14)^2 + 3\cdot 5^2$ ($d_1 = -1$, $d_2 = +1$).
@@ -286,7 +289,7 @@ satisfies $\sum_{k=1}^4 |T_k(x)| = 1$ for all $x \in \Z_{271}$, $\sum_{k=1}^4 T_
 This witness was discovered in $8.49\text{ s}$ ($937.5 \times 10^6$ incremental-spectrum SA steps); furthermore, our bottleneck-first exact DFS (\texttt{t331\_exact\_snipe.c}) independently discovers a second $T(271)$ witness in the $p_1 = 5, k_w = 7$ branch in just $0.456\text{ s}$ ($9.016 \times 10^6$ DFS nodes over $9{,}407$ surviving canonical $T_1$). Verification is established by three independent mechanisms: (i)~standalone $64$-bit integer full-matrix checker \texttt{verify\_t271\_witness.c} verifying all $271^2$ and $1084^2$ inner products; (ii)~independent Python verification of all $270$ $T$-PAFs and Goethals--Seidel PAFs; and (iii)~Bare Lean~4.36.0 kernel theorem \texttt{t271\_witness\_complete} checking disjoint support, row sums, $h=90$ wreath equivariance, and $\sum_{k=1}^4 \PAF(T_k)(s) = 0$ for all $1 \le s \le 270$.
 \end{proof}
 
-\subsection{Comparative Sweep: $T(193)$ Exhaustive Exclusion and Odd-$m$ Parity Descent}
+\subsection{Comparative Sweep: \texorpdfstring{$T(193)$}{T(193)} Exhaustive Exclusion and Odd-\texorpdfstring{$m$}{m} Parity Descent}
 
 Table~\ref{tab:sweep} summarizes our full multi-prime wreath sweep across $t \in \{19, 127, 193, 271, 331, 397\}$, providing striking empirical confirmation of Theorem~\ref{thm:parity}.
 
@@ -327,7 +330,7 @@ In $U_{12}/U_4$ ($m=4$ even, $n_{\mathrm{cos}} = n_{\mathrm{freq}} = 16$), all $
 
 Crucially, descending from even $m$ to an odd divisor of $m$ immediately relaxes the real-period rigidity: for $t = 397$, descending from $U_{18}/U_6$ ($m=6$ even, $\mathrm{NFREQ}=22$, $\mathrm{NCOS}=22$) to $U_9/U_3$ ($m=3$ odd, $\mathrm{NFREQ}=22$, $\mathrm{NCOS}=44$) drops the spectral $\ell_\infty$ gap from $121.38$ to $46.12$; similarly, descending $T(193)$ from $U_{12}/U_4$ to $U_3/U_1$ drops the gap from $38.95$ to $31.82$.
 
-\subsection{Precision Census and Exact Exclusion Branches for Twin Prime $T(331)$}
+\subsection{Precision Census and Exact Exclusion Branches for Twin Prime \texorpdfstring{$T(331)$}{T(331)}}
 \label{sec:t331}
 
 For the twin golden-series prime $t = 331 = t_+(5)$ ($g = 3$, $h = 3^{22} \equiv 203 \pmod{331}$, $u_{\mathrm{sub}} = 3^{66} \equiv 64 \pmod{331}$, $n_{\mathrm{cos}} = 22$, $n_{\mathrm{freq}} = 11$, $r = (16,5,5,5)$, $p_+ = p_1 + 1$, $p_- = p_1$, $k_w = 21 - 2p_1$), we executed our full three-stage solver \texttt{t331\_exact\_snipe.c} on $16$ CPU threads ($642.23\text{ s}$ combined wall time, after validating the positive control $T(271)$ at $p_1 = 5, k_w = 7$ in $0.456\text{ s}$).
@@ -370,7 +373,7 @@ Stage~1 completed the exact $\Z_{22}$-canonical $T_1$ census across all $p_1 \in
 \end{proof}
 
 % ============================================================================
-\section{Infinite Hadamard Families $\mathcal{F}_{271} \cup \mathcal{G}_{271}$ and 19-Construction Audit}
+\section{Infinite Hadamard Families \texorpdfstring{$\mathcal{F}_{271} \cup \mathcal{G}_{271}$}{F\_271 U G\_271} and 19-Construction Audit}
 \label{sec:hadamard}
 % ============================================================================
 
@@ -431,13 +434,13 @@ After removing all $18$ collisions, exactly \textbf{$32$ semiprime orders $N = 4
 \end{table}
 
 % ============================================================================
-\section{Companion Cyclotomic Obstructions: Skew-$356$ and Butson $\BH(2p,6)$}
+\section{Companion Cyclotomic Obstructions: Skew-\texorpdfstring{$356$}{356} and Butson \texorpdfstring{$\BH(2p,6)$}{BH(2p,6)}}
 \label{sec:companion}
 % ============================================================================
 
 The same interplay between norm-lattice congruences, cyclotomic Galois parity, and subgroup descent governs two adjacent open frontiers from~\cite{Egan2026,CzifraMatolcsiSzollosi2026}.
 
-\subsection{Triple Algebraic Blockade on Symmetric Skew-Hadamard $n = 356 = 4 \cdot 89$}
+\subsection{Triple Algebraic Blockade on Symmetric Skew-Hadamard \texorpdfstring{$n = 356 = 4 \cdot 89$}{n = 356 = 4 * 89}}
 
 \begin{theorem}[Skew-$356$ Triple Algebraic Blockade]
 \label{thm:skew356}
@@ -456,7 +459,7 @@ For Skew-Hadamard order $n = 356 = 4 \cdot 89$:
 
 This triple blockade explains why \texttt{vxvware}~\cite{Vxvware2026} needed a non-symmetric construction for Skew-$356$, and matches our $5.49 \times 10^9$-step $U_{11}$-skew $A$ + $U_2$-even $(B,C,D)$ probe (minimum PAF $\ell_\infty = 12$, $\ell_2 = 2240$).
 
-\subsection{Butson Hadamard $\BH(46,6)$, $\BH(86,6)$, and $\BH(94,6)$}
+\subsection{Butson Hadamard \texorpdfstring{$\BH(46,6)$}{BH(46,6)}, \texorpdfstring{$\BH(86,6)$}{BH(86,6)}, and \texorpdfstring{$\BH(94,6)$}{BH(94,6)}}
 
 Recall that a Butson Hadamard matrix $\BH(n, 6)$ has entries in $\langle \zeta_6 \rangle \subset \Z[\zeta_6]$ ($\zeta_6 = e^{i\pi/3}$, $\zeta_6^2 - \zeta_6 + 1 = 0$) with Eisenstein norm $\Norm(a + b\zeta_6) = a^2 + ab + b^2$.
 

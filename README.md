@@ -20,8 +20,8 @@ Repository: [`https://github.com/guileen/formal-math`](https://github.com/guilee
 Every result published in this monorepo adheres to three strict standards:
 
 1. **Exact Integer / Rational Certification:** Floating-point solvers and heuristic searches are treated strictly as untrusted oracles. Every refutation or construction is exported as an exact integer or rational certificate and independently re-verified from scratch (pure Python `fractions.Fraction` or standalone 64-bit integer C99 verifiers).
-2. **Zero-Mathlib Bare Lean 4.36.0 Kernel Checking:** All headline theorems and algebraic obstruction lemmas compile directly with stock `/usr/local/bin/lean` (**no Mathlib**, **zero `sorryAx`**, **zero custom axioms**, **zero warnings**).
-3. **One-Command CPU-Only Reproducibility:** Full third-party verification requires only stock Lean 4.36.0+, Python 3 standard library, and `gcc` (C99), running cleanly on CPU with `< 2 GiB` RAM.
+2. **Zero-Mathlib Bare Lean 4.36.0 Kernel Checking:** All headline theorems and algebraic obstruction lemmas compile directly with stock `lean` (**no Mathlib**, **zero `sorryAx`**, **zero custom axioms**, **zero warnings**).
+3. **One-Command CPU-Only Reproducibility:** Full third-party verification requires only stock Lean 4.36.0 (pinned via `lean-toolchain`), Python 3 standard library, and `gcc` (C99), running cleanly on CPU with `< 2 GiB` RAM.
 
 ---
 

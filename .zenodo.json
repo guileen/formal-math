@@ -1,0 +1,24 @@
+{
+  "title": "formal-math: Machine-Checked Combinatorial Bounds, Algebraic Obstructions, Explicit Frontier Constructions, and Bare Lean 4.36.0 Formalizations",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Gui, Lin",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "description": "<p>Machine-checked combinatorial bounds, algebraic obstructions, explicit frontier constructions, and zero-Mathlib Bare Lean 4.36.0 formalizations.</p><ul><li><strong>nonbinary-code-bounds:</strong> 31 Bare Lean 4.36.0-verified upper-bound improvements over Brouwer's ternary (8), quaternary (13), and quinary (10) code tables via the Galois-Orbit AM-GM Cyclotomic Norm Theorem, half-dimension F2-subgroup averaging, and exact rational Farkas certificates.</li><li><strong>hadamard-wreath-t271:</strong> Wreath-equivariant multiplier lifting and spectral parity dichotomy delivering the first explicit zero-collision T(271) and H(1084), 32 strictly first-closed Hadamard orders audited against all 19 constructions of Egan et al. (2026), 1,508 classified canonical T(127) witnesses, exhaustive exclusions for T(193) and T(331), Skew-356 triple algebraic blockade, and Butson Hadamard results including BH(46,6) and the BH(86,6) Character-Twist Norm-85 Theorem.</li></ul>",
+  "keywords": [
+    "non-binary codes",
+    "Delsarte linear programming",
+    "cyclotomic norms",
+    "Farkas certificates",
+    "circulant T-matrices",
+    "Hadamard matrices",
+    "Butson Hadamard matrices",
+    "skew-Hadamard matrices",
+    "Lean 4"
+  ]
+}

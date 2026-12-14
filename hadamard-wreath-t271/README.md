@@ -1,6 +1,6 @@
 # `hadamard-wreath-t271`
 
-**Wreath-Equivariant Multiplier Lifting, Explicit Periodic $T$-Matrices of Prime Order 271, and Cyclotomic Obstructions**
+**Wreath-Equivariant Multiplier Lifting and Spectral Parity Dichotomy for Prime-Order $T$-Matrices and Cyclotomic Hadamard Designs**
 
 Part of [`guileen/formal-math`](https://github.com/guileen/formal-math/tree/main/hadamard-wreath-t271). This subproject provides zero-dependency C99 verifiers and solvers, JSON proof certificates, a Python 19-construction Hadamard order auditor, a standalone Bare Lean 4.36.0 formalization (`lean/wreath_paper_master.lean` with zero Mathlib dependencies, zero `sorryAx`, and zero custom axioms), and the LaTeX manuscript (`paper/wreath_lifting_t271_hadamard.tex` / `.pdf`).
 
@@ -133,7 +133,7 @@ See [`CITATION.cff`](CITATION.cff), or cite in BibTeX as:
 ```bibtex
 @misc{gui2026wreath,
   author       = {Lin Gui},
-  title        = {Wreath-Equivariant Multiplier Lifting, Explicit Periodic {$T$}-Matrices of Prime Order 271, and Cyclotomic Obstructions},
+  title        = {Wreath-Equivariant Multiplier Lifting and Spectral Parity Dichotomy for Prime-Order {$T$}-Matrices and Cyclotomic Hadamard Designs},
   year         = {2026},
   howpublished = {GitHub repository \texttt{guileen/formal-math/hadamard-wreath-t271}},
   url          = {https://github.com/guileen/formal-math/tree/main/hadamard-wreath-t271},

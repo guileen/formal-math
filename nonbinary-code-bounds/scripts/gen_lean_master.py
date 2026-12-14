@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """
-Task C (C86D9-20261214-02): Generate Bare Lean 4.36.0 Zero-Axiom Master Verification
-  /workspace/llmwork/bpcp-codes-202612/lean/qary_farkas_master.lean
+Generate Bare Lean 4.36.0 Zero-Axiom Master Verification
+  lean/qary_farkas_master.lean
 
 Covers:
   1. Algebraic Norm Obstruction Lemmas (proved purely in Bare Lean 4, zero Mathlib, zero Classical.choice):
      - Eisenstein Z[zeta_3] norm identity, non-negativity, and 3 !| M => N == 1 (mod 3) & N >= 1
      - Explicit disproof of 3 | M => 9 | |S_a|^2 via (n0, n1, n2) = (2, 1, 0)
      - Quaternary odd-M parity norm bound: 2 !| S => S^2 == 1 (mod 4) & S^2 >= 1
-  2. Exact combinatorial definitions choose, krawtchouk3, krawtchouk4 verified by Lean kernel `decide`.
-  3. Exact Homogeneous Rational Farkas Refutation Theorems for ALL 21 record-breaking bounds
-     (all 8 ternary records + all 13 quaternary records from Task A & Task B).
+     - Quintic Z[zeta_5] cyclotomic norm mod-5 identity, Galois-orbit AM-GM bound, and 1-D orbit floor
+  2. Exact combinatorial definitions choose, krawtchouk3, krawtchouk4, krawtchouk5 verified by Lean kernel `decide`.
+  3. Exact Homogeneous Rational Farkas Refutation Theorems for ALL 31 record-breaking bounds
+     (8 ternary + 13 quaternary + 10 quinary records).
 """
 import json
 import math
@@ -227,7 +228,7 @@ def generate_master_lean():
     lines.append("""/-
   ===============================================================================
   Bare Lean 4.36.0 Master Zero-Axiom Formal Verification (q = 3, 4, 5 Non-Binary Codes)
-  Campaigns C86D9-20261214-02 & C86D9-20261214-04 — All 31 Record-Breaking Upper Bounds
+  Author: Lin Gui (guileen@gmail.com) — All 31 Record-Breaking Upper Bounds
   vs. Brouwer's Published Tables (8 Ternary + 13 Quaternary + 10 Quinary)
   ===============================================================================
 

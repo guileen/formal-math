@@ -17,7 +17,10 @@
   colorlinks=true,
   linkcolor=blue!60!black,
   citecolor=green!45!black,
-  urlcolor=blue!60!black
+  urlcolor=blue!60!black,
+  pdftitle={Integer Projections, Galois-Orbit Cyclotomic Norm Obstructions, and Lean-Verified Upper Bounds for Non-Binary Codes},
+  pdfauthor={Lin Gui},
+  pdfkeywords={Non-binary error-correcting codes, Delsarte linear programming, subspace integer projections, cyclotomic norms, Galois orbits, Farkas certificates, Lean 4}
 }
 
 \newtheorem{theorem}{Theorem}[section]
@@ -56,9 +59,13 @@ We extend the subspace integer-projection cutting-plane framework of Tseng and Y
 For any prime $p$ and any code $C\subseteq \F_p^n$ of cardinality $M$ with $p\nmid M$, character sums $S_a=\sum_{c\in C}\zeta_p^{\langle a,c\rangle}$ lie in $\Z[\zeta_p]$. Although pointwise $|S_a|^2\ge 1$ fails for $p\ge 5$ (for instance, $|1+\zeta_5^2|^2 = (3-\sqrt{5})/2 \approx 0.382 < 1$), we prove the \textbf{Galois-Orbit AM--GM Cyclotomic Norm Theorem}: each Hamming-weight-preserving Galois orbit $\{S_{ca} : c\in\F_p^\times\}$ has rational integer field norm $N_{\Q(\zeta_p)/\Q}(S_a)\equiv M^{p-1}\equiv 1\pmod{p}$ with $|N_{\Q(\zeta_p)/\Q}(S_a)|\ge 1$, so AM--GM implies $\sum_{c\in\F_p^\times}|S_{ca}|^2 \ge p-1$ and hence the universal dual-energy floor $Y_k \ge (p-1)^k\binom{n}{k}$ for every weight $k\in\{1,\dots,n\}$. Moreover, identifying $\{ca:c\in\F_p\}$ as a $1$-dimensional subspace sharpens the orbit floor to $Y_k \ge \rho_p(M)(p-1)^{k-1}\binom{n}{k}$, yielding a $1.5\times$ lift when $p=5$ and $M\equiv\pm 2\pmod{5}$. For $q=3$, we also prove the exact sharpness boundary at $3\mid M$: $(2,1,0)$ has $|S_a|^2=3\notin 9\Z$, and $18\mid\rho_t^{(3)}(M)$.
 For quaternary codes ($G=(\Z_2^2)^n$), transitivity of $\GL(2,\F_2)^n\rtimes S_n$ on every Hamming sphere extends cell-integrality cuts to arbitrary additive $\F_2$-subgroups of order $2^m$ (including odd half-dimensions $m$) alongside the odd-$M$ parity floor $Y_k\ge 3^k\binom{n}{k}$.
 
-Coupled with compiled C99 basis-swap subspace pricers, cascading shortening-capacity cuts, residue-aware non-monotonic search, and scale-normalized exact rational Farkas certification, our pure-CPU sweep improves \textbf{31 entries} across Andries Brouwer's published non-binary tables in under two minutes total: \textbf{8 ternary bounds} ($n\in[8,16],\,d\in\{3,4,5,6,7\}$, including $A_3(11,3)\le 6988$ driven by the shortened ternary Golay $[11,5,6]_3$ code and Eisenstein floor, and $A_3(15,3)\le 434676$), \textbf{13 quaternary bounds} ($n\in[6,12],\,d\in\{3,4,5\}$, including $A_4(9,3)\le 8983$ and $A_4(12,3)\le 416454$), and \textbf{10 quinary bounds} ($n\in[6,11],\,d\in\{3,4,5\}$, including $A_5(7,3)\le 2239$, $A_5(9,3)\le 43575$, $A_5(11,3)\le 1046139$ ($-38{,}914$), and $A_5(11,5)\le 43561$, which improves Gijswijt--Schrijver--Tanaka's Terwilliger-algebra SDP bound $44379$ by $-818$).
+Coupled with compiled C99 basis-swap subspace pricers, cascading shortening-capacity cuts, residue-aware non-monotonic search, and scale-normalized exact rational Farkas certification, our pure-CPU sweep improves \textbf{31 entries} across Andries Brouwer's published non-binary tables in under two minutes total: \textbf{8 ternary bounds} from the sweep over $n\in[8,16],\,d\in\{3,4,5,6,7\}$ (including $A_3(11,3)\le 6988$ driven by the shortened ternary Golay $[11,5,6]_3$ code and Eisenstein floor, and $A_3(15,3)\le 434676$), \textbf{13 quaternary bounds} from $n\in[6,12],\,d\in\{3,4,5\}$ (including $A_4(9,3)\le 8983$ and $A_4(12,3)\le 416454$), and \textbf{10 quinary bounds} from $n\in[6,11],\,d\in\{3,4,5\}$ (including $A_5(7,3)\le 2239$, $A_5(9,3)\le 43575$, $A_5(11,3)\le 1046139$ ($-38{,}914$), and $A_5(11,5)\le 43561$, which improves Gijswijt--Schrijver--Tanaka's Terwilliger-algebra SDP bound $44379$ by $-818$).
 All 31 Farkas refutations and 11 underlying algebraic norm lemmas are machine-checked in a single self-contained Bare Lean~4.36.0 file (\texttt{qary\_farkas\_master.lean}, 3{,}136 lines, compiling in $19.24\text{ s}$) with zero Mathlib, zero \texttt{sorryAx}, zero custom axioms, and zero \texttt{Classical.choice}. Complete code, certificates, and Lean proofs are archived at \url{https://github.com/guileen/formal-math/tree/main/nonbinary-code-bounds}.
 \end{abstract}
+
+\noindent\textbf{Keywords:} Non-binary codes; Delsarte linear programming; Subspace integer projections; Cyclotomic norms; Galois orbits; Farkas certificates; Lean~4 formal verification.
+
+\noindent\textbf{MSC 2020:} 94B65, 94B25, 05E30, 11R18, 68V20.
 
 \section{Introduction}
 
@@ -75,7 +82,7 @@ In this paper we resolve that program across $q\in\{3,4,5\}$ and establish three
 
 All scripts, C99 pricers, exact JSON certificates, and the Bare Lean~4 master file are publicly available at \url{https://github.com/guileen/formal-math/tree/main/nonbinary-code-bounds}.
 
-\section{Harmonic Analysis and $q$-ary Integer Projections}\label{sec:proj}
+\section{Harmonic Analysis and \texorpdfstring{$q$}{q}-ary Integer Projections}\label{sec:proj}
 
 Let $G$ be an elementary abelian group of order $q^n$: specifically $G=\F_p^n$ for prime $q=p\in\{3,5\}$, or $G=(\Z_2^2)^n\cong\F_4^n$ for $q=4$. Denote the $q$-ary Hamming weight by $\wt(x)=|\{j\in[n]:x_j\ne 0\}|$ and the weight-$k$ Hamming sphere by $\mathcal{S}_k=\{a\in G:\wt(a)=k\}$, of cardinality $|\mathcal{S}_k|=(q-1)^k\binom{n}{k}$.
 
@@ -223,7 +230,7 @@ Before running our full sweeps, we independently validated every identity above 
 
 To test feasibility at candidate cardinality $M$, we solve the Phase-1 LP minimizing maximum scaled violation $z\ge 0$ subject to $x_i\ge 0$, $\sum_{i=d}^n x_i=M-1$, Delsarte/norm-floor bounds~\eqref{eq:universal-floor}--\eqref{eq:sharp-1d}, shortening capacities~\eqref{eq:capacity}, and dual/primal subgroup cuts~\eqref{eq:dual-proj}--\eqref{eq:primal-proj}. Whenever $z^*=0$, we extract normalized dual weights $c_k=Y_k/((q-1)^k\binom{n}{k})$ and primal weights $p_j=x_j/((q-1)^j\binom{n}{j})$ and invoke alphabet-specific compiled C99 pricers (\texttt{gcc -O3 -march=native}) performing randomized greedy basis construction followed by 1-vector basis-swap and single-coordinate mutation hill-climbing over $\F_3^n$, $(\Z_2^2)^n$, and $\F_5^n$.
 
-For large parameters such as $A_3(15,3)$, $A_4(12,3)$, and $A_5(11,3)$, row norms reach $10^{15}$--$10^{18}$, causing raw dual marginals $u_j=-\lambda_j/\text{scale}_j$ to vanish below fixed rationalization cutoffs. Normalizing $u$ by $u_{\max}=\max_j u_j$ prior to continued-fraction rationalization (\texttt{Fraction.limit\_denominator}) with an exact IEEE-754 rational fallback resolves this completely. Every exported certificate is blindly re-verified from scratch by a standalone zero-dependency Python standard-library script (\texttt{scripts/verify\_all\_certs.py}, using \texttt{fractions.Fraction} exclusively), which independently reconstructs Krawtchouk polynomials, subspace spans, linear independence, and dual feasibility.
+For large parameters such as $A_3(15,3)$, $A_4(12,3)$, and $A_5(11,3)$, row norms reach $10^{15}$--$10^{18}$, causing raw dual marginals $u_j=-\lambda_j/\text{scale}_j$ to vanish below fixed rationalization cutoffs. Normalizing $u$ by $u_{\max}=\max_j u_j$ prior to continued-fraction rationalization (\texttt{Fraction.\allowbreak limit\_\allowbreak denominator}) with an exact IEEE-754 rational fallback resolves this completely. Every exported certificate is blindly re-verified from scratch by a standalone zero-dependency Python standard-library script (\texttt{scripts/\allowbreak verify\_\allowbreak all\_\allowbreak certs.py}, using \texttt{fractions.Fraction} exclusively), which independently reconstructs Krawtchouk polynomials, subspace spans, linear independence, and dual feasibility.
 
 \subsection{Optimal Linear Codes as Cutting Subspaces}
 
@@ -240,7 +247,7 @@ All sweeps ran on pure CPU (\texttt{CUDA\_VISIBLE\_DEVICES=""}, peak RAM $< 500\
 
 \begin{table}[htbp]
 \centering
-\caption{Ternary code upper bounds $A_3(n,d)$ strictly improving Brouwer's table~\cite{BrouwerTables} ($n\in[8,16],\,d\in\{3,4,5,6,7\}$). ``Self?'' marks zero-capacity self-contained proofs.}
+\caption{Ternary code upper bounds $A_3(n,d)$ strictly improving Brouwer's table~\cite{BrouwerTables} (from the sweep over $n\in[8,16],\,d\in\{3,4,5,6,7\}$). ``Self?'' marks zero-capacity self-contained proofs.}
 \label{tab:ternary}
 \small
 \setlength{\tabcolsep}{4.5pt}
@@ -256,7 +263,7 @@ $(14,3)$ & $153420$ & $153527.40$ & $153527$ & \textbf{153419} & $-108$ & $-108$
 $(15,3)$ & $434677$ & $434815.36$ & $434815$ & \textbf{434676} & $-139$ & $-139$ & 13 & Yes & \textbf{Golay} $[12,6,6]_3$, \texttt{coord\_int\_t9} \\
 $(10,4)$ & $888$    & $937.29$    & $891$    & \textbf{887}    & $-50$  & $-4$   & 7  & No  & \texttt{cap\_s3\_U33}, \texttt{coord\_int\_t5} \\
 $(12,5)$ & $1547$   & $1562.14$   & $1557$   & \textbf{1546}   & $-16$  & $-11$  & 8  & Yes & Eis.\ active ($k=4,5,11,12$) \\
-$(16,5)$ & $77195$  & $77217.92$  & $77217$  & \textbf{77194}  & $-23$  & $-23$  & 12 & Yes & \texttt{coord\_int\_t7}, \texttt{simplex4} \\
+$(16,5)$ & $77195$  & $77217.92$  & $77217$  & \textbf{77194}  & $-23$  & $-23$  & 12 & Yes & \texttt{coord\_int\_t7}, \texttt{simplex4\_rep2} \\
 \bottomrule
 \end{tabular}%
 }
@@ -264,7 +271,7 @@ $(16,5)$ & $77195$  & $77217.92$  & $77217$  & \textbf{77194}  & $-23$  & $-23$ 
 
 \begin{table}[htbp]
 \centering
-\caption{Quaternary code upper bounds $A_4(n,d)$ strictly improving Brouwer's table~\cite{BrouwerTables} ($n\in[6,12],\,d\in\{3,4,5\}$).}
+\caption{Quaternary code upper bounds $A_4(n,d)$ strictly improving Brouwer's table~\cite{BrouwerTables} (from the sweep over $n\in[6,12],\,d\in\{3,4,5\}$).}
 \label{tab:quaternary}
 \small
 \setlength{\tabcolsep}{4.5pt}
@@ -278,7 +285,7 @@ $(7,3)$  & $585$    & $614.40$    & $596$    & \textbf{584}    & $-30$   & $-12$
 $(8,3)$  & $2250$   & $2340.57$   & $2340$   & \textbf{2249}   & $-91$   & $-91$   & 6  & No  & \texttt{cap\_s1\_U584} (casc.) \\
 $(9,3)$  & $8984$   & $9362.29$   & $9344$   & \textbf{8983}   & $-379$  & $-361$  & 7  & No  & \texttt{cap\_s1\_U2249}, \textbf{Hexacode} \\
 $(10,3)$ & $30247$  & $30427.43$  & $30427$  & \textbf{30246}  & $-181$  & $-181$  & 8  & Yes & \textbf{Odd dec.}; \texttt{zerosum\_f4\_t5} \\
-$(11,3)$ & $108468$ & $109226.67$ & $109226$ & \textbf{108467} & $-759$  & $-759$  & 9  & Yes & \texttt{coord\_m8}, \texttt{c\_dual\_m5} \\
+$(11,3)$ & $108468$ & $109226.67$ & $109226$ & \textbf{108467} & $-759$  & $-759$  & 9  & Yes & \texttt{primal\_coord\_m8}, \texttt{c\_dual\_m5} \\
 $(12,3)$ & $416455$ & $419430.40$ & $419430$ & \textbf{416454} & $-2976$ & $-2976$ & 10 & Yes & \textbf{Hexacode}$\times 2$, \texttt{c\_dual\_m5}, \texttt{c\_dual\_m7} \\
 $(8,4)$  & $585$    & $614.40$    & $596$    & \textbf{584}    & $-30$   & $-12$   & 5  & Yes & \texttt{coord\_m8}, \texttt{c\_dual\_m5} \\
 $(9,4)$  & $2250$   & $2340.57$   & $2314$   & \textbf{2249}   & $-91$   & $-65$   & 6  & No  & \texttt{cap\_s1\_U584} (casc.) \\
@@ -293,7 +300,7 @@ $(12,5)$ & $20767$  & $20852.36$  & $20852$  & \textbf{20766}  & $-86$   & $-86$
 
 \begin{table}[htbp]
 \centering
-\caption{Quinary code upper bounds $A_5(n,d)$ strictly improving Brouwer's published 5-ary table~\cite{BrouwerTables} ($n\in[6,11],\,d\in\{3,4,5\}$). Nine of ten proofs are zero-capacity self-contained; $A_5(11,3)\le 1046139$ cascades solely from our own $A_5(10,3)\le 209887$.}
+\caption{Quinary code upper bounds $A_5(n,d)$ strictly improving Brouwer's published 5-ary table~\cite{BrouwerTables} (from the sweep over $n\in[6,11],\,d\in\{3,4,5\}$). Nine of ten proofs are zero-capacity self-contained; $A_5(11,3)\le 1046139$ cascades solely from our own $A_5(10,3)\le 209887$.}
 \label{tab:quinary}
 \small
 \setlength{\tabcolsep}{4.2pt}
@@ -325,11 +332,15 @@ To eliminate any possibility of floating-point error, Krawtchouk indexing bugs, 
 
 Non-negative rational distance distributions $x_i = X_i/S\in\Q_{\ge 0}$ are encoded homogeneously via integers $S>0$ and $X_i\ge 0$ with $\sum_{i=d}^n X_i=(M-1)S$. All Krawtchouk values (\texttt{krawtchouk3}, \texttt{krawtchouk4}, \texttt{krawtchouk5}), cell-integrality defects $\rho_N(M)$, norm floors $(q-1)^k\binom{n}{k}$, and shortening capacity right-hand sides are proved inside the Lean kernel by \texttt{decide}; compressed positive integer Farkas multipliers combine the hypotheses into a contradiction closed by \texttt{omega}. The algebraic part proves all ternary Eisenstein, quaternary parity, and quintic $\Z[\zeta_5]$ cyclotomic norm / Galois-orbit AM--GM theorems (\texttt{cyc5\_\allowbreak norm\_\allowbreak mod5\_\allowbreak eq}, \texttt{cyc5\_\allowbreak galois\_\allowbreak amgm\_\allowbreak eq}, \texttt{cyc5\_\allowbreak orbit\_\allowbreak sum\_\allowbreak eq\_\allowbreak sos}, \texttt{cyc5\_\allowbreak orbit\_\allowbreak sum\_\allowbreak ge\_\allowbreak rho5}, \texttt{cyc5\_\allowbreak galois\_\allowbreak orbit\_\allowbreak ge\_\allowbreak four}, and \texttt{cyc5\_\allowbreak pointwise\_\allowbreak lt\_\allowbreak one\_\allowbreak orbit\_\allowbreak ge\_\allowbreak four}) purely over \texttt{Int}.
 
-Compiling directly with \texttt{/usr/local/bin/lean lean/qary\_\allowbreak farkas\_\allowbreak master.lean} exits with code~$0$ and \textbf{zero warnings} in $19.24\text{ s}$ wall-clock time. Auditing all 42 theorems via \texttt{\#print axioms} confirms that \texttt{eisenstein\_\allowbreak mod3\_\allowbreak zero\_\allowbreak not\_\allowbreak div9} and \texttt{cyc5\_\allowbreak pointwise\_\allowbreak lt\_\allowbreak one\_\allowbreak orbit\_\allowbreak ge\_\allowbreak four} depend on \emph{zero axioms}, and the remaining 40 theorems depend solely on Lean's core constructive quotient axioms \texttt{[propext, Quot.sound]}, with \textbf{zero \texttt{sorryAx}}, \textbf{zero custom axioms}, and \textbf{zero \texttt{Classical.choice}}.
+Compiling directly with \texttt{lean lean/\allowbreak qary\_\allowbreak farkas\_\allowbreak master.lean} exits with code~$0$ and \textbf{zero warnings} in $19.24\text{ s}$ wall-clock time. Auditing all 42 theorems via \texttt{\#print axioms} confirms that \texttt{eisenstein\_\allowbreak mod3\_\allowbreak zero\_\allowbreak not\_\allowbreak div9} and \texttt{cyc5\_\allowbreak pointwise\_\allowbreak lt\_\allowbreak one\_\allowbreak orbit\_\allowbreak ge\_\allowbreak four} depend on \emph{zero axioms}, and the remaining 40 theorems depend solely on Lean's core constructive quotient axioms \texttt{[propext, Quot.sound]}, with \textbf{zero \texttt{sorryAx}}, \textbf{zero custom axioms}, and \textbf{zero \texttt{Classical.choice}}.
 
 \section{Conclusion}
 
 Subspace integer projections paired with the universal prime-$p$ Galois-Orbit AM--GM cyclotomic norm theorem and half-dimension $\F_2$-subgroups deliver 31 machine-checked improvements over Brouwer's published ternary, quaternary, and quinary tables in under two minutes of pure CPU time---even surpassing Terwilliger-algebra SDP bounds on $A_5(11,5)$. Future work includes extending to octary $(\Z_2^3)^n$ codes and $q=7$ cyclotomic orbits, and formalizing the group-averaging Poisson summation bridge itself inside Bare Lean~4.
+
+\subsection*{Statement of AI Use}
+
+Large language models and autonomous coding agents were used to assist with literature cross-checking, Python, C99, and Lean~4 code generation, and manuscript drafting. All mathematical statements, LP exclusions, exact rational Farkas certificates, and algebraic norm lemmas were independently verified through standalone zero-dependency Python \texttt{fractions.Fraction} verification and the Bare Lean~4.36.0 theorem prover without external axioms. The author takes full responsibility for all results and text in this work.
 
 \begin{thebibliography}{9}
 

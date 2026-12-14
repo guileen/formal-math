@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Task B (C86D9-20261214-02): Quaternary Codes A_4(n, d) over F_4^n = (Z_2^2)^n
+Quaternary Codes A_4(n, d) over F_4^n = (Z_2^2)^n
 Integer Projection (both F_4-subspaces of order 4^t and general F_2-subgroups of order 2^m)
 + Odd-M Parity Norm Floor (2 !| M => |S_a|^2 >= 1 => Y_k >= 3^k * C(n,k))
 + Shortening Capacity Inequalities + C99 Pricer + Exact Rational Farkas Certificates.
@@ -27,7 +27,8 @@ from scipy.optimize import linprog
 
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
 
-_LIB_PATH = Path("/workspace/llmwork/bpcp-codes-202612/c_pricer/libquaternary_pricer.so")
+_BASE_DIR = Path(__file__).resolve().parent.parent
+_LIB_PATH = _BASE_DIR / "c_pricer" / "libquaternary_pricer.so"
 _LIB = ctypes.CDLL(str(_LIB_PATH))
 _LIB.price_f4_subgroup.argtypes = [
     ctypes.c_int,
@@ -1024,7 +1025,7 @@ def sweep_quaternary_d(d: int) -> dict:
 
 def main():
     t0 = time.time()
-    out_dir = Path("/workspace/llmwork/bpcp-codes-202612/certificates")
+    out_dir = Path(__file__).resolve().parent.parent / "certificates"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     print("Step 1: Running exact n=3 quaternary Krawtchouk + odd-M + subgroup integrality verification...", flush=True)

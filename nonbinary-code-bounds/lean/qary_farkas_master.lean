@@ -1,7 +1,7 @@
 /-
   ===============================================================================
   Bare Lean 4.36.0 Master Zero-Axiom Formal Verification (q = 3, 4, 5 Non-Binary Codes)
-  Campaigns C86D9-20261214-02 & C86D9-20261214-04 — All 31 Record-Breaking Upper Bounds
+  Author: Lin Gui (guileen@gmail.com) — All 31 Record-Breaking Upper Bounds
   vs. Brouwer's Published Tables (8 Ternary + 13 Quaternary + 10 Quinary)
   ===============================================================================
 

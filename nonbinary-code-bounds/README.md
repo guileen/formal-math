@@ -46,7 +46,7 @@ Expected Lean audit: exit code `0`, **0 warnings**, **0 Mathlib**, **0 `sorryAx`
 | $(8,3)$ | $2250$ | $2340.57$ | $2340$ | **$2249$** | $-91$ | 6 | No (casc. $U_1=584$) | `cap_s1_U584`, `coord_m10` |
 | $(9,3)$ | $8984$ | $9362.29$ | $9344$ | **$8983$** | $-361$ | 7 | No (casc. $U_1=2249$) | `cap_s1_U2249`, **Hexacode $[6,3,4]_4$** |
 | $(10,3)$ | $30247$ | $30427.43$ | $30427$ | **$30246$** | $-181$ | 8 | Yes | **Odd-$M$ parity decisive**, `zerosum_f4_t5` |
-| $(11,3)$ | $108468$ | $109226.67$ | $109226$ | **$108467$** | $-759$ | 9 | Yes | `coord_m8`, `c_dual_m5` |
+| $(11,3)$ | $108468$ | $109226.67$ | $109226$ | **$108467$** | $-759$ | 9 | Yes | `primal_coord_m8`, `c_dual_m5` |
 | $(12,3)$ | $416455$ | $419430.40$ | $419430$ | **$416454$** | $-2976$ | 10 | Yes | **Hexacode$\times 2$**, `c_dual_m5`, `c_dual_m7` |
 | $(8,4)$ | $585$ | $614.40$ | $596$ | **$584$** | $-12$ | 5 | Yes | `coord_m8`, `c_dual_m5` |
 | $(9,4)$ | $2250$ | $2340.57$ | $2314$ | **$2249$** | $-65$ | 6 | No (casc. $U_1=584$) | `cap_s1_U584`, `coord_m10` |
@@ -74,10 +74,35 @@ Expected Lean audit: exit code `0`, **0 warnings**, **0 Mathlib**, **0 `sorryAx`
 
 ## Directory Layout
 
+- `CITATION.cff` & `LICENSE` — Software/article citation metadata (CFF 1.2.0) and MIT / CC BY 4.0 dual licensing.
 - `lean/qary_farkas_master.lean` — Self-contained Bare Lean 4.36.0 master proof (3,136 lines, 42 audited theorems).
-- `lean/lean_verify.log` — Captured `/usr/local/bin/lean` compilation and `#print axioms` audit output.
+- `lean/lean_verify.log` — Captured `lean` compilation and `#print axioms` audit output.
 - `certificates/` — Exact rational JSON Farkas certificates for `q = 3, 4, 5` (59 certificates total, 31 Brouwer records).
 - `scripts/verify_all_certs.py` — Standalone Python 3 stdlib (`fractions.Fraction`) blind verifier.
 - `scripts/` & `c_pricer/` — Full LP cutting-plane sweep scripts, C99 basis-swap subspace pricers, and Lean certificate generator.
 - `paper/main.tex` — Complete arXiv-ready LaTeX manuscript (`math.CO` / `cs.IT`).
 - `BROUWER_SUBMISSION_EMAIL.txt` — Ready-to-send update email for Andries Brouwer (`aeb@cwi.nl`).
+
+---
+
+## Licensing
+
+- **Code (`c_pricer/`, `scripts/`, `lean/`)**: Licensed under the **MIT License** (see [`LICENSE`](LICENSE)).
+- **Manuscript & Certificate Data (`paper/`, `certificates/`)**: Licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
+
+---
+
+## Citation
+
+See [`CITATION.cff`](CITATION.cff), or cite in BibTeX as:
+
+```bibtex
+@misc{gui2026nonbinary,
+  author       = {Lin Gui},
+  title        = {Integer Projections, Galois-Orbit Cyclotomic Norm Obstructions, and Lean-Verified Upper Bounds for Non-Binary Codes},
+  year         = {2026},
+  howpublished = {GitHub repository \texttt{guileen/formal-math/nonbinary-code-bounds}},
+  url          = {https://github.com/guileen/formal-math/tree/main/nonbinary-code-bounds},
+  email        = {guileen@gmail.com}
+}
+```

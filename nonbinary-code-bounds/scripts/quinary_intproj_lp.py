@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Task A (C86D9-20261214-04): Quinary Codes A_5(n, d) Subspace Integer-Projection LP
+Quinary Codes A_5(n, d) Subspace Integer-Projection LP
 + Galois-Orbit AM-GM Cyclotomic Norm Obstruction Z[zeta_5]
 + Small-Sample Exact Enumeration (n=2, 3)
 + Full Sweep for n in [6, 11], d in {3, 4, 5}
@@ -23,7 +23,8 @@ from scipy.optimize import linprog
 
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
 
-_LIB_PATH = Path("/workspace/llmwork/bpcp-codes-202612/c_pricer/libquinary_pricer.so")
+_BASE_DIR = Path(__file__).resolve().parent.parent
+_LIB_PATH = _BASE_DIR / "c_pricer" / "libquinary_pricer.so"
 _LIB = ctypes.CDLL(str(_LIB_PATH))
 _LIB.price_f5_subspace.argtypes = [
     ctypes.c_int,
@@ -1129,7 +1130,7 @@ def sweep_one_distance_f5(d: int) -> dict:
 
 def main():
     t0 = time.time()
-    out_dir = Path("/workspace/llmwork/bpcp-codes-202612/certificates")
+    out_dir = Path(__file__).resolve().parent.parent / "certificates"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     print("=== Step 1: Small-sample exact enumeration on F_5^2 and F_5^3 ===", flush=True)

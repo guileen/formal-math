@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, certificates, or formal proofs, please cite this work as below."
+type: software
+title: "Integer Projections, Galois-Orbit Cyclotomic Norm Obstructions, and Lean-Verified Upper Bounds for Non-Binary Codes"
+authors:
+  - family-names: "Gui"
+    given-names: "Lin"
+    affiliation: "Independent Researcher"
+    email: "guileen@gmail.com"
+date-released: "2026-12-14"
+repository-code: "https://github.com/guileen/formal-math/tree/main/nonbinary-code-bounds"
+license: "MIT"
+keywords:
+  - "non-binary codes"
+  - "Delsarte linear programming"
+  - "integer projections"
+  - "cyclotomic norms"
+  - "Galois orbits"
+  - "Farkas certificates"
+  - "Lean 4"
+preferred-citation:
+  type: article
+  title: "Integer Projections, Galois-Orbit Cyclotomic Norm Obstructions, and Lean-Verified Upper Bounds for Non-Binary Codes"
+  authors:
+    - family-names: "Gui"
+      given-names: "Lin"
+      affiliation: "Independent Researcher"
+      email: "guileen@gmail.com"
+  year: 2026
