@@ -54,4 +54,4 @@ Full manuscript, JSON certificates, and Lean 4 proofs:
 https://github.com/guileen/formal-math/tree/main/nonbinary-code-bounds
 
 Best regards,
-Guileen
+Lin Gui (guileen@gmail.com)
