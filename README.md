@@ -1,8 +1,10 @@
 # formal-math
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25216218.svg)](https://doi.org/10.5281/zenodo.25216218)
+
 **Machine-checked combinatorial bounds, algebraic obstructions, explicit frontier constructions, and Bare Lean 4.36.0 formalizations.**
 
-Repository: [`https://github.com/guileen/formal-math`](https://github.com/guileen/formal-math)
+Repository: [`https://github.com/guileen/formal-math`](https://github.com/guileen/formal-math) · Permanent Archive (v1.0.0): [`10.5281/zenodo.25216218`](https://doi.org/10.5281/zenodo.25216218)
 
 ---
 
@@ -56,5 +58,6 @@ lean lean/wreath_paper_master.lean
 ## Citation & Licensing
 
 - **Author / Maintainer:** Lin Gui (`guileen@gmail.com`)
+- **Permanent Archive (Zenodo v1.0.0):** [`10.5281/zenodo.25216218`](https://doi.org/10.5281/zenodo.25216218)
 - **Code & Lean Proofs:** MIT License
 - **Manuscripts & Certificate Data:** CC BY 4.0

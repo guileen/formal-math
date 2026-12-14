@@ -52,6 +52,8 @@ All 31 refutations and the 11 underlying algebraic norm lemmas are formally veri
 
 Full manuscript, JSON certificates, and Lean 4 proofs:
 https://github.com/guileen/formal-math/tree/main/nonbinary-code-bounds
+Permanent Zenodo archive (v1.0.0, DOI 10.5281/zenodo.25216218):
+https://doi.org/10.5281/zenodo.25216218
 
 Best regards,
 Lin Gui (guileen@gmail.com)
