@@ -1,0 +1,6045 @@
+{
+  "elapsed_sec": 41.29,
+  "small_enumeration": {
+    "status": "PASS",
+    "pointwise_counterexample": {
+      "S_a": "1 + zeta_5^2",
+      "abs_Sa_sq": 0.381966011,
+      "abs_S2a_sq": 2.618033989,
+      "cyclotomic_norm": 1.0,
+      "galois_orbit_sum": 6.0
+    },
+    "krawtchouk_identities_verified": 720,
+    "galois_orbits_verified_5ndivM": 4160,
+    "pointwise_abs_Sa_sq_lt_1_observed": 2178,
+    "min_orbit_sum_M_mod5_in_1_4": 4.0,
+    "min_orbit_sum_M_mod5_in_2_3": 6.0,
+    "dual_integrality_checks": 1260,
+    "primal_integrality_checks": 1260
+  },
+  "sanity_checks": [
+    {
+      "n": 6,
+      "d": 3,
+      "M": 625,
+      "label": "Hamming [6,4,3]_5",
+      "feasible": true
+    },
+    {
+      "n": 6,
+      "d": 4,
+      "M": 125,
+      "label": "Extended RS [6,3,4]_5",
+      "feasible": true
+    },
+    {
+      "n": 6,
+      "d": 5,
+      "M": 25,
+      "label": "Simplex [6,2,5]_5",
+      "feasible": true
+    },
+    {
+      "n": 7,
+      "d": 3,
+      "M": 1601,
+      "label": "Known LB A_5(7,3) >= 1601",
+      "feasible": true
+    },
+    {
+      "n": 7,
+      "d": 4,
+      "M": 263,
+      "label": "Known LB A_5(7,4) >= 263",
+      "feasible": true
+    },
+    {
+      "n": 7,
+      "d": 5,
+      "M": 57,
+      "label": "Known LB A_5(7,5) >= 57",
+      "feasible": true
+    },
+    {
+      "n": 8,
+      "d": 3,
+      "M": 7985,
+      "label": "Known LB A_5(8,3) >= 7985",
+      "feasible": true
+    }
+  ],
+  "num_scanned": 18,
+  "num_verified_certs": 13,
+  "blind_reverify_pass": 13,
+  "num_record_breaks": 10,
+  "record_breaks": [
+    {
+      "n": 7,
+      "d": 3,
+      "M_excluded": 2240,
+      "new_ub": 2239,
+      "brouwer_ub": 2291,
+      "delsarte_lp": 2291.6667,
+      "delsarte_floor": 2291,
+      "net_drop_vs_brouwer": 52,
+      "net_drop_vs_delsarte": 52,
+      "galois_decisive": false,
+      "galois_active": false,
+      "self_contained_no_cap": true,
+      "num_active_cuts": 5,
+      "cert_key": "A5(7,3)_M2240"
+    },
+    {
+      "n": 8,
+      "d": 3,
+      "M_excluded": 9588,
+      "new_ub": 9587,
+      "brouwer_ub": 9672,
+      "delsarte_lp": 9672.619,
+      "delsarte_floor": 9672,
+      "net_drop_vs_brouwer": 85,
+      "net_drop_vs_delsarte": 85,
+      "galois_decisive": false,
+      "galois_active": true,
+      "self_contained_no_cap": true,
+      "num_active_cuts": 6,
+      "cert_key": "A5(8,3)_M9588"
+    },
+    {
+      "n": 9,
+      "d": 3,
+      "M_excluded": 43576,
+      "new_ub": 43575,
+      "brouwer_ub": 44642,
+      "delsarte_lp": 44642.8571,
+      "delsarte_floor": 44642,
+      "net_drop_vs_brouwer": 1067,
+      "net_drop_vs_delsarte": 1067,
+      "galois_decisive": false,
+      "galois_active": true,
+      "self_contained_no_cap": true,
+      "num_active_cuts": 7,
+      "cert_key": "A5(9,3)_M43576"
+    },
+    {
+      "n": 10,
+      "d": 3,
+      "M_excluded": 209888,
+      "new_ub": 209887,
+      "brouwer_ub": 217013,
+      "delsarte_lp": 217013.8889,
+      "delsarte_floor": 217013,
+      "net_drop_vs_brouwer": 7126,
+      "net_drop_vs_delsarte": 7126,
+      "galois_decisive": false,
+      "galois_active": false,
+      "self_contained_no_cap": true,
+      "num_active_cuts": 8,
+      "cert_key": "A5(10,3)_M209888"
+    },
+    {
+      "n": 11,
+      "d": 3,
+      "M_excluded": 1046140,
+      "new_ub": 1046139,
+      "brouwer_ub": 1085053,
+      "delsarte_lp": 1085069.4444,
+      "delsarte_floor": 1085069,
+      "net_drop_vs_brouwer": 38914,
+      "net_drop_vs_delsarte": 38930,
+      "galois_decisive": false,
+      "galois_active": false,
+      "self_contained_no_cap": false,
+      "num_active_cuts": 9,
+      "cert_key": "A5(11,3)_M1046140"
+    },
+    {
+      "n": 8,
+      "d": 4,
+      "M_excluded": 2240,
+      "new_ub": 2239,
+      "brouwer_ub": 2291,
+      "delsarte_lp": 2291.6667,
+      "delsarte_floor": 2291,
+      "net_drop_vs_brouwer": 52,
+      "net_drop_vs_delsarte": 52,
+      "galois_decisive": false,
+      "galois_active": false,
+      "self_contained_no_cap": true,
+      "num_active_cuts": 5,
+      "cert_key": "A5(8,4)_M2240"
+    },
+    {
+      "n": 9,
+      "d": 4,
+      "M_excluded": 9584,
+      "new_ub": 9583,
+      "brouwer_ub": 9672,
+      "delsarte_lp": 9672.619,
+      "delsarte_floor": 9672,
+      "net_drop_vs_brouwer": 89,
+      "net_drop_vs_delsarte": 89,
+      "galois_decisive": false,
+      "galois_active": false,
+      "self_contained_no_cap": true,
+      "num_active_cuts": 6,
+      "cert_key": "A5(9,4)_M9584"
+    },
+    {
+      "n": 10,
+      "d": 4,
+      "M_excluded": 43562,
+      "new_ub": 43561,
+      "brouwer_ub": 44642,
+      "delsarte_lp": 44642.8571,
+      "delsarte_floor": 44642,
+      "net_drop_vs_brouwer": 1081,
+      "net_drop_vs_delsarte": 1081,
+      "galois_decisive": false,
+      "galois_active": false,
+      "self_contained_no_cap": true,
+      "num_active_cuts": 7,
+      "cert_key": "A5(10,4)_M43562"
+    },
+    {
+      "n": 11,
+      "d": 4,
+      "M_excluded": 209887,
+      "new_ub": 209886,
+      "brouwer_ub": 217013,
+      "delsarte_lp": 217013.8889,
+      "delsarte_floor": 217013,
+      "net_drop_vs_brouwer": 7127,
+      "net_drop_vs_delsarte": 7127,
+      "galois_decisive": false,
+      "galois_active": false,
+      "self_contained_no_cap": true,
+      "num_active_cuts": 8,
+      "cert_key": "A5(11,4)_M209887"
+    },
+    {
+      "n": 11,
+      "d": 5,
+      "M_excluded": 43562,
+      "new_ub": 43561,
+      "brouwer_ub": 44379,
+      "delsarte_lp": 44642.8571,
+      "delsarte_floor": 44642,
+      "net_drop_vs_brouwer": 818,
+      "net_drop_vs_delsarte": 1081,
+      "galois_decisive": true,
+      "galois_active": false,
+      "self_contained_no_cap": true,
+      "num_active_cuts": 7,
+      "cert_key": "A5(11,5)_M43562"
+    }
+  ],
+  "summary_table": [
+    {
+      "n": 6,
+      "d": 3,
+      "delsarte_lp": 625.0,
+      "delsarte_floor": 625,
+      "brouwer_ub": 625,
+      "brouwer_lb": 625,
+      "new_ub": 625,
+      "net_drop_vs_delsarte": 0,
+      "net_drop_vs_brouwer": 0,
+      "record_break": false,
+      "status": "EXACT (LB=UB)"
+    },
+    {
+      "n": 7,
+      "d": 3,
+      "delsarte_lp": 2291.6667,
+      "delsarte_floor": 2291,
+      "brouwer_ub": 2291,
+      "brouwer_lb": 1601,
+      "new_ub": 2239,
+      "M_excluded": 2240,
+      "net_drop_vs_delsarte": 52,
+      "net_drop_vs_brouwer": 52,
+      "record_break": true,
+      "galois_decisive": false,
+      "galois_active": false,
+      "self_contained_no_cap": true,
+      "status": "RECORD! -52 vs Brw [SELF]"
+    },
+    {
+      "n": 8,
+      "d": 3,
+      "delsarte_lp": 9672.619,
+      "delsarte_floor": 9672,
+      "brouwer_ub": 9672,
+      "brouwer_lb": 7985,
+      "new_ub": 9587,
+      "M_excluded": 9588,
+      "net_drop_vs_delsarte": 85,
+      "net_drop_vs_brouwer": 85,
+      "record_break": true,
+      "galois_decisive": false,
+      "galois_active": true,
+      "self_contained_no_cap": true,
+      "status": "RECORD! -85 vs Brw [SELF] [GALOIS-ACT]"
+    },
+    {
+      "n": 9,
+      "d": 3,
+      "delsarte_lp": 44642.8571,
+      "delsarte_floor": 44642,
+      "brouwer_ub": 44642,
+      "brouwer_lb": 31040,
+      "new_ub": 43575,
+      "M_excluded": 43576,
+      "net_drop_vs_delsarte": 1067,
+      "net_drop_vs_brouwer": 1067,
+      "record_break": true,
+      "galois_decisive": false,
+      "galois_active": true,
+      "self_contained_no_cap": true,
+      "status": "RECORD! -1067 vs Brw [SELF] [GALOIS-ACT]"
+    },
+    {
+      "n": 10,
+      "d": 3,
+      "delsarte_lp": 217013.8889,
+      "delsarte_floor": 217013,
+      "brouwer_ub": 217013,
+      "brouwer_lb": 125000,
+      "new_ub": 209887,
+      "M_excluded": 209888,
+      "net_drop_vs_delsarte": 7126,
+      "net_drop_vs_brouwer": 7126,
+      "record_break": true,
+      "galois_decisive": false,
+      "galois_active": false,
+      "self_contained_no_cap": true,
+      "status": "RECORD! -7126 vs Brw [SELF]"
+    },
+    {
+      "n": 11,
+      "d": 3,
+      "delsarte_lp": 1085069.4444,
+      "delsarte_floor": 1085069,
+      "brouwer_ub": 1085053,
+      "brouwer_lb": 468750,
+      "new_ub": 1046139,
+      "M_excluded": 1046140,
+      "net_drop_vs_delsarte": 38930,
+      "net_drop_vs_brouwer": 38914,
+      "record_break": true,
+      "galois_decisive": false,
+      "galois_active": false,
+      "self_contained_no_cap": false,
+      "status": "RECORD! -38914 vs Brw [CAP]"
+    },
+    {
+      "n": 6,
+      "d": 4,
+      "delsarte_lp": 125.0,
+      "delsarte_floor": 125,
+      "brouwer_ub": 125,
+      "brouwer_lb": 125,
+      "new_ub": 125,
+      "net_drop_vs_delsarte": 0,
+      "net_drop_vs_brouwer": 0,
+      "record_break": false,
+      "status": "EXACT (LB=UB)"
+    },
+    {
+      "n": 7,
+      "d": 4,
+      "delsarte_lp": 625.0,
+      "delsarte_floor": 625,
+      "brouwer_ub": 489,
+      "brouwer_lb": 263,
+      "new_ub": 489,
+      "M_excluded": null,
+      "net_drop_vs_delsarte": 136,
+      "net_drop_vs_brouwer": 0,
+      "record_break": false,
+      "galois_decisive": false,
+      "galois_active": false,
+      "self_contained_no_cap": false,
+      "status": "feasible at <= 489"
+    },
+    {
+      "n": 8,
+      "d": 4,
+      "delsarte_lp": 2291.6667,
+      "delsarte_floor": 2291,
+      "brouwer_ub": 2291,
+      "brouwer_lb": 1225,
+      "new_ub": 2239,
+      "M_excluded": 2240,
+      "net_drop_vs_delsarte": 52,
+      "net_drop_vs_brouwer": 52,
+      "record_break": true,
+      "galois_decisive": false,
+      "galois_active": false,
+      "self_contained_no_cap": true,
+      "status": "RECORD! -52 vs Brw [SELF]"
+    },
+    {
+      "n": 9,
+      "d": 4,
+      "delsarte_lp": 9672.619,
+      "delsarte_floor": 9672,
+      "brouwer_ub": 9672,
+      "brouwer_lb": 4500,
+      "new_ub": 9583,
+      "M_excluded": 9584,
+      "net_drop_vs_delsarte": 89,
+      "net_drop_vs_brouwer": 89,
+      "record_break": true,
+      "galois_decisive": false,
+      "galois_active": false,
+      "self_contained_no_cap": true,
+      "status": "RECORD! -89 vs Brw [SELF]"
+    },
+    {
+      "n": 10,
+      "d": 4,
+      "delsarte_lp": 44642.8571,
+      "delsarte_floor": 44642,
+      "brouwer_ub": 44642,
+      "brouwer_lb": 18750,
+      "new_ub": 43561,
+      "M_excluded": 43562,
+      "net_drop_vs_delsarte": 1081,
+      "net_drop_vs_brouwer": 1081,
+      "record_break": true,
+      "galois_decisive": false,
+      "galois_active": false,
+      "self_contained_no_cap": true,
+      "status": "RECORD! -1081 vs Brw [SELF]"
+    },
+    {
+      "n": 11,
+      "d": 4,
+      "delsarte_lp": 217013.8889,
+      "delsarte_floor": 217013,
+      "brouwer_ub": 217013,
+      "brouwer_lb": 78125,
+      "new_ub": 209886,
+      "M_excluded": 209887,
+      "net_drop_vs_delsarte": 7127,
+      "net_drop_vs_brouwer": 7127,
+      "record_break": true,
+      "galois_decisive": false,
+      "galois_active": false,
+      "self_contained_no_cap": true,
+      "status": "RECORD! -7127 vs Brw [SELF]"
+    },
+    {
+      "n": 6,
+      "d": 5,
+      "delsarte_lp": 25.0,
+      "delsarte_floor": 25,
+      "brouwer_ub": 25,
+      "brouwer_lb": 25,
+      "new_ub": 25,
+      "net_drop_vs_delsarte": 0,
+      "net_drop_vs_brouwer": 0,
+      "record_break": false,
+      "status": "EXACT (LB=UB)"
+    },
+    {
+      "n": 7,
+      "d": 5,
+      "delsarte_lp": 125.0,
+      "delsarte_floor": 125,
+      "brouwer_ub": 87,
+      "brouwer_lb": 57,
+      "new_ub": 87,
+      "M_excluded": null,
+      "net_drop_vs_delsarte": 38,
+      "net_drop_vs_brouwer": 0,
+      "record_break": false,
+      "galois_decisive": false,
+      "galois_active": false,
+      "self_contained_no_cap": false,
+      "status": "feasible at <= 87"
+    },
+    {
+      "n": 8,
+      "d": 5,
+      "delsarte_lp": 625.0,
+      "delsarte_floor": 625,
+      "brouwer_ub": 435,
+      "brouwer_lb": 257,
+      "new_ub": 435,
+      "M_excluded": null,
+      "net_drop_vs_delsarte": 190,
+      "net_drop_vs_brouwer": 0,
+      "record_break": false,
+      "galois_decisive": false,
+      "galois_active": false,
+      "self_contained_no_cap": false,
+      "status": "feasible at <= 435"
+    },
+    {
+      "n": 9,
+      "d": 5,
+      "delsarte_lp": 2291.6667,
+      "delsarte_floor": 2291,
+      "brouwer_ub": 2152,
+      "brouwer_lb": 905,
+      "new_ub": 2152,
+      "M_excluded": null,
+      "net_drop_vs_delsarte": 139,
+      "net_drop_vs_brouwer": 0,
+      "record_break": false,
+      "galois_decisive": false,
+      "galois_active": false,
+      "self_contained_no_cap": false,
+      "status": "feasible at <= 2152"
+    },
+    {
+      "n": 10,
+      "d": 5,
+      "delsarte_lp": 9672.619,
+      "delsarte_floor": 9672,
+      "brouwer_ub": 9559,
+      "brouwer_lb": 3125,
+      "new_ub": 9559,
+      "M_excluded": null,
+      "net_drop_vs_delsarte": 113,
+      "net_drop_vs_brouwer": 0,
+      "record_break": false,
+      "galois_decisive": false,
+      "galois_active": false,
+      "self_contained_no_cap": false,
+      "status": "feasible at <= 9559"
+    },
+    {
+      "n": 11,
+      "d": 5,
+      "delsarte_lp": 44642.8571,
+      "delsarte_floor": 44642,
+      "brouwer_ub": 44379,
+      "brouwer_lb": 15625,
+      "new_ub": 43561,
+      "M_excluded": 43562,
+      "net_drop_vs_delsarte": 1081,
+      "net_drop_vs_brouwer": 818,
+      "record_break": true,
+      "galois_decisive": true,
+      "galois_active": false,
+      "self_contained_no_cap": true,
+      "status": "RECORD! -818 vs Brw [SELF] [GALOIS-DEC]"
+    }
+  ],
+  "certificates": {
+    "A5(7,3)_M2240": {
+      "n": 7,
+      "d": 3,
+      "M": 2240,
+      "new_ub": 2239,
+      "brouwer_ub": 2291,
+      "delsarte_lp": 2291.6667,
+      "delsarte_floor": 2291,
+      "net_drop_vs_brouwer": 52,
+      "net_drop_vs_delsarte": 52,
+      "galois_decisive": false,
+      "galois_active": false,
+      "self_contained_no_cap": true,
+      "used_capacity": false,
+      "U_table_used": {
+        "1": 625,
+        "2": 125,
+        "3": 25
+      },
+      "diag": {
+        "verify_msg": "VERIFIED EXACT: farkas_val = -2.687500e+01 < 0 (5 active cuts)",
+        "round": 1,
+        "z_opt": 0.00012821162670717534,
+        "elapsed": 0.1235201358795166,
+        "total_cuts": 41
+      },
+      "cert": {
+        "scheme": "quinary_hamming",
+        "n": 7,
+        "d": 3,
+        "M": 2240,
+        "var_indices": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "v_eq": [
+          10,
+          1
+        ],
+        "farkas_value": [
+          -215,
+          8
+        ],
+        "farkas_value_float": -26.875,
+        "num_active_cuts": 5,
+        "active_cuts": [
+          {
+            "name": "delsarte_k4",
+            "type": "lower",
+            "multiplier": [
+              1,
+              3200
+            ],
+            "bound": [
+              0,
+              1
+            ],
+            "coeffs_k": {
+              "4": [
+                1,
+                1
+              ]
+            },
+            "meta": {
+              "family": "delsarte",
+              "k": 4,
+              "galois_amgm_floor": false
+            }
+          },
+          {
+            "name": "delsarte_k7",
+            "type": "lower",
+            "multiplier": [
+              29,
+              35840
+            ],
+            "bound": [
+              0,
+              1
+            ],
+            "coeffs_k": {
+              "7": [
+                1,
+                1
+              ]
+            },
+            "meta": {
+              "family": "delsarte",
+              "k": 7,
+              "galois_amgm_floor": false
+            }
+          },
+          {
+            "name": "coord_int_t4",
+            "type": "primal_integrality",
+            "multiplier": [
+              1,
+              32
+            ],
+            "bound": [
+              94900,
+              1
+            ],
+            "coeffs_k": null,
+            "meta": {
+              "family": "primal_integrality",
+              "t": 4,
+              "r": 3,
+              "basis_V": [
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega_V": {
+                "1": 12,
+                "2": 48,
+                "3": 64
+              }
+            }
+          },
+          {
+            "name": "struct_block_w2_t2",
+            "type": "lower",
+            "multiplier": [
+              3,
+              40
+            ],
+            "bound": [
+              150,
+              1
+            ],
+            "coeffs_k": {
+              "4": [
+                1,
+                560
+              ],
+              "2": [
+                1,
+                42
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 2,
+              "basis": [
+                [
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "4": 16,
+                "2": 8
+              }
+            }
+          },
+          {
+            "name": "c_dual_t2_r0_0",
+            "type": "lower",
+            "multiplier": [
+              1,
+              1
+            ],
+            "bound": [
+              150,
+              1
+            ],
+            "coeffs_k": {
+              "7": [
+                1,
+                1024
+              ],
+              "3": [
+                1,
+                560
+              ],
+              "4": [
+                1,
+                2240
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 2,
+              "basis": [
+                [
+                  0,
+                  0,
+                  2,
+                  0,
+                  4,
+                  3,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  2,
+                  4,
+                  4,
+                  3,
+                  1
+                ]
+              ],
+              "omega": {
+                "7": 16,
+                "3": 4,
+                "4": 4
+              }
+            }
+          }
+        ]
+      }
+    },
+    "A5(8,3)_M9588": {
+      "n": 8,
+      "d": 3,
+      "M": 9588,
+      "new_ub": 9587,
+      "brouwer_ub": 9672,
+      "delsarte_lp": 9672.619,
+      "delsarte_floor": 9672,
+      "net_drop_vs_brouwer": 85,
+      "net_drop_vs_delsarte": 85,
+      "galois_decisive": false,
+      "galois_active": true,
+      "self_contained_no_cap": true,
+      "used_capacity": false,
+      "U_table_used": {
+        "1": 2239,
+        "2": 625,
+        "3": 125,
+        "4": 25
+      },
+      "diag": {
+        "verify_msg": "VERIFIED EXACT: farkas_val = -1.081051e+01 < 0 (6 active cuts)",
+        "round": 1,
+        "z_opt": 3.5882603135029e-05,
+        "elapsed": 0.08236861228942871,
+        "total_cuts": 58
+      },
+      "cert": {
+        "scheme": "quinary_hamming",
+        "n": 8,
+        "d": 3,
+        "M": 9588,
+        "var_indices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "v_eq": [
+          7191,
+          2264
+        ],
+        "farkas_value": [
+          -24475,
+          2264
+        ],
+        "farkas_value_float": -10.810512367491166,
+        "num_active_cuts": 6,
+        "active_cuts": [
+          {
+            "name": "sub1d_k8",
+            "type": "lower",
+            "multiplier": [
+              1,
+              1
+            ],
+            "bound": [
+              6,
+              1
+            ],
+            "coeffs_k": {
+              "8": [
+                1,
+                16384
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 1,
+              "basis": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "omega": {
+                "8": 4
+              }
+            }
+          },
+          {
+            "name": "coord_int_t5",
+            "type": "primal_integrality",
+            "multiplier": [
+              3,
+              1132
+            ],
+            "bound": [
+              620256,
+              1
+            ],
+            "coeffs_k": null,
+            "meta": {
+              "family": "primal_integrality",
+              "t": 5,
+              "r": 3,
+              "basis_V": [
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega_V": {
+                "1": 12,
+                "2": 48,
+                "3": 64
+              }
+            }
+          },
+          {
+            "name": "struct_zerosum_t4",
+            "type": "lower",
+            "multiplier": [
+              1,
+              566
+            ],
+            "bound": [
+              87756,
+              1
+            ],
+            "coeffs_k": {
+              "5": [
+                51,
+                14336
+              ],
+              "4": [
+                13,
+                896
+              ],
+              "3": [
+                15,
+                448
+              ],
+              "2": [
+                5,
+                56
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 4,
+              "basis": [
+                [
+                  1,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "5": 204,
+                "4": 260,
+                "3": 120,
+                "2": 40
+              }
+            }
+          },
+          {
+            "name": "struct_rs5_k3_t3",
+            "type": "lower",
+            "multiplier": [
+              33,
+              2830
+            ],
+            "bound": [
+              3256,
+              1
+            ],
+            "coeffs_k": {
+              "4": [
+                1,
+                448
+              ],
+              "5": [
+                11,
+                14336
+              ],
+              "3": [
+                5,
+                448
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 3,
+              "basis": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  4,
+                  4,
+                  1,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "4": 40,
+                "5": 44,
+                "3": 40
+              }
+            }
+          },
+          {
+            "name": "struct_simplex6_t2",
+            "type": "lower",
+            "multiplier": [
+              971,
+              8490
+            ],
+            "bound": [
+              156,
+              1
+            ],
+            "coeffs_k": {
+              "5": [
+                3,
+                7168
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 2,
+              "basis": [
+                [
+                  1,
+                  0,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  1,
+                  2,
+                  3,
+                  4,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "5": 24
+              }
+            }
+          },
+          {
+            "name": "c_dual_t2_r0_0",
+            "type": "lower",
+            "multiplier": [
+              229,
+              1132
+            ],
+            "bound": [
+              156,
+              1
+            ],
+            "coeffs_k": {
+              "8": [
+                1,
+                4096
+              ],
+              "4": [
+                1,
+                2240
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 2,
+              "basis": [
+                [
+                  2,
+                  0,
+                  2,
+                  1,
+                  0,
+                  0,
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  3,
+                  2,
+                  1,
+                  0
+                ]
+              ],
+              "omega": {
+                "8": 16,
+                "4": 8
+              }
+            }
+          }
+        ]
+      }
+    },
+    "A5(9,3)_M43576": {
+      "n": 9,
+      "d": 3,
+      "M": 43576,
+      "new_ub": 43575,
+      "brouwer_ub": 44642,
+      "delsarte_lp": 44642.8571,
+      "delsarte_floor": 44642,
+      "net_drop_vs_brouwer": 1067,
+      "net_drop_vs_delsarte": 1067,
+      "galois_decisive": false,
+      "galois_active": true,
+      "self_contained_no_cap": true,
+      "used_capacity": false,
+      "U_table_used": {
+        "1": 9587,
+        "2": 2239,
+        "3": 625,
+        "4": 125,
+        "5": 25
+      },
+      "diag": {
+        "verify_msg": "VERIFIED EXACT: farkas_val = -9.463945e+02 < 0 (7 active cuts)",
+        "round": 0,
+        "z_opt": 9.739121254348504e-06,
+        "elapsed": 0.004770517349243164,
+        "total_cuts": 54
+      },
+      "cert": {
+        "scheme": "quinary_hamming",
+        "n": 9,
+        "d": 3,
+        "M": 43576,
+        "var_indices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "v_eq": [
+          387075585253097,
+          1897359667728
+        ],
+        "farkas_value": [
+          -85507181377125,
+          90350460368
+        ],
+        "farkas_value_float": -946.394528913874,
+        "num_active_cuts": 7,
+        "active_cuts": [
+          {
+            "name": "delsarte_k5",
+            "type": "lower",
+            "multiplier": [
+              1429,
+              1116416
+            ],
+            "bound": [
+              129024,
+              1
+            ],
+            "coeffs_k": {
+              "5": [
+                1,
+                1
+              ]
+            },
+            "meta": {
+              "family": "delsarte",
+              "k": 5,
+              "galois_amgm_floor": true
+            }
+          },
+          {
+            "name": "delsarte_k6",
+            "type": "lower",
+            "multiplier": [
+              5361,
+              9064051
+            ],
+            "bound": [
+              344064,
+              1
+            ],
+            "coeffs_k": {
+              "6": [
+                1,
+                1
+              ]
+            },
+            "meta": {
+              "family": "delsarte",
+              "k": 6,
+              "galois_amgm_floor": true
+            }
+          },
+          {
+            "name": "delsarte_k9",
+            "type": "lower",
+            "multiplier": [
+              5,
+              3738
+            ],
+            "bound": [
+              262144,
+              1
+            ],
+            "coeffs_k": {
+              "9": [
+                1,
+                1
+              ]
+            },
+            "meta": {
+              "family": "delsarte",
+              "k": 9,
+              "galois_amgm_floor": true
+            }
+          },
+          {
+            "name": "coord_int_t6",
+            "type": "primal_integrality",
+            "multiplier": [
+              15,
+              356
+            ],
+            "bound": [
+              40663474,
+              1
+            ],
+            "coeffs_k": null,
+            "meta": {
+              "family": "primal_integrality",
+              "t": 6,
+              "r": 3,
+              "basis_V": [
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega_V": {
+                "1": 12,
+                "2": 48,
+                "3": 64
+              }
+            }
+          },
+          {
+            "name": "struct_zerosum_t5",
+            "type": "lower",
+            "multiplier": [
+              15,
+              623
+            ],
+            "bound": [
+              513474,
+              1
+            ],
+            "coeffs_k": {
+              "4": [
+                65,
+                2688
+              ],
+              "6": [
+                205,
+                86016
+              ],
+              "3": [
+                5,
+                112
+              ],
+              "5": [
+                17,
+                1792
+              ],
+              "2": [
+                5,
+                48
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 5,
+              "basis": [
+                [
+                  1,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "4": 780,
+                "6": 820,
+                "3": 240,
+                "5": 1224,
+                "2": 60
+              }
+            }
+          },
+          {
+            "name": "struct_mds6_k3_t3",
+            "type": "lower",
+            "multiplier": [
+              1,
+              1
+            ],
+            "bound": [
+              3724,
+              1
+            ],
+            "coeffs_k": {
+              "4": [
+                5,
+                2688
+              ],
+              "5": [
+                1,
+                5376
+              ],
+              "6": [
+                5,
+                43008
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 3,
+              "basis": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  4,
+                  4,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "4": 60,
+                "5": 24,
+                "6": 40
+              }
+            }
+          },
+          {
+            "name": "struct_hamming6_t4",
+            "type": "lower",
+            "multiplier": [
+              95,
+              623
+            ],
+            "bound": [
+              78474,
+              1
+            ],
+            "coeffs_k": {
+              "5": [
+                11,
+                5376
+              ],
+              "4": [
+                5,
+                1344
+              ],
+              "6": [
+                5,
+                10752
+              ],
+              "3": [
+                5,
+                336
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 4,
+              "basis": [
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  4,
+                  3,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  2,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  4,
+                  1,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "5": 264,
+                "4": 120,
+                "6": 160,
+                "3": 80
+              }
+            }
+          }
+        ]
+      }
+    },
+    "A5(10,3)_M209888": {
+      "n": 10,
+      "d": 3,
+      "M": 209888,
+      "new_ub": 209887,
+      "brouwer_ub": 217013,
+      "delsarte_lp": 217013.8889,
+      "delsarte_floor": 217013,
+      "net_drop_vs_brouwer": 7126,
+      "net_drop_vs_delsarte": 7126,
+      "galois_decisive": false,
+      "galois_active": false,
+      "self_contained_no_cap": true,
+      "used_capacity": false,
+      "U_table_used": {
+        "1": 43575,
+        "2": 9587,
+        "3": 2239,
+        "4": 625,
+        "5": 125
+      },
+      "diag": {
+        "verify_msg": "VERIFIED EXACT: farkas_val = -4.632721e+01 < 0 (8 active cuts)",
+        "round": 5,
+        "z_opt": 7.54043613358266e-07,
+        "elapsed": 0.6160790920257568,
+        "total_cuts": 84
+      },
+      "cert": {
+        "scheme": "quinary_hamming",
+        "n": 10,
+        "d": 3,
+        "M": 209888,
+        "var_indices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "v_eq": [
+          3593769096582540811837867,
+          32386998124357282897920
+        ],
+        "farkas_value": [
+          -300079856217475637709775,
+          6477399624871456579584
+        ],
+        "farkas_value_float": -46.32721054684513,
+        "num_active_cuts": 8,
+        "active_cuts": [
+          {
+            "name": "coord_int_t7",
+            "type": "primal_integrality",
+            "multiplier": [
+              21,
+              23833
+            ],
+            "bound": [
+              1313433706,
+              1
+            ],
+            "coeffs_k": null,
+            "meta": {
+              "family": "primal_integrality",
+              "t": 7,
+              "r": 3,
+              "basis_V": [
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega_V": {
+                "1": 12,
+                "2": 48,
+                "3": 64
+              }
+            }
+          },
+          {
+            "name": "c_dual_t2_r0_0",
+            "type": "lower",
+            "multiplier": [
+              1,
+              1
+            ],
+            "bound": [
+              156,
+              1
+            ],
+            "coeffs_k": {
+              "7": [
+                1,
+                122880
+              ],
+              "6": [
+                1,
+                107520
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 2,
+              "basis": [
+                [
+                  3,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  4,
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  3,
+                  4,
+                  0,
+                  2,
+                  0,
+                  4,
+                  0,
+                  2,
+                  3
+                ]
+              ],
+              "omega": {
+                "7": 16,
+                "6": 8
+              }
+            }
+          },
+          {
+            "name": "c_primal_t6_r0_0",
+            "type": "primal_integrality",
+            "multiplier": [
+              21,
+              47666
+            ],
+            "bound": [
+              59933706,
+              1
+            ],
+            "coeffs_k": null,
+            "meta": {
+              "family": "primal_integrality",
+              "t": 6,
+              "r": 4,
+              "basis_V": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  4,
+                  3,
+                  2,
+                  4,
+                  2,
+                  1,
+                  1,
+                  3,
+                  2,
+                  3
+                ]
+              ],
+              "omega_V": {
+                "10": 256,
+                "3": 64,
+                "9": 192,
+                "2": 48,
+                "8": 48,
+                "7": 4,
+                "1": 12
+              }
+            }
+          },
+          {
+            "name": "c_dual_t2_r1_0",
+            "type": "lower",
+            "multiplier": [
+              23157,
+              47666
+            ],
+            "bound": [
+              156,
+              1
+            ],
+            "coeffs_k": {
+              "6": [
+                1,
+                43008
+              ],
+              "5": [
+                1,
+                64512
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 2,
+              "basis": [
+                [
+                  1,
+                  2,
+                  1,
+                  4,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  0,
+                  2,
+                  2,
+                  0,
+                  0,
+                  4,
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "6": 20,
+                "5": 4
+              }
+            }
+          },
+          {
+            "name": "c_dual_t4_r1_0",
+            "type": "lower",
+            "multiplier": [
+              1799,
+              68505
+            ],
+            "bound": [
+              57456,
+              1
+            ],
+            "coeffs_k": {
+              "5": [
+                11,
+                21504
+              ],
+              "4": [
+                9,
+                4480
+              ],
+              "7": [
+                1,
+                15360
+              ],
+              "6": [
+                31,
+                107520
+              ],
+              "3": [
+                1,
+                960
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 4,
+              "basis": [
+                [
+                  0,
+                  3,
+                  0,
+                  0,
+                  3,
+                  0,
+                  0,
+                  0,
+                  4,
+                  0
+                ],
+                [
+                  0,
+                  2,
+                  4,
+                  1,
+                  2,
+                  0,
+                  2,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  4,
+                  0,
+                  0,
+                  3,
+                  0,
+                  0,
+                  4,
+                  0,
+                  4,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  3,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "5": 132,
+                "4": 108,
+                "7": 128,
+                "6": 248,
+                "3": 8
+              }
+            }
+          },
+          {
+            "name": "c_dual_t2_r2_0",
+            "type": "lower",
+            "multiplier": [
+              66167,
+              84591
+            ],
+            "bound": [
+              156,
+              1
+            ],
+            "coeffs_k": {
+              "5": [
+                1,
+                32256
+              ],
+              "10": [
+                1,
+                65536
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 2,
+              "basis": [
+                [
+                  1,
+                  3,
+                  2,
+                  4,
+                  4,
+                  1,
+                  3,
+                  1,
+                  2,
+                  1
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  2,
+                  0,
+                  4,
+                  3,
+                  1,
+                  0
+                ]
+              ],
+              "omega": {
+                "5": 8,
+                "10": 16
+              }
+            }
+          },
+          {
+            "name": "c_dual_t2_r3_0",
+            "type": "lower",
+            "multiplier": [
+              21019,
+              23833
+            ],
+            "bound": [
+              156,
+              1
+            ],
+            "coeffs_k": {
+              "6": [
+                1,
+                215040
+              ],
+              "10": [
+                3,
+                262144
+              ],
+              "7": [
+                1,
+                245760
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 2,
+              "basis": [
+                [
+                  2,
+                  1,
+                  2,
+                  3,
+                  3,
+                  3,
+                  4,
+                  4,
+                  4,
+                  4
+                ],
+                [
+                  2,
+                  2,
+                  2,
+                  2,
+                  1,
+                  3,
+                  3,
+                  1,
+                  1,
+                  3
+                ]
+              ],
+              "omega": {
+                "6": 4,
+                "10": 12,
+                "7": 8
+              }
+            }
+          },
+          {
+            "name": "c_dual_t4_r4_0",
+            "type": "lower",
+            "multiplier": [
+              604,
+              85877
+            ],
+            "bound": [
+              57456,
+              1
+            ],
+            "coeffs_k": {
+              "6": [
+                23,
+                107520
+              ],
+              "3": [
+                1,
+                320
+              ],
+              "5": [
+                19,
+                21504
+              ],
+              "7": [
+                3,
+                40960
+              ],
+              "4": [
+                11,
+                13440
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 4,
+              "basis": [
+                [
+                  0,
+                  0,
+                  0,
+                  2,
+                  1,
+                  4,
+                  0,
+                  4,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  4,
+                  1,
+                  1,
+                  4,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  4,
+                  0,
+                  3,
+                  3,
+                  4
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  4,
+                  3,
+                  0,
+                  1,
+                  2,
+                  0
+                ]
+              ],
+              "omega": {
+                "6": 184,
+                "3": 24,
+                "5": 228,
+                "7": 144,
+                "4": 44
+              }
+            }
+          }
+        ]
+      }
+    },
+    "A5(11,3)_M1046140": {
+      "n": 11,
+      "d": 3,
+      "M": 1046140,
+      "new_ub": 1046139,
+      "brouwer_ub": 1085053,
+      "delsarte_lp": 1085069.4444,
+      "delsarte_floor": 1085069,
+      "net_drop_vs_brouwer": 38914,
+      "net_drop_vs_delsarte": 38930,
+      "galois_decisive": false,
+      "galois_active": false,
+      "self_contained_no_cap": false,
+      "used_capacity": true,
+      "U_table_used": {
+        "1": 209887,
+        "2": 43575,
+        "3": 9587,
+        "4": 2239,
+        "5": 625
+      },
+      "diag": {
+        "verify_msg": "VERIFIED EXACT: farkas_val = -3.707443e+01 < 0 (9 active cuts)",
+        "round": 6,
+        "z_opt": 1.901421733396802e-07,
+        "elapsed": 0.8815150260925293,
+        "total_cuts": 83
+      },
+      "cert": {
+        "scheme": "quinary_hamming",
+        "n": 11,
+        "d": 3,
+        "M": 1046140,
+        "var_indices": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "v_eq": [
+          15888880536928671699978850806246993763,
+          530862625058634112758970738009964544
+        ],
+        "farkas_value": [
+          -124649060414759337919117609713683493055,
+          3362129958704682714140148007396442112
+        ],
+        "farkas_value_float": -37.074432560834886,
+        "num_active_cuts": 9,
+        "active_cuts": [
+          {
+            "name": "cap_s1_U209887",
+            "type": "upper",
+            "multiplier": [
+              33,
+              262144
+            ],
+            "bound": [
+              43428100,
+              1
+            ],
+            "coeffs_k": {
+              "1": [
+                1,
+                11
+              ]
+            },
+            "meta": {
+              "family": "capacity",
+              "s": 1,
+              "U_s": 209887
+            }
+          },
+          {
+            "name": "coord_int_t8",
+            "type": "primal_integrality",
+            "multiplier": [
+              165,
+              1048576
+            ],
+            "bound": [
+              33305944150,
+              1
+            ],
+            "coeffs_k": null,
+            "meta": {
+              "family": "primal_integrality",
+              "t": 8,
+              "r": 3,
+              "basis_V": [
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega_V": {
+                "1": 12,
+                "2": 48,
+                "3": 64
+              }
+            }
+          },
+          {
+            "name": "c_dual_t2_r1_0",
+            "type": "lower",
+            "multiplier": [
+              292284,
+              8915503
+            ],
+            "bound": [
+              150,
+              1
+            ],
+            "coeffs_k": {
+              "6": [
+                1,
+                118272
+              ],
+              "8": [
+                1,
+                1351680
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 2,
+              "basis": [
+                [
+                  2,
+                  0,
+                  2,
+                  3,
+                  2,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  4
+                ],
+                [
+                  2,
+                  0,
+                  3,
+                  2,
+                  4,
+                  0,
+                  4,
+                  2,
+                  0,
+                  1,
+                  4
+                ]
+              ],
+              "omega": {
+                "6": 16,
+                "8": 8
+              }
+            }
+          },
+          {
+            "name": "c_dual_t3_r1_0",
+            "type": "lower",
+            "multiplier": [
+              1638030,
+              9120803
+            ],
+            "bound": [
+              1650,
+              1
+            ],
+            "coeffs_k": {
+              "8": [
+                3,
+                450560
+              ],
+              "7": [
+                1,
+                225280
+              ],
+              "5": [
+                1,
+                39424
+              ],
+              "6": [
+                1,
+                118272
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 3,
+              "basis": [
+                [
+                  1,
+                  3,
+                  1,
+                  3,
+                  0,
+                  0,
+                  4,
+                  3,
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  2,
+                  2,
+                  0,
+                  3,
+                  2,
+                  3,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  4,
+                  2,
+                  3,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "8": 72,
+                "7": 24,
+                "5": 12,
+                "6": 16
+              }
+            }
+          },
+          {
+            "name": "c_dual_t3_r1_1",
+            "type": "lower",
+            "multiplier": [
+              425087,
+              9379469
+            ],
+            "bound": [
+              1650,
+              1
+            ],
+            "coeffs_k": {
+              "8": [
+                7,
+                2703360
+              ],
+              "6": [
+                1,
+                29568
+              ],
+              "5": [
+                1,
+                29568
+              ],
+              "7": [
+                1,
+                337920
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 3,
+              "basis": [
+                [
+                  2,
+                  1,
+                  0,
+                  1,
+                  2,
+                  0,
+                  2,
+                  0,
+                  0,
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  2,
+                  2,
+                  2,
+                  1,
+                  0,
+                  3,
+                  0,
+                  0,
+                  1,
+                  4
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  2,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  3,
+                  2
+                ]
+              ],
+              "omega": {
+                "8": 28,
+                "6": 64,
+                "5": 16,
+                "7": 16
+              }
+            }
+          },
+          {
+            "name": "c_dual_t5_r1_0",
+            "type": "lower",
+            "multiplier": [
+              495,
+              131072
+            ],
+            "bound": [
+              1756650,
+              1
+            ],
+            "coeffs_k": {
+              "8": [
+                131,
+                2703360
+              ],
+              "7": [
+                13,
+                67584
+              ],
+              "6": [
+                5,
+                9856
+              ],
+              "4": [
+                5,
+                2112
+              ],
+              "5": [
+                1,
+                1232
+              ],
+              "3": [
+                1,
+                660
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 5,
+              "basis": [
+                [
+                  0,
+                  1,
+                  0,
+                  3,
+                  0,
+                  0,
+                  1,
+                  1,
+                  0,
+                  3,
+                  2
+                ],
+                [
+                  0,
+                  4,
+                  1,
+                  2,
+                  4,
+                  0,
+                  3,
+                  0,
+                  0,
+                  4,
+                  2
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  4,
+                  3,
+                  0,
+                  0,
+                  2,
+                  0,
+                  4,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  2,
+                  2,
+                  0,
+                  4,
+                  4,
+                  0,
+                  3,
+                  2
+                ],
+                [
+                  0,
+                  0,
+                  3,
+                  4,
+                  3,
+                  0,
+                  3,
+                  0,
+                  0,
+                  1,
+                  0
+                ]
+              ],
+              "omega": {
+                "8": 524,
+                "7": 1040,
+                "6": 960,
+                "4": 200,
+                "5": 384,
+                "3": 16
+              }
+            }
+          },
+          {
+            "name": "c_dual_t2_r2_0",
+            "type": "lower",
+            "multiplier": [
+              1122677,
+              2132685
+            ],
+            "bound": [
+              150,
+              1
+            ],
+            "coeffs_k": {
+              "7": [
+                1,
+                337920
+              ],
+              "6": [
+                1,
+                236544
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 2,
+              "basis": [
+                [
+                  3,
+                  0,
+                  4,
+                  0,
+                  1,
+                  1,
+                  0,
+                  1,
+                  1,
+                  2,
+                  0
+                ],
+                [
+                  4,
+                  0,
+                  0,
+                  0,
+                  3,
+                  1,
+                  4,
+                  4,
+                  0,
+                  4,
+                  0
+                ]
+              ],
+              "omega": {
+                "7": 16,
+                "6": 8
+              }
+            }
+          },
+          {
+            "name": "c_dual_t2_r4_0",
+            "type": "lower",
+            "multiplier": [
+              1,
+              1
+            ],
+            "bound": [
+              150,
+              1
+            ],
+            "coeffs_k": {
+              "11": [
+                3,
+                1048576
+              ],
+              "7": [
+                1,
+                675840
+              ],
+              "8": [
+                1,
+                2703360
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 2,
+              "basis": [
+                [
+                  0,
+                  0,
+                  1,
+                  2,
+                  1,
+                  4,
+                  3,
+                  0,
+                  2,
+                  0,
+                  4
+                ],
+                [
+                  4,
+                  1,
+                  4,
+                  4,
+                  4,
+                  3,
+                  2,
+                  3,
+                  4,
+                  2,
+                  1
+                ]
+              ],
+              "omega": {
+                "11": 12,
+                "7": 8,
+                "8": 4
+              }
+            }
+          },
+          {
+            "name": "c_dual_t5_r5_0",
+            "type": "lower",
+            "multiplier": [
+              165,
+              458752
+            ],
+            "bound": [
+              1756650,
+              1
+            ],
+            "coeffs_k": {
+              "5": [
+                3,
+                2816
+              ],
+              "4": [
+                7,
+                4224
+              ],
+              "7": [
+                5,
+                24576
+              ],
+              "6": [
+                5,
+                11264
+              ],
+              "8": [
+                1,
+                21120
+              ],
+              "3": [
+                7,
+                2640
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 5,
+              "basis": [
+                [
+                  0,
+                  1,
+                  4,
+                  0,
+                  0,
+                  3,
+                  0,
+                  1,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  2,
+                  1,
+                  0,
+                  0,
+                  0,
+                  4,
+                  4
+                ],
+                [
+                  4,
+                  0,
+                  2,
+                  0,
+                  2,
+                  0,
+                  0,
+                  1,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  2,
+                  0,
+                  2,
+                  0,
+                  0,
+                  2,
+                  0,
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  3,
+                  0,
+                  0,
+                  0,
+                  4,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "5": 504,
+                "4": 140,
+                "7": 1100,
+                "6": 840,
+                "8": 512,
+                "3": 28
+              }
+            }
+          }
+        ]
+      }
+    },
+    "A5(8,4)_M2240": {
+      "n": 8,
+      "d": 4,
+      "M": 2240,
+      "new_ub": 2239,
+      "brouwer_ub": 2291,
+      "delsarte_lp": 2291.6667,
+      "delsarte_floor": 2291,
+      "net_drop_vs_brouwer": 52,
+      "net_drop_vs_delsarte": 52,
+      "galois_decisive": false,
+      "galois_active": false,
+      "self_contained_no_cap": true,
+      "used_capacity": false,
+      "U_table_used": {
+        "1": 489,
+        "2": 125,
+        "3": 25
+      },
+      "diag": {
+        "verify_msg": "VERIFIED EXACT: farkas_val = -2.674948e+01 < 0 (5 active cuts)",
+        "round": 1,
+        "z_opt": 0.00012821162670673125,
+        "elapsed": 0.06978368759155273,
+        "total_cuts": 48
+      },
+      "cert": {
+        "scheme": "quinary_hamming",
+        "n": 8,
+        "d": 4,
+        "M": 2240,
+        "var_indices": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "v_eq": [
+          988696,
+          98869
+        ],
+        "farkas_value": [
+          -21157555,
+          790952
+        ],
+        "farkas_value_float": -26.749480373018844,
+        "num_active_cuts": 5,
+        "active_cuts": [
+          {
+            "name": "delsarte_k4",
+            "type": "lower",
+            "multiplier": [
+              1,
+              6400
+            ],
+            "bound": [
+              0,
+              1
+            ],
+            "coeffs_k": {
+              "4": [
+                1,
+                1
+              ]
+            },
+            "meta": {
+              "family": "delsarte",
+              "k": 4,
+              "galois_amgm_floor": false
+            }
+          },
+          {
+            "name": "delsarte_k7",
+            "type": "lower",
+            "multiplier": [
+              10,
+              98869
+            ],
+            "bound": [
+              0,
+              1
+            ],
+            "coeffs_k": {
+              "7": [
+                1,
+                1
+              ]
+            },
+            "meta": {
+              "family": "delsarte",
+              "k": 7,
+              "galois_amgm_floor": false
+            }
+          },
+          {
+            "name": "coord_int_t4",
+            "type": "primal_integrality",
+            "multiplier": [
+              1,
+              32
+            ],
+            "bound": [
+              94900,
+              1
+            ],
+            "coeffs_k": null,
+            "meta": {
+              "family": "primal_integrality",
+              "t": 4,
+              "r": 4,
+              "basis_V": [
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega_V": {
+                "1": 16,
+                "2": 96,
+                "3": 256,
+                "4": 256
+              }
+            }
+          },
+          {
+            "name": "struct_block_w2_t2",
+            "type": "lower",
+            "multiplier": [
+              3,
+              40
+            ],
+            "bound": [
+              150,
+              1
+            ],
+            "coeffs_k": {
+              "4": [
+                1,
+                1120
+              ],
+              "2": [
+                1,
+                56
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 2,
+              "basis": [
+                [
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "4": 16,
+                "2": 8
+              }
+            }
+          },
+          {
+            "name": "c_dual_t2_r0_0",
+            "type": "lower",
+            "multiplier": [
+              1,
+              1
+            ],
+            "bound": [
+              150,
+              1
+            ],
+            "coeffs_k": {
+              "7": [
+                1,
+                8192
+              ],
+              "3": [
+                1,
+                896
+              ],
+              "4": [
+                1,
+                4480
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 2,
+              "basis": [
+                [
+                  4,
+                  1,
+                  0,
+                  2,
+                  4,
+                  3,
+                  3,
+                  2
+                ],
+                [
+                  2,
+                  1,
+                  0,
+                  2,
+                  4,
+                  4,
+                  4,
+                  1
+                ]
+              ],
+              "omega": {
+                "7": 16,
+                "3": 4,
+                "4": 4
+              }
+            }
+          }
+        ]
+      }
+    },
+    "A5(9,4)_M9584": {
+      "n": 9,
+      "d": 4,
+      "M": 9584,
+      "new_ub": 9583,
+      "brouwer_ub": 9672,
+      "delsarte_lp": 9672.619,
+      "delsarte_floor": 9672,
+      "net_drop_vs_brouwer": 89,
+      "net_drop_vs_delsarte": 89,
+      "galois_decisive": false,
+      "galois_active": false,
+      "self_contained_no_cap": true,
+      "used_capacity": false,
+      "U_table_used": {
+        "1": 2239,
+        "2": 489,
+        "3": 125,
+        "4": 25
+      },
+      "diag": {
+        "verify_msg": "VERIFIED EXACT: farkas_val = -9.602761e+02 < 0 (6 active cuts)",
+        "round": 2,
+        "z_opt": 0.000306434674763989,
+        "elapsed": 0.1539609432220459,
+        "total_cuts": 56
+      },
+      "cert": {
+        "scheme": "quinary_hamming",
+        "n": 9,
+        "d": 4,
+        "M": 9584,
+        "var_indices": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "v_eq": [
+          5391,
+          163
+        ],
+        "farkas_value": [
+          -156525,
+          163
+        ],
+        "farkas_value_float": -960.2760736196319,
+        "num_active_cuts": 6,
+        "active_cuts": [
+          {
+            "name": "coord_int_t5",
+            "type": "primal_integrality",
+            "multiplier": [
+              9,
+              326
+            ],
+            "bound": [
+              609444,
+              1
+            ],
+            "coeffs_k": null,
+            "meta": {
+              "family": "primal_integrality",
+              "t": 5,
+              "r": 4,
+              "basis_V": [
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega_V": {
+                "1": 16,
+                "2": 96,
+                "3": 256,
+                "4": 256
+              }
+            }
+          },
+          {
+            "name": "struct_zerosum_t4",
+            "type": "lower",
+            "multiplier": [
+              3,
+              163
+            ],
+            "bound": [
+              86944,
+              1
+            ],
+            "coeffs_k": {
+              "3": [
+                5,
+                224
+              ],
+              "2": [
+                5,
+                72
+              ],
+              "5": [
+                17,
+                10752
+              ],
+              "4": [
+                65,
+                8064
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 4,
+              "basis": [
+                [
+                  1,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "3": 120,
+                "2": 40,
+                "5": 204,
+                "4": 260
+              }
+            }
+          },
+          {
+            "name": "struct_rs5_k2_t2",
+            "type": "lower",
+            "multiplier": [
+              1,
+              1
+            ],
+            "bound": [
+              144,
+              1
+            ],
+            "coeffs_k": {
+              "5": [
+                1,
+                32256
+              ],
+              "4": [
+                5,
+                8064
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 2,
+              "basis": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "5": 4,
+                "4": 20
+              }
+            }
+          },
+          {
+            "name": "struct_rs5_k3_t3",
+            "type": "lower",
+            "multiplier": [
+              7,
+              163
+            ],
+            "bound": [
+              3444,
+              1
+            ],
+            "coeffs_k": {
+              "5": [
+                11,
+                32256
+              ],
+              "3": [
+                5,
+                672
+              ],
+              "4": [
+                5,
+                4032
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 3,
+              "basis": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  4,
+                  4,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "5": 44,
+                "3": 40,
+                "4": 40
+              }
+            }
+          },
+          {
+            "name": "struct_simplex6_t2",
+            "type": "lower",
+            "multiplier": [
+              125,
+              326
+            ],
+            "bound": [
+              144,
+              1
+            ],
+            "coeffs_k": {
+              "5": [
+                1,
+                5376
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 2,
+              "basis": [
+                [
+                  1,
+                  0,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  1,
+                  2,
+                  3,
+                  4,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "5": 24
+              }
+            }
+          },
+          {
+            "name": "c_dual_t3_r1_0",
+            "type": "lower",
+            "multiplier": [
+              128,
+              163
+            ],
+            "bound": [
+              3444,
+              1
+            ],
+            "coeffs_k": {
+              "8": [
+                1,
+                6144
+              ],
+              "5": [
+                1,
+                5376
+              ],
+              "3": [
+                1,
+                1344
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 3,
+              "basis": [
+                [
+                  3,
+                  0,
+                  0,
+                  0,
+                  3,
+                  4,
+                  2,
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  3,
+                  2,
+                  4,
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  3,
+                  0
+                ]
+              ],
+              "omega": {
+                "8": 96,
+                "5": 24,
+                "3": 4
+              }
+            }
+          }
+        ]
+      }
+    },
+    "A5(10,4)_M43562": {
+      "n": 10,
+      "d": 4,
+      "M": 43562,
+      "new_ub": 43561,
+      "brouwer_ub": 44642,
+      "delsarte_lp": 44642.8571,
+      "delsarte_floor": 44642,
+      "net_drop_vs_brouwer": 1081,
+      "net_drop_vs_delsarte": 1081,
+      "galois_decisive": false,
+      "galois_active": false,
+      "self_contained_no_cap": true,
+      "used_capacity": false,
+      "U_table_used": {
+        "1": 9583,
+        "2": 2239,
+        "3": 489,
+        "4": 125,
+        "5": 25
+      },
+      "diag": {
+        "verify_msg": "VERIFIED EXACT: farkas_val = -1.688505e+01 < 0 (7 active cuts)",
+        "round": 3,
+        "z_opt": 1.8538805361061193e-06,
+        "elapsed": 0.27684569358825684,
+        "total_cuts": 80
+      },
+      "cert": {
+        "scheme": "quinary_hamming",
+        "n": 10,
+        "d": 4,
+        "M": 43562,
+        "var_indices": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "v_eq": [
+          1372203,
+          71738
+        ],
+        "farkas_value": [
+          -605650,
+          35869
+        ],
+        "farkas_value_float": -16.88505394630461,
+        "num_active_cuts": 7,
+        "active_cuts": [
+          {
+            "name": "coord_int_t6",
+            "type": "primal_integrality",
+            "multiplier": [
+              567,
+              143476
+            ],
+            "bound": [
+              40789656,
+              1
+            ],
+            "coeffs_k": null,
+            "meta": {
+              "family": "primal_integrality",
+              "t": 6,
+              "r": 4,
+              "basis_V": [
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega_V": {
+                "1": 16,
+                "2": 96,
+                "3": 256,
+                "4": 256
+              }
+            }
+          },
+          {
+            "name": "struct_zerosum_t5",
+            "type": "lower",
+            "multiplier": [
+              81,
+              35869
+            ],
+            "bound": [
+              552156,
+              1
+            ],
+            "coeffs_k": {
+              "5": [
+                17,
+                3584
+              ],
+              "6": [
+                41,
+                43008
+              ],
+              "2": [
+                1,
+                12
+              ],
+              "4": [
+                13,
+                896
+              ],
+              "3": [
+                1,
+                32
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 5,
+              "basis": [
+                [
+                  1,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "5": 1224,
+                "6": 820,
+                "2": 60,
+                "4": 780,
+                "3": 240
+              }
+            }
+          },
+          {
+            "name": "struct_simplex6_t2",
+            "type": "lower",
+            "multiplier": [
+              34217,
+              215214
+            ],
+            "bound": [
+              156,
+              1
+            ],
+            "coeffs_k": {
+              "5": [
+                1,
+                10752
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 2,
+              "basis": [
+                [
+                  1,
+                  0,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  1,
+                  2,
+                  3,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "5": 24
+              }
+            }
+          },
+          {
+            "name": "struct_mds6_k3_t3",
+            "type": "lower",
+            "multiplier": [
+              2545,
+              35869
+            ],
+            "bound": [
+              3906,
+              1
+            ],
+            "coeffs_k": {
+              "6": [
+                1,
+                21504
+              ],
+              "4": [
+                1,
+                896
+              ],
+              "5": [
+                1,
+                10752
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 3,
+              "basis": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  4,
+                  4,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "6": 40,
+                "4": 60,
+                "5": 24
+              }
+            }
+          },
+          {
+            "name": "struct_hamming6_t4",
+            "type": "lower",
+            "multiplier": [
+              513,
+              35869
+            ],
+            "bound": [
+              82156,
+              1
+            ],
+            "coeffs_k": {
+              "5": [
+                11,
+                10752
+              ],
+              "3": [
+                1,
+                96
+              ],
+              "4": [
+                1,
+                448
+              ],
+              "6": [
+                1,
+                5376
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 4,
+              "basis": [
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  4,
+                  3,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  4,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "5": 264,
+                "3": 80,
+                "4": 120,
+                "6": 160
+              }
+            }
+          },
+          {
+            "name": "c_dual_t2_r1_0",
+            "type": "lower",
+            "multiplier": [
+              1,
+              1
+            ],
+            "bound": [
+              156,
+              1
+            ],
+            "coeffs_k": {
+              "6": [
+                1,
+                43008
+              ],
+              "5": [
+                1,
+                64512
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 2,
+              "basis": [
+                [
+                  1,
+                  2,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  4,
+                  0,
+                  0,
+                  1,
+                  2,
+                  3,
+                  0,
+                  4,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "6": 20,
+                "5": 4
+              }
+            }
+          },
+          {
+            "name": "c_dual_t3_r2_1",
+            "type": "lower",
+            "multiplier": [
+              12288,
+              35869
+            ],
+            "bound": [
+              3906,
+              1
+            ],
+            "coeffs_k": {
+              "9": [
+                3,
+                81920
+              ],
+              "5": [
+                1,
+                10752
+              ],
+              "4": [
+                1,
+                13440
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 3,
+              "basis": [
+                [
+                  4,
+                  1,
+                  3,
+                  3,
+                  1,
+                  2,
+                  2,
+                  0,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  4,
+                  1,
+                  2,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  4,
+                  4,
+                  3,
+                  0,
+                  0,
+                  0,
+                  0,
+                  4
+                ]
+              ],
+              "omega": {
+                "9": 96,
+                "5": 24,
+                "4": 4
+              }
+            }
+          }
+        ]
+      }
+    },
+    "A5(11,4)_M209887": {
+      "n": 11,
+      "d": 4,
+      "M": 209887,
+      "new_ub": 209886,
+      "brouwer_ub": 217013,
+      "delsarte_lp": 217013.8889,
+      "delsarte_floor": 217013,
+      "net_drop_vs_brouwer": 7127,
+      "net_drop_vs_delsarte": 7127,
+      "galois_decisive": false,
+      "galois_active": false,
+      "self_contained_no_cap": true,
+      "used_capacity": false,
+      "U_table_used": {
+        "1": 43561,
+        "2": 9583,
+        "3": 2239,
+        "4": 489,
+        "5": 125
+      },
+      "diag": {
+        "verify_msg": "VERIFIED EXACT: farkas_val = -3.516595e+01 < 0 (8 active cuts)",
+        "round": 4,
+        "z_opt": 7.572086550096742e-07,
+        "elapsed": 0.4435427188873291,
+        "total_cuts": 91
+      },
+      "cert": {
+        "scheme": "quinary_hamming",
+        "n": 11,
+        "d": 4,
+        "M": 209887,
+        "var_indices": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "v_eq": [
+          185120334,
+          2289715
+        ],
+        "farkas_value": [
+          -16104000,
+          457943
+        ],
+        "farkas_value_float": -35.16594860059003,
+        "num_active_cuts": 8,
+        "active_cuts": [
+          {
+            "name": "coord_int_t7",
+            "type": "primal_integrality",
+            "multiplier": [
+              294,
+              457943
+            ],
+            "bound": [
+              1313462856,
+              1
+            ],
+            "coeffs_k": null,
+            "meta": {
+              "family": "primal_integrality",
+              "t": 7,
+              "r": 4,
+              "basis_V": [
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega_V": {
+                "1": 16,
+                "2": 96,
+                "3": 256,
+                "4": 256
+              }
+            }
+          },
+          {
+            "name": "c_dual_t2_r0_0",
+            "type": "lower",
+            "multiplier": [
+              1,
+              1
+            ],
+            "bound": [
+              156,
+              1
+            ],
+            "coeffs_k": {
+              "7": [
+                1,
+                337920
+              ],
+              "6": [
+                1,
+                236544
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 2,
+              "basis": [
+                [
+                  4,
+                  1,
+                  0,
+                  1,
+                  0,
+                  3,
+                  0,
+                  4,
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  3,
+                  1,
+                  1,
+                  0,
+                  0,
+                  1,
+                  0,
+                  2
+                ]
+              ],
+              "omega": {
+                "7": 16,
+                "6": 8
+              }
+            }
+          },
+          {
+            "name": "c_dual_t4_r0_0",
+            "type": "lower",
+            "multiplier": [
+              35049,
+              1831772
+            ],
+            "bound": [
+              57856,
+              1
+            ],
+            "coeffs_k": {
+              "4": [
+                9,
+                7040
+              ],
+              "5": [
+                1,
+                3584
+              ],
+              "7": [
+                1,
+                42240
+              ],
+              "6": [
+                31,
+                236544
+              ],
+              "3": [
+                1,
+                1320
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 4,
+              "basis": [
+                [
+                  4,
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2,
+                  0,
+                  2
+                ],
+                [
+                  2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  2,
+                  1,
+                  3,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  2,
+                  0,
+                  0,
+                  0,
+                  3,
+                  1,
+                  2,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  3,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2,
+                  1,
+                  0
+                ]
+              ],
+              "omega": {
+                "4": 108,
+                "5": 132,
+                "7": 128,
+                "6": 248,
+                "3": 8
+              }
+            }
+          },
+          {
+            "name": "c_dual_t2_r1_0",
+            "type": "lower",
+            "multiplier": [
+              162099,
+              457943
+            ],
+            "bound": [
+              156,
+              1
+            ],
+            "coeffs_k": {
+              "5": [
+                1,
+                118272
+              ],
+              "6": [
+                5,
+                473088
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 2,
+              "basis": [
+                [
+                  1,
+                  1,
+                  0,
+                  0,
+                  2,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1,
+                  0,
+                  0,
+                  0,
+                  4,
+                  2,
+                  1,
+                  0,
+                  0,
+                  2
+                ]
+              ],
+              "omega": {
+                "5": 4,
+                "6": 20
+              }
+            }
+          },
+          {
+            "name": "c_dual_t4_r1_0",
+            "type": "lower",
+            "multiplier": [
+              9387,
+              1831772
+            ],
+            "bound": [
+              57856,
+              1
+            ],
+            "coeffs_k": {
+              "5": [
+                19,
+                39424
+              ],
+              "7": [
+                3,
+                112640
+              ],
+              "6": [
+                23,
+                236544
+              ],
+              "3": [
+                1,
+                440
+              ],
+              "4": [
+                1,
+                1920
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 4,
+              "basis": [
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  2,
+                  2,
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  0,
+                  4,
+                  1,
+                  0,
+                  3,
+                  0,
+                  4,
+                  0,
+                  3,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  4,
+                  1,
+                  0,
+                  2,
+                  2,
+                  0,
+                  0,
+                  4,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  2,
+                  0,
+                  0,
+                  0,
+                  1,
+                  3,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "omega": {
+                "5": 228,
+                "7": 144,
+                "6": 184,
+                "3": 24,
+                "4": 44
+              }
+            }
+          },
+          {
+            "name": "c_dual_t3_r2_1",
+            "type": "lower",
+            "multiplier": [
+              372843,
+              2289715
+            ],
+            "bound": [
+              1356,
+              1
+            ],
+            "coeffs_k": {
+              "5": [
+                1,
+                16896
+              ],
+              "10": [
+                3,
+                360448
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 3,
+              "basis": [
+                [
+                  1,
+                  2,
+                  3,
+                  3,
+                  0,
+                  3,
+                  4,
+                  2,
+                  2,
+                  3,
+                  2
+                ],
+                [
+                  0,
+                  0,
+                  2,
+                  3,
+                  4,
+                  0,
+                  3,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  3,
+                  3,
+                  0,
+                  0,
+                  4,
+                  0,
+                  2,
+                  0,
+                  2
+                ]
+              ],
+              "omega": {
+                "5": 28,
+                "10": 96
+              }
+            }
+          },
+          {
+            "name": "c_dual_t2_r3_0",
+            "type": "lower",
+            "multiplier": [
+              45704,
+              457943
+            ],
+            "bound": [
+              156,
+              1
+            ],
+            "coeffs_k": {
+              "6": [
+                1,
+                473088
+              ],
+              "10": [
+                3,
+                2883584
+              ],
+              "7": [
+                1,
+                675840
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 2,
+              "basis": [
+                [
+                  0,
+                  1,
+                  2,
+                  1,
+                  0,
+                  0,
+                  4,
+                  0,
+                  1,
+                  4,
+                  0
+                ],
+                [
+                  2,
+                  1,
+                  3,
+                  1,
+                  0,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  3
+                ]
+              ],
+              "omega": {
+                "6": 4,
+                "10": 12,
+                "7": 8
+              }
+            }
+          },
+          {
+            "name": "c_primal_t6_r3_0",
+            "type": "primal_integrality",
+            "multiplier": [
+              147,
+              457943
+            ],
+            "bound": [
+              59931606,
+              1
+            ],
+            "coeffs_k": null,
+            "meta": {
+              "family": "primal_integrality",
+              "t": 6,
+              "r": 5,
+              "basis_V": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  3,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  4,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  4,
+                  2,
+                  3,
+                  0,
+                  3,
+                  0,
+                  0,
+                  3,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "omega_V": {
+                "10": 1024,
+                "9": 384,
+                "1": 16,
+                "11": 1024,
+                "3": 256,
+                "4": 256,
+                "8": 64,
+                "2": 96,
+                "7": 4
+              }
+            }
+          }
+        ]
+      }
+    },
+    "A5(8,5)_M625": {
+      "n": 8,
+      "d": 5,
+      "M": 625,
+      "new_ub": 624,
+      "brouwer_ub": 435,
+      "delsarte_lp": 625.0,
+      "delsarte_floor": 625,
+      "diag": {
+        "verify_msg": "VERIFIED TRIVIAL CAPACITY: M=625 > 5^1 * 87",
+        "elapsed": 0.0001850128173828125,
+        "round": -1
+      },
+      "cert": {
+        "scheme": "quinary_hamming",
+        "n": 8,
+        "d": 5,
+        "M": 625,
+        "trivial_capacity": true,
+        "s": 1,
+        "U_s": 87
+      }
+    },
+    "A5(9,5)_M2291": {
+      "n": 9,
+      "d": 5,
+      "M": 2291,
+      "new_ub": 2290,
+      "brouwer_ub": 2152,
+      "delsarte_lp": 2291.6667,
+      "delsarte_floor": 2291,
+      "diag": {
+        "verify_msg": "VERIFIED TRIVIAL CAPACITY: M=2291 > 5^1 * 435",
+        "elapsed": 0.00023746490478515625,
+        "round": -1
+      },
+      "cert": {
+        "scheme": "quinary_hamming",
+        "n": 9,
+        "d": 5,
+        "M": 2291,
+        "trivial_capacity": true,
+        "s": 1,
+        "U_s": 435
+      }
+    },
+    "A5(10,5)_M9672": {
+      "n": 10,
+      "d": 5,
+      "M": 9672,
+      "new_ub": 9671,
+      "brouwer_ub": 9559,
+      "delsarte_lp": 9672.619,
+      "delsarte_floor": 9672,
+      "diag": {
+        "verify_msg": "VERIFIED EXACT: farkas_val = -1.354065e+03 < 0 (6 active cuts)",
+        "round": 0,
+        "z_opt": 0.007988833238068427,
+        "elapsed": 0.005053043365478516,
+        "total_cuts": 73
+      },
+      "cert": {
+        "scheme": "quinary_hamming",
+        "n": 10,
+        "d": 5,
+        "M": 9672,
+        "var_indices": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "v_eq": [
+          3627,
+          2048
+        ],
+        "farkas_value": [
+          -2773125,
+          2048
+        ],
+        "farkas_value_float": -1354.06494140625,
+        "num_active_cuts": 6,
+        "active_cuts": [
+          {
+            "name": "sub1d_k8",
+            "type": "lower",
+            "multiplier": [
+              1,
+              1
+            ],
+            "bound": [
+              6,
+              1
+            ],
+            "coeffs_k": {
+              "8": [
+                1,
+                737280
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 1,
+              "basis": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "8": 4
+              }
+            }
+          },
+          {
+            "name": "coord_int_t5",
+            "type": "primal_integrality",
+            "multiplier": [
+              3,
+              2048
+            ],
+            "bound": [
+              839916,
+              1
+            ],
+            "coeffs_k": null,
+            "meta": {
+              "family": "primal_integrality",
+              "t": 5,
+              "r": 5,
+              "basis_V": [
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega_V": {
+                "1": 20,
+                "2": 160,
+                "3": 640,
+                "4": 1280,
+                "5": 1024
+              }
+            }
+          },
+          {
+            "name": "struct_zerosum_t4",
+            "type": "lower",
+            "multiplier": [
+              1,
+              1024
+            ],
+            "bound": [
+              97416,
+              1
+            ],
+            "coeffs_k": {
+              "4": [
+                13,
+                2688
+              ],
+              "2": [
+                1,
+                18
+              ],
+              "3": [
+                1,
+                64
+              ],
+              "5": [
+                17,
+                21504
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 4,
+              "basis": [
+                [
+                  1,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "4": 260,
+                "2": 40,
+                "3": 120,
+                "5": 204
+              }
+            }
+          },
+          {
+            "name": "struct_rs5_k2_t2",
+            "type": "lower",
+            "multiplier": [
+              229,
+              5120
+            ],
+            "bound": [
+              66,
+              1
+            ],
+            "coeffs_k": {
+              "4": [
+                1,
+                2688
+              ],
+              "5": [
+                1,
+                64512
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 2,
+              "basis": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "4": 20,
+                "5": 4
+              }
+            }
+          },
+          {
+            "name": "struct_rs5_k3_t3",
+            "type": "lower",
+            "multiplier": [
+              33,
+              5120
+            ],
+            "bound": [
+              3666,
+              1
+            ],
+            "coeffs_k": {
+              "4": [
+                1,
+                1344
+              ],
+              "3": [
+                1,
+                192
+              ],
+              "5": [
+                11,
+                64512
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 3,
+              "basis": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  4,
+                  4,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "4": 40,
+                "3": 40,
+                "5": 44
+              }
+            }
+          },
+          {
+            "name": "struct_simplex6_t2",
+            "type": "lower",
+            "multiplier": [
+              571,
+              10240
+            ],
+            "bound": [
+              66,
+              1
+            ],
+            "coeffs_k": {
+              "5": [
+                1,
+                10752
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 2,
+              "basis": [
+                [
+                  1,
+                  0,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  1,
+                  2,
+                  3,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "5": 24
+              }
+            }
+          }
+        ]
+      }
+    },
+    "A5(11,5)_M43562": {
+      "n": 11,
+      "d": 5,
+      "M": 43562,
+      "new_ub": 43561,
+      "brouwer_ub": 44379,
+      "delsarte_lp": 44642.8571,
+      "delsarte_floor": 44642,
+      "net_drop_vs_brouwer": 818,
+      "net_drop_vs_delsarte": 1081,
+      "galois_decisive": true,
+      "galois_active": false,
+      "self_contained_no_cap": true,
+      "used_capacity": false,
+      "U_table_used": {
+        "1": 9559,
+        "2": 2152,
+        "3": 435,
+        "4": 87,
+        "5": 25
+      },
+      "diag": {
+        "verify_msg": "VERIFIED EXACT: farkas_val = -2.580166e+00 < 0 (7 active cuts)",
+        "round": 3,
+        "z_opt": 1.8538805400813985e-06,
+        "elapsed": 0.21845316886901855,
+        "total_cuts": 85
+      },
+      "cert": {
+        "scheme": "quinary_hamming",
+        "n": 11,
+        "d": 5,
+        "M": 43562,
+        "var_indices": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "v_eq": [
+          47112066236650651433,
+          2462949159023781120
+        ],
+        "farkas_value": [
+          -181566206120612165,
+          70369975972108032
+        ],
+        "farkas_value_float": -2.580165810950086,
+        "num_active_cuts": 7,
+        "active_cuts": [
+          {
+            "name": "coord_int_t6",
+            "type": "primal_integrality",
+            "multiplier": [
+              363,
+              91855
+            ],
+            "bound": [
+              40789656,
+              1
+            ],
+            "coeffs_k": null,
+            "meta": {
+              "family": "primal_integrality",
+              "t": 6,
+              "r": 5,
+              "basis_V": [
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega_V": {
+                "1": 20,
+                "2": 160,
+                "3": 640,
+                "4": 1280,
+                "5": 1024
+              }
+            }
+          },
+          {
+            "name": "struct_zerosum_t5",
+            "type": "lower",
+            "multiplier": [
+              81,
+              35869
+            ],
+            "bound": [
+              552156,
+              1
+            ],
+            "coeffs_k": {
+              "4": [
+                13,
+                1408
+              ],
+              "3": [
+                1,
+                44
+              ],
+              "5": [
+                51,
+                19712
+              ],
+              "6": [
+                205,
+                473088
+              ],
+              "2": [
+                3,
+                44
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 5,
+              "basis": [
+                [
+                  1,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "4": 780,
+                "3": 240,
+                "5": 1224,
+                "6": 820,
+                "2": 60
+              }
+            }
+          },
+          {
+            "name": "struct_simplex6_t2",
+            "type": "lower",
+            "multiplier": [
+              10049,
+              63205
+            ],
+            "bound": [
+              156,
+              1
+            ],
+            "coeffs_k": {
+              "5": [
+                1,
+                19712
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 2,
+              "basis": [
+                [
+                  1,
+                  0,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  1,
+                  2,
+                  3,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "5": 24
+              }
+            }
+          },
+          {
+            "name": "struct_mds6_k3_t3",
+            "type": "lower",
+            "multiplier": [
+              2545,
+              35869
+            ],
+            "bound": [
+              3906,
+              1
+            ],
+            "coeffs_k": {
+              "4": [
+                1,
+                1408
+              ],
+              "6": [
+                5,
+                236544
+              ],
+              "5": [
+                1,
+                19712
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 3,
+              "basis": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  4,
+                  4,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "4": 60,
+                "6": 40,
+                "5": 24
+              }
+            }
+          },
+          {
+            "name": "struct_hamming6_t4",
+            "type": "lower",
+            "multiplier": [
+              513,
+              35869
+            ],
+            "bound": [
+              82156,
+              1
+            ],
+            "coeffs_k": {
+              "4": [
+                1,
+                704
+              ],
+              "3": [
+                1,
+                132
+              ],
+              "5": [
+                1,
+                1792
+              ],
+              "6": [
+                5,
+                59136
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 4,
+              "basis": [
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  4,
+                  3,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  4,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  4,
+                  1,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "4": 120,
+                "3": 80,
+                "5": 264,
+                "6": 160
+              }
+            }
+          },
+          {
+            "name": "c_dual_t3_r1_0",
+            "type": "lower",
+            "multiplier": [
+              12288,
+              35869
+            ],
+            "bound": [
+              3906,
+              1
+            ],
+            "coeffs_k": {
+              "9": [
+                3,
+                450560
+              ],
+              "5": [
+                1,
+                19712
+              ],
+              "4": [
+                1,
+                21120
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 3,
+              "basis": [
+                [
+                  3,
+                  4,
+                  0,
+                  2,
+                  3,
+                  2,
+                  1,
+                  2,
+                  3,
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  2,
+                  0,
+                  0,
+                  2,
+                  3,
+                  3,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  3,
+                  0,
+                  0,
+                  2,
+                  4,
+                  1,
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              "omega": {
+                "9": 96,
+                "5": 24,
+                "4": 4
+              }
+            }
+          },
+          {
+            "name": "c_dual_t2_r2_0",
+            "type": "lower",
+            "multiplier": [
+              1,
+              1
+            ],
+            "bound": [
+              156,
+              1
+            ],
+            "coeffs_k": {
+              "6": [
+                5,
+                473088
+              ],
+              "5": [
+                1,
+                118272
+              ]
+            },
+            "meta": {
+              "family": "integrality",
+              "t": 2,
+              "basis": [
+                [
+                  0,
+                  0,
+                  3,
+                  0,
+                  0,
+                  1,
+                  0,
+                  2,
+                  2,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  3,
+                  4,
+                  3,
+                  2,
+                  4
+                ]
+              ],
+              "omega": {
+                "6": 20,
+                "5": 4
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,1057 @@
+{
+  "reference": "Egan, Kotsireas, London, O Cathain (arXiv:2610.27175v1 Table 3 & 4) + Kolpakov (Hexagon 2611.01381v2)",
+  "audits": [
+    {
+      "t": 271,
+      "s_bound": 1000,
+      "known_prior_prime_T_orders_count": 44,
+      "known_prior_prime_T_orders": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97,
+        101,
+        103,
+        107,
+        109,
+        113,
+        127,
+        131,
+        137,
+        139,
+        151,
+        163,
+        181,
+        197,
+        257,
+        401,
+        521,
+        631,
+        641,
+        677
+      ],
+      "constructions_audited_count": 19,
+      "constructions_audited": [
+        "Paley_I",
+        "Paley_II",
+        "Sylvester",
+        "Spence",
+        "Mathon",
+        "Seberry_Whiteman",
+        "Cooper_Wallis_prior",
+        "Paley_Miyamoto",
+        "Miyamoto_I",
+        "Williamson",
+        "Miyamoto_II",
+        "Miyamoto_III",
+        "Agaian",
+        "Kronecker",
+        "CHK",
+        "CSZ",
+        "Seberry_Yamada_prior",
+        "Yamada",
+        "Direct_Small_le_10000"
+      ],
+      "strictly_newly_closed_count": 32,
+      "strictly_newly_closed_via_F_t_count": 17,
+      "strictly_newly_closed_via_G_t_count": 15,
+      "excluded_by_prior_19_count": 18,
+      "excluded_by_prior_19": [
+        {
+          "s": 157,
+          "N": 170188,
+          "family": "F_t (Cooper-Wallis + Turyn)",
+          "q_witness": {
+            "qF": 313
+          },
+          "prior_19_hits": [
+            "Paley_II",
+            "Williamson",
+            "Miyamoto_II"
+          ]
+        },
+        {
+          "s": 173,
+          "N": 187532,
+          "family": "G_t (Seberry-Yamada + Paley I)",
+          "q_witness": {
+            "qG": 691
+          },
+          "prior_19_hits": [
+            "Paley_I",
+            "Seberry_Yamada_prior"
+          ]
+        },
+        {
+          "s": 199,
+          "N": 215716,
+          "family": "F_t (Cooper-Wallis + Turyn)",
+          "q_witness": {
+            "qF": 397
+          },
+          "prior_19_hits": [
+            "Paley_II",
+            "Williamson",
+            "Miyamoto_II"
+          ]
+        },
+        {
+          "s": 263,
+          "N": 285092,
+          "family": "G_t (Seberry-Yamada + Paley I)",
+          "q_witness": {
+            "qG": 1051
+          },
+          "prior_19_hits": [
+            "Paley_I",
+            "Seberry_Yamada_prior"
+          ]
+        },
+        {
+          "s": 271,
+          "N": 293764,
+          "family": "F_t (Cooper-Wallis + Turyn)",
+          "q_witness": {
+            "qF": 541
+          },
+          "prior_19_hits": [
+            "Paley_Miyamoto",
+            "Miyamoto_I",
+            "Miyamoto_II",
+            "Yamada"
+          ]
+        },
+        {
+          "s": 307,
+          "N": 332788,
+          "family": "F_t (Cooper-Wallis + Turyn)",
+          "q_witness": {
+            "qF": 613
+          },
+          "prior_19_hits": [
+            "Paley_II",
+            "Williamson",
+            "Miyamoto_II"
+          ]
+        },
+        {
+          "s": 337,
+          "N": 365308,
+          "family": "F_t (Cooper-Wallis + Turyn)",
+          "q_witness": {
+            "qF": 673
+          },
+          "prior_19_hits": [
+            "Paley_II",
+            "Williamson",
+            "Miyamoto_II"
+          ]
+        },
+        {
+          "s": 379,
+          "N": 410836,
+          "family": "F_t (Cooper-Wallis + Turyn)",
+          "q_witness": {
+            "qF": 757
+          },
+          "prior_19_hits": [
+            "Paley_II",
+            "Williamson",
+            "Miyamoto_II"
+          ]
+        },
+        {
+          "s": 383,
+          "N": 415172,
+          "family": "G_t (Seberry-Yamada + Paley I)",
+          "q_witness": {
+            "qG": 1531
+          },
+          "prior_19_hits": [
+            "Paley_I",
+            "Seberry_Yamada_prior"
+          ]
+        },
+        {
+          "s": 421,
+          "N": 456364,
+          "family": "F_t (Cooper-Wallis + Turyn)",
+          "q_witness": {
+            "qF": 841
+          },
+          "prior_19_hits": [
+            "Paley_II",
+            "Williamson",
+            "Miyamoto_II"
+          ]
+        },
+        {
+          "s": 547,
+          "N": 592948,
+          "family": "F_t & G_t",
+          "q_witness": {
+            "qF": 1093,
+            "qG": 2187
+          },
+          "prior_19_hits": [
+            "Paley_II",
+            "Williamson",
+            "Miyamoto_II"
+          ]
+        },
+        {
+          "s": 683,
+          "N": 740372,
+          "family": "G_t (Seberry-Yamada + Paley I)",
+          "q_witness": {
+            "qG": 2731
+          },
+          "prior_19_hits": [
+            "Paley_I",
+            "Seberry_Yamada_prior"
+          ]
+        },
+        {
+          "s": 877,
+          "N": 950668,
+          "family": "F_t (Cooper-Wallis + Turyn)",
+          "q_witness": {
+            "qF": 1753
+          },
+          "prior_19_hits": [
+            "Paley_II",
+            "Williamson",
+            "Miyamoto_II"
+          ]
+        },
+        {
+          "s": 887,
+          "N": 961508,
+          "family": "G_t (Seberry-Yamada + Paley I)",
+          "q_witness": {
+            "qG": 3547
+          },
+          "prior_19_hits": [
+            "Paley_I",
+            "Seberry_Yamada_prior"
+          ]
+        },
+        {
+          "s": 911,
+          "N": 987524,
+          "family": "G_t (Seberry-Yamada + Paley I)",
+          "q_witness": {
+            "qG": 3643
+          },
+          "prior_19_hits": [
+            "Paley_I",
+            "Seberry_Yamada_prior"
+          ]
+        },
+        {
+          "s": 967,
+          "N": 1048228,
+          "family": "F_t (Cooper-Wallis + Turyn)",
+          "q_witness": {
+            "qF": 1933
+          },
+          "prior_19_hits": [
+            "Paley_II",
+            "Williamson",
+            "Miyamoto_II"
+          ]
+        },
+        {
+          "s": 977,
+          "N": 1059068,
+          "family": "G_t (Seberry-Yamada + Paley I)",
+          "q_witness": {
+            "qG": 3907
+          },
+          "prior_19_hits": [
+            "Paley_I",
+            "Seberry_Yamada_prior"
+          ]
+        },
+        {
+          "s": 997,
+          "N": 1080748,
+          "family": "F_t (Cooper-Wallis + Turyn)",
+          "q_witness": {
+            "qF": 1993
+          },
+          "prior_19_hits": [
+            "Paley_II",
+            "Williamson",
+            "Miyamoto_II"
+          ]
+        }
+      ],
+      "spot_checks": {
+        "113": {
+          "s": 113,
+          "N": 122492,
+          "T_s_already_known_prior": true,
+          "in_F_t_unconditional": false,
+          "qF_2s_minus_1": 225,
+          "in_G_t_unconditional": false,
+          "qG_4s_minus_1": 451,
+          "prior_19_hits": [
+            "Cooper_Wallis_prior"
+          ],
+          "strictly_first_closed_unconditional": false,
+          "audit_19": {
+            "Paley_I": {
+              "hit": false,
+              "reason": "N-1=122491 not prime power"
+            },
+            "Paley_II": {
+              "hit": false,
+              "reason": "N/2-1=61245 not prime power"
+            },
+            "Sylvester": {
+              "hit": false,
+              "reason": "N === 4 (mod 8), odd part > 1"
+            },
+            "Spence": {
+              "hit": false,
+              "reason": "m=30623 != 1+q+q^2 and != 3^k"
+            },
+            "Mathon": {
+              "hit": false,
+              "reason": "N/2-1=61245 != q^2(q+2)"
+            },
+            "Seberry_Whiteman": {
+              "hit": false,
+              "reason": "N/2-1=61245 != 5*9^(2k+1)"
+            },
+            "Cooper_Wallis_prior": {
+              "hit": true,
+              "reason": "T(113) known and W(271) Turyn"
+            },
+            "Paley_Miyamoto": {
+              "hit": false,
+              "reason": "m=30623=271*113 not a prime power"
+            },
+            "Miyamoto_I": {
+              "hit": false,
+              "reason": "m=30623 not a prime power"
+            },
+            "Williamson": {
+              "hit": false,
+              "reason": "no known direct Williamson W(30623) (not Turyn/Whiteman/Xia-Liu; m>63)"
+            },
+            "Miyamoto_II": {
+              "hit": false,
+              "reason": "m=30623 semiprime, does not satisfy Miyamoto II"
+            },
+            "Miyamoto_III": {
+              "hit": false,
+              "reason": "Miyamoto III yields 8q === 0 (mod 8), while N === 4 (mod 8)"
+            },
+            "Agaian": {
+              "hit": false,
+              "reason": "Agaian yields 8 | N, while N === 4 (mod 8)"
+            },
+            "Kronecker": {
+              "hit": false,
+              "reason": "Kronecker yields 16 | N, while N === 4 (mod 8)"
+            },
+            "CHK": {
+              "hit": false,
+              "reason": "CHK product theorems require 8 | N for odd semiprime products"
+            },
+            "CSZ": {
+              "hit": false,
+              "reason": "CSZ multiplication yields 8 | N, while N === 4 (mod 8)"
+            },
+            "Seberry_Yamada_prior": {
+              "hit": false,
+              "reason": "4*271-1=1083 (pp=False), T(113) unknown, T(271) is new"
+            },
+            "Yamada": {
+              "hit": false,
+              "reason": "m=30623 not a prime power === 1 (mod 8)"
+            },
+            "Direct_Small_le_10000": {
+              "hit": false,
+              "reason": "N=122492 > 10000"
+            }
+          }
+        },
+        "149": {
+          "s": 149,
+          "N": 161516,
+          "T_s_already_known_prior": false,
+          "in_F_t_unconditional": false,
+          "qF_2s_minus_1": 297,
+          "in_G_t_unconditional": false,
+          "qG_4s_minus_1": 595,
+          "prior_19_hits": [],
+          "strictly_first_closed_unconditional": false,
+          "audit_19": {
+            "Paley_I": {
+              "hit": false,
+              "reason": "N-1=161515 not prime power"
+            },
+            "Paley_II": {
+              "hit": false,
+              "reason": "N/2-1=80757 not prime power"
+            },
+            "Sylvester": {
+              "hit": false,
+              "reason": "N === 4 (mod 8), odd part > 1"
+            },
+            "Spence": {
+              "hit": false,
+              "reason": "m=40379 != 1+q+q^2 and != 3^k"
+            },
+            "Mathon": {
+              "hit": false,
+              "reason": "N/2-1=80757 != q^2(q+2)"
+            },
+            "Seberry_Whiteman": {
+              "hit": false,
+              "reason": "N/2-1=80757 != 5*9^(2k+1)"
+            },
+            "Cooper_Wallis_prior": {
+              "hit": false,
+              "reason": "m=271*149 semiprime; T(149) unknown and T(271) is new"
+            },
+            "Paley_Miyamoto": {
+              "hit": false,
+              "reason": "m=40379=271*149 not a prime power"
+            },
+            "Miyamoto_I": {
+              "hit": false,
+              "reason": "m=40379 not a prime power"
+            },
+            "Williamson": {
+              "hit": false,
+              "reason": "no known direct Williamson W(40379) (not Turyn/Whiteman/Xia-Liu; m>63)"
+            },
+            "Miyamoto_II": {
+              "hit": false,
+              "reason": "m=40379 semiprime, does not satisfy Miyamoto II"
+            },
+            "Miyamoto_III": {
+              "hit": false,
+              "reason": "Miyamoto III yields 8q === 0 (mod 8), while N === 4 (mod 8)"
+            },
+            "Agaian": {
+              "hit": false,
+              "reason": "Agaian yields 8 | N, while N === 4 (mod 8)"
+            },
+            "Kronecker": {
+              "hit": false,
+              "reason": "Kronecker yields 16 | N, while N === 4 (mod 8)"
+            },
+            "CHK": {
+              "hit": false,
+              "reason": "CHK product theorems require 8 | N for odd semiprime products"
+            },
+            "CSZ": {
+              "hit": false,
+              "reason": "CSZ multiplication yields 8 | N, while N === 4 (mod 8)"
+            },
+            "Seberry_Yamada_prior": {
+              "hit": false,
+              "reason": "4*271-1=1083 (pp=False), T(149) unknown, T(271) is new"
+            },
+            "Yamada": {
+              "hit": false,
+              "reason": "m=40379 not a prime power === 1 (mod 8)"
+            },
+            "Direct_Small_le_10000": {
+              "hit": false,
+              "reason": "N=161516 > 10000"
+            }
+          }
+        },
+        "211": {
+          "s": 211,
+          "N": 228724,
+          "T_s_already_known_prior": false,
+          "in_F_t_unconditional": true,
+          "qF_2s_minus_1": 421,
+          "in_G_t_unconditional": false,
+          "qG_4s_minus_1": 843,
+          "prior_19_hits": [],
+          "strictly_first_closed_unconditional": true,
+          "audit_19": {
+            "Paley_I": {
+              "hit": false,
+              "reason": "N-1=228723 not prime power"
+            },
+            "Paley_II": {
+              "hit": false,
+              "reason": "N/2-1=114361 not prime power"
+            },
+            "Sylvester": {
+              "hit": false,
+              "reason": "N === 4 (mod 8), odd part > 1"
+            },
+            "Spence": {
+              "hit": false,
+              "reason": "m=57181 != 1+q+q^2 and != 3^k"
+            },
+            "Mathon": {
+              "hit": false,
+              "reason": "N/2-1=114361 != q^2(q+2)"
+            },
+            "Seberry_Whiteman": {
+              "hit": false,
+              "reason": "N/2-1=114361 != 5*9^(2k+1)"
+            },
+            "Cooper_Wallis_prior": {
+              "hit": false,
+              "reason": "m=271*211 semiprime; T(211) unknown and T(271) is new"
+            },
+            "Paley_Miyamoto": {
+              "hit": false,
+              "reason": "m=57181=271*211 not a prime power"
+            },
+            "Miyamoto_I": {
+              "hit": false,
+              "reason": "m=57181 not a prime power"
+            },
+            "Williamson": {
+              "hit": false,
+              "reason": "no known direct Williamson W(57181) (not Turyn/Whiteman/Xia-Liu; m>63)"
+            },
+            "Miyamoto_II": {
+              "hit": false,
+              "reason": "m=57181 semiprime, does not satisfy Miyamoto II"
+            },
+            "Miyamoto_III": {
+              "hit": false,
+              "reason": "Miyamoto III yields 8q === 0 (mod 8), while N === 4 (mod 8)"
+            },
+            "Agaian": {
+              "hit": false,
+              "reason": "Agaian yields 8 | N, while N === 4 (mod 8)"
+            },
+            "Kronecker": {
+              "hit": false,
+              "reason": "Kronecker yields 16 | N, while N === 4 (mod 8)"
+            },
+            "CHK": {
+              "hit": false,
+              "reason": "CHK product theorems require 8 | N for odd semiprime products"
+            },
+            "CSZ": {
+              "hit": false,
+              "reason": "CSZ multiplication yields 8 | N, while N === 4 (mod 8)"
+            },
+            "Seberry_Yamada_prior": {
+              "hit": false,
+              "reason": "4*271-1=1083 (pp=False), T(211) unknown, T(271) is new"
+            },
+            "Yamada": {
+              "hit": false,
+              "reason": "m=57181 not a prime power === 1 (mod 8)"
+            },
+            "Direct_Small_le_10000": {
+              "hit": false,
+              "reason": "N=228724 > 10000"
+            }
+          }
+        },
+        "227": {
+          "s": 227,
+          "N": 246068,
+          "T_s_already_known_prior": false,
+          "in_F_t_unconditional": false,
+          "qF_2s_minus_1": 453,
+          "in_G_t_unconditional": true,
+          "qG_4s_minus_1": 907,
+          "prior_19_hits": [],
+          "strictly_first_closed_unconditional": true,
+          "audit_19": {
+            "Paley_I": {
+              "hit": false,
+              "reason": "N-1=246067 not prime power"
+            },
+            "Paley_II": {
+              "hit": false,
+              "reason": "N/2-1=123033 not prime power"
+            },
+            "Sylvester": {
+              "hit": false,
+              "reason": "N === 4 (mod 8), odd part > 1"
+            },
+            "Spence": {
+              "hit": false,
+              "reason": "m=61517 != 1+q+q^2 and != 3^k"
+            },
+            "Mathon": {
+              "hit": false,
+              "reason": "N/2-1=123033 != q^2(q+2)"
+            },
+            "Seberry_Whiteman": {
+              "hit": false,
+              "reason": "N/2-1=123033 != 5*9^(2k+1)"
+            },
+            "Cooper_Wallis_prior": {
+              "hit": false,
+              "reason": "m=271*227 semiprime; T(227) unknown and T(271) is new"
+            },
+            "Paley_Miyamoto": {
+              "hit": false,
+              "reason": "m=61517=271*227 not a prime power"
+            },
+            "Miyamoto_I": {
+              "hit": false,
+              "reason": "m=61517 not a prime power"
+            },
+            "Williamson": {
+              "hit": false,
+              "reason": "no known direct Williamson W(61517) (not Turyn/Whiteman/Xia-Liu; m>63)"
+            },
+            "Miyamoto_II": {
+              "hit": false,
+              "reason": "m=61517 semiprime, does not satisfy Miyamoto II"
+            },
+            "Miyamoto_III": {
+              "hit": false,
+              "reason": "Miyamoto III yields 8q === 0 (mod 8), while N === 4 (mod 8)"
+            },
+            "Agaian": {
+              "hit": false,
+              "reason": "Agaian yields 8 | N, while N === 4 (mod 8)"
+            },
+            "Kronecker": {
+              "hit": false,
+              "reason": "Kronecker yields 16 | N, while N === 4 (mod 8)"
+            },
+            "CHK": {
+              "hit": false,
+              "reason": "CHK product theorems require 8 | N for odd semiprime products"
+            },
+            "CSZ": {
+              "hit": false,
+              "reason": "CSZ multiplication yields 8 | N, while N === 4 (mod 8)"
+            },
+            "Seberry_Yamada_prior": {
+              "hit": false,
+              "reason": "4*271-1=1083 (pp=False), T(227) unknown, T(271) is new"
+            },
+            "Yamada": {
+              "hit": false,
+              "reason": "m=61517 not a prime power === 1 (mod 8)"
+            },
+            "Direct_Small_le_10000": {
+              "hit": false,
+              "reason": "N=246068 > 10000"
+            }
+          }
+        },
+        "271": {
+          "s": 271,
+          "N": 293764,
+          "T_s_already_known_prior": false,
+          "in_F_t_unconditional": true,
+          "qF_2s_minus_1": 541,
+          "in_G_t_unconditional": false,
+          "qG_4s_minus_1": 1083,
+          "prior_19_hits": [
+            "Paley_Miyamoto",
+            "Miyamoto_I",
+            "Miyamoto_II",
+            "Yamada"
+          ],
+          "strictly_first_closed_unconditional": false,
+          "audit_19": {
+            "Paley_I": {
+              "hit": false,
+              "reason": "N-1=293763 not prime power"
+            },
+            "Paley_II": {
+              "hit": false,
+              "reason": "N/2-1=146881 not prime power"
+            },
+            "Sylvester": {
+              "hit": false,
+              "reason": "N === 4 (mod 8), odd part > 1"
+            },
+            "Spence": {
+              "hit": false,
+              "reason": "m=73441 != 1+q+q^2 and != 3^k"
+            },
+            "Mathon": {
+              "hit": false,
+              "reason": "N/2-1=146881 != q^2(q+2)"
+            },
+            "Seberry_Whiteman": {
+              "hit": false,
+              "reason": "N/2-1=146881 != 5*9^(2k+1)"
+            },
+            "Cooper_Wallis_prior": {
+              "hit": false,
+              "reason": "m=271*271 semiprime; T(271) unknown and T(271) is new"
+            },
+            "Paley_Miyamoto": {
+              "hit": true,
+              "reason": "m=73441=271^2 === 1 (mod 4) prime power (q-1=73440 divisible by 16)"
+            },
+            "Miyamoto_I": {
+              "hit": true,
+              "reason": "q=m=73441=271^2 === 1 (mod 4) prime power; H(q-1) exists"
+            },
+            "Williamson": {
+              "hit": false,
+              "reason": "no known direct Williamson W(73441) (not Turyn/Whiteman/Xia-Liu; m>63)"
+            },
+            "Miyamoto_II": {
+              "hit": true,
+              "reason": "m is prime power or Paley II"
+            },
+            "Miyamoto_III": {
+              "hit": false,
+              "reason": "Miyamoto III yields 8q === 0 (mod 8), while N === 4 (mod 8)"
+            },
+            "Agaian": {
+              "hit": false,
+              "reason": "Agaian yields 8 | N, while N === 4 (mod 8)"
+            },
+            "Kronecker": {
+              "hit": false,
+              "reason": "Kronecker yields 16 | N, while N === 4 (mod 8)"
+            },
+            "CHK": {
+              "hit": false,
+              "reason": "CHK product theorems require 8 | N for odd semiprime products"
+            },
+            "CSZ": {
+              "hit": false,
+              "reason": "CSZ multiplication yields 8 | N, while N === 4 (mod 8)"
+            },
+            "Seberry_Yamada_prior": {
+              "hit": false,
+              "reason": "4*271-1=1083 (pp=False), T(271) unknown, T(271) is new"
+            },
+            "Yamada": {
+              "hit": true,
+              "reason": "q=m=73441=271^2 === 1 (mod 8) prime power; H((q-1)/2) exists"
+            },
+            "Direct_Small_le_10000": {
+              "hit": false,
+              "reason": "N=293764 > 10000"
+            }
+          }
+        }
+      },
+      "strictly_newly_closed_orders": [
+        {
+          "s": 211,
+          "N": 228724,
+          "family": "F_t (Cooper-Wallis + Turyn)",
+          "q_witness": {
+            "qF": 421
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 227,
+          "N": 246068,
+          "family": "G_t (Seberry-Yamada + Paley I)",
+          "q_witness": {
+            "qG": 907
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 229,
+          "N": 248236,
+          "family": "F_t (Cooper-Wallis + Turyn)",
+          "q_witness": {
+            "qF": 457
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 281,
+          "N": 304604,
+          "family": "G_t (Seberry-Yamada + Paley I)",
+          "q_witness": {
+            "qG": 1123
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 293,
+          "N": 317612,
+          "family": "G_t (Seberry-Yamada + Paley I)",
+          "q_witness": {
+            "qG": 1171
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 313,
+          "N": 339292,
+          "family": "F_t (Cooper-Wallis + Turyn)",
+          "q_witness": {
+            "qF": 625
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 331,
+          "N": 358804,
+          "family": "F_t (Cooper-Wallis + Turyn)",
+          "q_witness": {
+            "qF": 661
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 367,
+          "N": 397828,
+          "family": "F_t (Cooper-Wallis + Turyn)",
+          "q_witness": {
+            "qF": 733
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 431,
+          "N": 467204,
+          "family": "G_t (Seberry-Yamada + Paley I)",
+          "q_witness": {
+            "qG": 1723
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 439,
+          "N": 475876,
+          "family": "F_t (Cooper-Wallis + Turyn)",
+          "q_witness": {
+            "qF": 877
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 467,
+          "N": 506228,
+          "family": "G_t (Seberry-Yamada + Paley I)",
+          "q_witness": {
+            "qG": 1867
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 499,
+          "N": 540916,
+          "family": "F_t (Cooper-Wallis + Turyn)",
+          "q_witness": {
+            "qF": 997
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 503,
+          "N": 545252,
+          "family": "G_t (Seberry-Yamada + Paley I)",
+          "q_witness": {
+            "qG": 2011
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 563,
+          "N": 610292,
+          "family": "G_t (Seberry-Yamada + Paley I)",
+          "q_witness": {
+            "qG": 2251
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 577,
+          "N": 625468,
+          "family": "F_t (Cooper-Wallis + Turyn)",
+          "q_witness": {
+            "qF": 1153
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 587,
+          "N": 636308,
+          "family": "G_t (Seberry-Yamada + Paley I)",
+          "q_witness": {
+            "qG": 2347
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 593,
+          "N": 642812,
+          "family": "G_t (Seberry-Yamada + Paley I)",
+          "q_witness": {
+            "qG": 2371
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 601,
+          "N": 651484,
+          "family": "F_t (Cooper-Wallis + Turyn)",
+          "q_witness": {
+            "qF": 1201
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 607,
+          "N": 657988,
+          "family": "F_t (Cooper-Wallis + Turyn)",
+          "q_witness": {
+            "qF": 1213
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 617,
+          "N": 668828,
+          "family": "G_t (Seberry-Yamada + Paley I)",
+          "q_witness": {
+            "qG": 2467
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 619,
+          "N": 670996,
+          "family": "F_t (Cooper-Wallis + Turyn)",
+          "q_witness": {
+            "qF": 1237
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 661,
+          "N": 716524,
+          "family": "F_t (Cooper-Wallis + Turyn)",
+          "q_witness": {
+            "qF": 1321
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 691,
+          "N": 749044,
+          "family": "F_t (Cooper-Wallis + Turyn)",
+          "q_witness": {
+            "qF": 1381
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 701,
+          "N": 759884,
+          "family": "G_t (Seberry-Yamada + Paley I)",
+          "q_witness": {
+            "qG": 2803
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 727,
+          "N": 788068,
+          "family": "F_t (Cooper-Wallis + Turyn)",
+          "q_witness": {
+            "qF": 1453
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 743,
+          "N": 805412,
+          "family": "G_t (Seberry-Yamada + Paley I)",
+          "q_witness": {
+            "qG": 2971
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 797,
+          "N": 863948,
+          "family": "G_t (Seberry-Yamada + Paley I)",
+          "q_witness": {
+            "qG": 3187
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 811,
+          "N": 879124,
+          "family": "F_t (Cooper-Wallis + Turyn)",
+          "q_witness": {
+            "qF": 1621
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 827,
+          "N": 896468,
+          "family": "G_t (Seberry-Yamada + Paley I)",
+          "q_witness": {
+            "qG": 3307
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 829,
+          "N": 898636,
+          "family": "F_t (Cooper-Wallis + Turyn)",
+          "q_witness": {
+            "qF": 1657
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 937,
+          "N": 1015708,
+          "family": "F_t (Cooper-Wallis + Turyn)",
+          "q_witness": {
+            "qF": 1873
+          },
+          "prior_19_hits": []
+        },
+        {
+          "s": 983,
+          "N": 1065572,
+          "family": "G_t (Seberry-Yamada + Paley I)",
+          "q_witness": {
+            "qG": 3931
+          },
+          "prior_19_hits": []
+        }
+      ]
+    }
+  ]
+}

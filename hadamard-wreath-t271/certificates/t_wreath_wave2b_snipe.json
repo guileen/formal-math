@@ -1,0 +1,7 @@
+{
+  "wave2b_snipe": [
+    {"t": 331, "wreath": "U_15/U_5", "ncos": 22, "nfreq": 11, "row_sums": [16,5,5,5], "sec": 90.005, "steps": 3592424960, "best_linf": 18.290543, "hit": false, "full_matrix_verified": false},
+    {"t": 397, "wreath": "U_9/U_3", "ncos": 44, "nfreq": 22, "row_sums": [-17,6,6,6], "sec": 60.012, "steps": 1334795008, "best_linf": 46.117715, "hit": false, "full_matrix_verified": false},
+    {"t": 193, "wreath": "U_3/U_1", "ncos": 64, "nfreq": 32, "row_sums": [1,8,8,8], "sec": 45.005, "steps": 729948672, "best_linf": 31.817061, "hit": false, "full_matrix_verified": false}
+  ]
+}

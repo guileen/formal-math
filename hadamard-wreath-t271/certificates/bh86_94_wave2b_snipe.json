@@ -1,0 +1,4 @@
+{
+  "bh86_u3_c0_sniper": {"sec": 150.001, "steps": 11438860416, "best_E7": 2, "best_E21": 6, "hit": false},
+  "bh94_skew_sym_sniper": {"sec": 60.001, "steps": 3531890304, "best_E": 49, "hit": false}
+}

@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.toc
+*.synctex.gz
+*.xdv
+
+# Keep tracked Lean verification logs
+!**/lean_verify.log
+
+# Compiled C binaries & build directories
+build/
+*.o
+*.so
+*.dylib
+nonbinary-code-bounds/c_pricer/ternary_pricer
+nonbinary-code-bounds/c_pricer/quaternary_pricer
+nonbinary-code-bounds/c_pricer/quinary_pricer
+hadamard-wreath-t271/c_verifiers/verify_t127_witness
+hadamard-wreath-t271/c_verifiers/verify_t271_witness
+hadamard-wreath-t271/c_verifiers/verify_bh46_witness
+hadamard-wreath-t271/c_verifiers/t127_monomial_mitm
+hadamard-wreath-t271/c_verifiers/t_wreath_family_sweep
+hadamard-wreath-t271/c_verifiers/t_wreath_sniper_wave2b
+hadamard-wreath-t271/c_verifiers/t331_exact_snipe
+hadamard-wreath-t271/c_verifiers/skew356_monomial_audit
+hadamard-wreath-t271/c_verifiers/bh46_6_szollosi
+hadamard-wreath-t271/c_verifiers/bh86_94_twisted_probe
+hadamard-wreath-t271/c_verifiers/bh86_u3_bh94_skew_sniper

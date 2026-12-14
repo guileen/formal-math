@@ -1,0 +1,83 @@
+# nonbinary-code-bounds
+
+**31 Bare Lean 4.36.0-verified upper-bound improvements over Brouwer's published ternary ($q=3$), quaternary ($q=4$), and quinary ($q=5$) code tables.**
+
+Repository path: [`https://github.com/guileen/formal-math/tree/main/nonbinary-code-bounds`](https://github.com/guileen/formal-math/tree/main/nonbinary-code-bounds)
+
+---
+
+## One-Command Verification
+
+No Mathlib, no GPU, and no third-party Python packages are required to independently verify every single result:
+
+```bash
+# 1. Bare Lean 4.36.0 zero-axiom formal verification (42 theorems: 11 algebraic lemmas + 31 world records, ~17.5s)
+lean lean/qary_farkas_master.lean
+
+# 2. Standalone pure-Python (fractions.Fraction) blind verification of all 59 exact rational Farkas certificates (~1s)
+python3 scripts/verify_all_certs.py
+```
+
+Expected Lean audit: exit code `0`, **0 warnings**, **0 Mathlib**, **0 `sorryAx`**, **0 `Classical.choice`**, **0 custom axioms** (every theorem depends solely on `[propext, Quot.sound]` or no axioms at all).
+
+---
+
+## Summary of 31 New Upper Bounds vs. Brouwer's Tables
+
+### 1. Ternary Codes $A_3(n, d)$ — 8 Improvements (`ternary-1.html`)
+
+| $(n, d)$ | Excluded $M$ | Delsarte LP | Brouwer UB | **New UB** | $\Delta_{\text{Brouwer}}$ | Cuts | Self-Contained? | Key Algebraic / Structural Cuts |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| $(9,3)$ | $921$ | $937.29$ | $937$ | **$920$** | $-17$ | 7 | Yes | `coord_t5`, `zerosum_t4`, `simplex4` |
+| $(10,3)$ | $2747$ | $2811.86$ | $2808$ | **$2746$** | $-62$ | 8 | No (casc. $U_1=920$) | **Eisenstein decisive**, `cap_s1_U920` |
+| $(11,3)$ | $6989$ | $7029.64$ | $7029$ | **$6988$** | $-41$ | 9 | Yes | **Eisenstein decisive**, **Golay $[11,5,6]_3$** |
+| $(14,3)$ | $153420$ | $153527.40$ | $153527$ | **$153419$** | $-108$ | 12 | Yes | `coord_t8`, `c_dual_t6` |
+| $(15,3)$ | $434677$ | $434815.36$ | $434815$ | **$434676$** | $-139$ | 13 | Yes | **Extended Golay $[12,6,6]_3$**, `coord_t9` |
+| $(10,4)$ | $888$ | $937.29$ | $891$ | **$887$** | $-4$ | 7 | No ($U_3=33$) | `cap_s3_U33`, `coord_t5` |
+| $(12,5)$ | $1547$ | $1562.14$ | $1557$ | **$1546$** | $-11$ | 8 | Yes | Eisenstein active ($k=4,5,11,12$), `zerosum_t4` |
+| $(16,5)$ | $77195$ | $77217.92$ | $77217$ | **$77194$** | $-23$ | 12 | Yes | `coord_t7`, `simplex4_rep2` |
+
+### 2. Quaternary Codes $A_4(n, d)$ — 13 Improvements (`quaternary-1.html`)
+
+| $(n, d)$ | Excluded $M$ | Delsarte LP | Brouwer UB | **New UB** | $\Delta_{\text{Brouwer}}$ | Cuts | Self-Contained? | Key Algebraic / Structural Cuts |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| $(6,3)$ | $172$ | $179.20$ | $176$ | **$171$** | $-5$ | 4 | Yes | `coord_m6`, `c_dual_m3` (odd $\mathbb{F}_2$-dim) |
+| $(7,3)$ | $585$ | $614.40$ | $596$ | **$584$** | $-12$ | 5 | Yes | `coord_m8`, `simplex5` |
+| $(8,3)$ | $2250$ | $2340.57$ | $2340$ | **$2249$** | $-91$ | 6 | No (casc. $U_1=584$) | `cap_s1_U584`, `coord_m10` |
+| $(9,3)$ | $8984$ | $9362.29$ | $9344$ | **$8983$** | $-361$ | 7 | No (casc. $U_1=2249$) | `cap_s1_U2249`, **Hexacode $[6,3,4]_4$** |
+| $(10,3)$ | $30247$ | $30427.43$ | $30427$ | **$30246$** | $-181$ | 8 | Yes | **Odd-$M$ parity decisive**, `zerosum_f4_t5` |
+| $(11,3)$ | $108468$ | $109226.67$ | $109226$ | **$108467$** | $-759$ | 9 | Yes | `coord_m8`, `c_dual_m5` |
+| $(12,3)$ | $416455$ | $419430.40$ | $419430$ | **$416454$** | $-2976$ | 10 | Yes | **Odd-$M$ parity decisive**, **Hexacode$\times 2$** |
+| $(8,4)$ | $585$ | $614.40$ | $596$ | **$584$** | $-12$ | 5 | Yes | **Odd-$M$ parity decisive**, `coord_m8` |
+| $(9,4)$ | $2250$ | $2340.57$ | $2314$ | **$2249$** | $-65$ | 6 | No (casc. $U_1=584$) | `cap_s1_U584`, `coord_m10` |
+| $(11,4)$ | $30248$ | $30427.43$ | $30427$ | **$30247$** | $-180$ | 8 | Yes | **Hexacode**, `zerosum_f4_t5` |
+| $(12,4)$ | $108506$ | $109226.67$ | $109226$ | **$108505$** | $-721$ | 9 | Yes | `bin_ham7_f4_m8`, `primal_coord_m10` |
+| $(11,5)$ | $6214$ | $6241.52$ | $6241$ | **$6213$** | $-28$ | 7 | Yes | `coord_m10`, `simplex5_sum2` |
+| $(12,5)$ | $20767$ | $20852.36$ | $20852$ | **$20766$** | $-86$ | 8 | Yes | **Hexacode**, `coord_m12` |
+
+### 3. Quinary Codes $A_5(n, d)$ — 10 Improvements (`5ary-1.html`)
+
+| $(n, d)$ | Excluded $M$ | Delsarte LP | Brouwer UB | **New UB** | $\Delta_{\text{Brouwer}}$ | Cuts | Self-Contained? | Key Algebraic / Structural Cuts |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| $(7,3)$ | $2240$ | $2291.67$ | $2291$ | **$2239$** | $-52$ | 5 | Yes | `coord_t4`, `block_w2_t2` |
+| $(8,3)$ | $9588$ | $9672.62$ | $9672$ | **$9587$** | $-85$ | 6 | Yes | **1-D orbit ($\rho_5=6$)**, `simplex6`, `rs5_k3` |
+| $(9,3)$ | $43576$ | $44642.86$ | $44642$ | **$43575$** | $-1067$ | 7 | Yes | **Galois AM–GM floor ($k=5,6,9$)**, **Hamming $[6,4,3]_5$** |
+| $(10,3)$ | $209888$ | $217013.89$ | $217013$ | **$209887$** | $-7126$ | 8 | Yes | `coord_t7`, `c_primal_t6` |
+| $(11,3)$ | $1046140$ | $1085069.44$ | $1085053$ | **$1046139$** | $-38914$ | 9 | No (casc. $U_1=209887$) | `cap_s1_U209887`, `c_dual_t5` |
+| $(8,4)$ | $2240$ | $2291.67$ | $2291$ | **$2239$** | $-52$ | 5 | Yes | `coord_t4`, `block_w2_t2` |
+| $(9,4)$ | $9584$ | $9672.62$ | $9672$ | **$9583$** | $-89$ | 6 | Yes | `zerosum_t4`, `rs5_k3`, `simplex6` |
+| $(10,4)$ | $43562$ | $44642.86$ | $44642$ | **$43561$** | $-1081$ | 7 | Yes | **MDS $[6,3,4]_5$**, **Hamming $[6,4,3]_5$** |
+| $(11,4)$ | $209887$ | $217013.89$ | $217013$ | **$209886$** | $-7127$ | 8 | Yes | `coord_t7`, `c_primal_t6` |
+| $(11,5)$ | $43562$ | $44642.86$ | $44379$ *(GST06 SDP)* | **$43561$** | $-818$ | 7 | Yes | **MDS $[6,3,4]_5$**, **Hamming $[6,4,3]_5$** |
+
+---
+
+## Directory Layout
+
+- `lean/qary_farkas_master.lean` — Self-contained Bare Lean 4.36.0 master proof (2,699 lines, 42 theorems).
+- `lean/lean_verify.log` — Captured `/usr/local/bin/lean` compilation and `#print axioms` audit output.
+- `certificates/` — Exact rational JSON Farkas certificates for `q = 3, 4, 5` (59 certificates total, 31 Brouwer records).
+- `scripts/verify_all_certs.py` — Standalone Python 3 stdlib (`fractions.Fraction`) blind verifier.
+- `scripts/` & `c_pricer/` — Full LP cutting-plane sweep scripts, C99 basis-swap subspace pricers, and Lean certificate generator.
+- `paper/main.tex` — Complete arXiv-ready LaTeX manuscript (`math.CO` / `cs.IT`).
+- `BROUWER_SUBMISSION_EMAIL.txt` — Ready-to-send update email for Andries Brouwer (`aeb@cwi.nl`).

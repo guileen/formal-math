@@ -1,0 +1,38 @@
+{
+  "target": "Skew-Hadamard n = 356 = 4 * 89",
+  "total_wall_sec": 45.144,
+  "positive_controls": {
+    "n28_p7_gs_skew": {"verified_HHt_and_skew": true},
+    "n68_p17_gs_skew": {"verified_HHt_and_skew": true},
+    "passed": true
+  },
+  "theorem7_even_abelian_88_obstruction": {
+    "abelian_groups_order_88": ["Z_88", "Z_4xZ_22", "Z_2xZ_2xZ_22"],
+    "involution_counts": [1, 3, 7],
+    "all_obstructed": true
+  },
+  "z89_subgroup_monomial_audit": [
+    {"subgroup_order": 8, "compat_skew_b4_homs": 0, "feasible_arith_b4_homs": 0, "solutions": 0, "reason": "d/2=4 is even => (-1)=u^(d/2) acts as +1 on A, contradicting skew A(-x)=-A(x)"},
+    {"subgroup_order": 11, "compat_skew_b4_homs": 1, "feasible_arith_b4_homs": 0, "solutions": 0, "reason": "11 nmid |B4|=384 => pure U11 only; r_X in {+-1,+-21,+-23,...} misses all solutions {15,11,3},{15,9,7} of rB^2+rC^2+rD^2=355"},
+    {"subgroup_order": 22, "compat_skew_b4_homs": 20, "feasible_arith_b4_homs": 0, "solutions": 0, "reason": "U22-twisted A compatible (16 states), but 11 nmid |B3|=48 forces U11-invariance on (B,C,D); r_X in {+-1,+-21,...} cannot sum squares to 355"},
+    {"subgroup_order": 44, "compat_skew_b4_homs": 0, "feasible_arith_b4_homs": 0, "solutions": 0, "reason": "d/2=22 is even => (-1)=u^(d/2) acts as +1 on A, contradicting skew A(-x)=-A(x)"}
+  ],
+  "u4_spectrum_invariant_skew_audit": {
+    "galois_obstruction": "For all prime p = 1 mod 4 with tau^2 = -1 mod p, sigma_tau^2 = complex conjugation sends purely imaginary alpha(a) = hat(A)(a)-1 to -alpha(a), contradicting sigma_tau(alpha(a)) = +-alpha(a) unless alpha = 0.",
+    "p17_exhaustive": {"tau": 4, "states_checked": 256, "solutions": 0, "min_u4_spec_gap": 29.199778},
+    "p73_sampled": {"tau": 27, "states_checked": 50000, "solutions": 0, "min_u4_spec_gap": 102.359924},
+    "p89_sampled": {"tau": 34, "states_checked": 50000, "solutions": 0, "min_u4_spec_gap": 140.713411},
+    "u11_skew_A_vs_u4_u8_BCD_irreducible_gap": 66.010885
+  },
+  "timed_probe_u11A_u2BCD": {
+    "a_states_covered": 16,
+    "canonical_a_orbits": 4,
+    "row_sum_triples": [[15, 11, 3], [15, 9, 7]],
+    "sa_steps": 5486059520,
+    "solution_found": false,
+    "best_int_paf_linf": 12,
+    "best_int_paf_l2": 2240,
+    "wall_sec": 45.001
+  },
+  "explicit_skew356_solution_found": false
+}

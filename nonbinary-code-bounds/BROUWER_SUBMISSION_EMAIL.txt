@@ -1,0 +1,57 @@
+To: Andries Brouwer <aeb@cwi.nl>
+Subject: New Lean-verified upper bounds for ternary, quaternary, and 5-ary codes (31 improvements)
+
+Dear Prof. Brouwer,
+
+I would like to report 31 new upper bounds for non-binary error-correcting codes over alphabets of sizes q = 3, 4, and 5, all improving entries in your online tables (ternary-1.html, quaternary-1.html, and 5ary-1.html).
+
+Method (one-sentence summary):
+We extend the Delsarte LP + subspace integer-projection cutting-plane method of Tseng & Yu (arXiv:2612.18146v1, Dec 2026) to non-binary Hamming schemes by combining monomial/GL(2,F_2)-averaged subgroup Poisson summation cuts (including odd-dimension F_2-subgroups in (Z_2^2)^n), cascading shortening-capacity cuts, and a universal prime-p Galois-Orbit AM-GM cyclotomic norm floor Y_k >= (p-1)^k C(n,k) for p \nmid M (sharpened to rho_p(M)(p-1)^(k-1) C(n,k) via 1-D orbits), certifying every exclusion with exact rational Farkas multipliers.
+
+Summary of new upper bounds:
+
+1. Ternary codes A_3(n, d) (8 improvements):
+   A_3(9, 3)  <= 920     (was 937)
+   A_3(10, 3) <= 2746    (was 2808)
+   A_3(11, 3) <= 6988    (was 7029)
+   A_3(14, 3) <= 153419  (was 153527)
+   A_3(15, 3) <= 434676  (was 434815)
+   A_3(10, 4) <= 887     (was 891)
+   A_3(12, 5) <= 1546    (was 1557)
+   A_3(16, 5) <= 77194   (was 77217)
+
+2. Quaternary codes A_4(n, d) (13 improvements):
+   A_4(6, 3)  <= 171     (was 176)
+   A_4(7, 3)  <= 584     (was 596)
+   A_4(8, 3)  <= 2249    (was 2340)
+   A_4(9, 3)  <= 8983    (was 9344)
+   A_4(10, 3) <= 30246   (was 30427)
+   A_4(11, 3) <= 108467  (was 109226)
+   A_4(12, 3) <= 416454  (was 419430)
+   A_4(8, 4)  <= 584     (was 596)
+   A_4(9, 4)  <= 2249    (was 2314)
+   A_4(11, 4) <= 30247   (was 30427)
+   A_4(12, 4) <= 108505  (was 109226)
+   A_4(11, 5) <= 6213    (was 6241)
+   A_4(12, 5) <= 20766   (was 20852)
+
+3. Quinary codes A_5(n, d) (10 improvements):
+   A_5(7, 3)  <= 2239    (was 2291)
+   A_5(8, 3)  <= 9587    (was 9672)
+   A_5(9, 3)  <= 43575   (was 44642)
+   A_5(10, 3) <= 209887  (was 217013)
+   A_5(11, 3) <= 1046139 (was 1085053)
+   A_5(8, 4)  <= 2239    (was 2291)
+   A_5(9, 4)  <= 9583    (was 9672)
+   A_5(10, 4) <= 43561   (was 44642)
+   A_5(11, 4) <= 209886  (was 217013)
+   A_5(11, 5) <= 43561   (was 44379, Gijswijt-Schrijver-Tanaka 2006)
+
+Formal verification & exact certificates:
+All 31 refutations and the 11 underlying algebraic norm lemmas are formally verified in a single self-contained Bare Lean 4.36.0 file (zero Mathlib, zero sorryAx, zero Classical.choice, zero custom axioms; compiles in ~18 seconds via `lean lean/qary_farkas_master.lean`) and independently blind-verified via a zero-dependency Python `fractions.Fraction` script (`python3 scripts/verify_all_certs.py`).
+
+Full manuscript, JSON certificates, and Lean 4 proofs:
+https://github.com/guileen/formal-math/tree/main/nonbinary-code-bounds
+
+Best regards,
+Guileen

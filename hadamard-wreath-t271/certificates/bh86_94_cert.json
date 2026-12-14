@@ -1,0 +1,26 @@
+{
+  "total_wall_sec": 505.531,
+  "positive_controls": {"bh14_6_verified": true, "bh46_6_verified": true},
+  "bh86_6": {
+    "eisenstein_norm_86_integer_solutions": 0,
+    "feasible_norm_pairs": [[7,79],[13,73],[19,67],[25,61],[37,49],[43,43]],
+    "u7_exhaustive_mitm": {"pairs": 2176782336, "sols": 0, "wall_sec": 0.020},
+    "u6_36twist_exhaustive_mitm": {"pairs": 2821109907456, "sols": 0, "wall_sec": 0.484},
+    "u3_sa": {"steps": 2004474416, "best_E": 9},
+    "u2_sa": {"steps": 4667177456, "best_E": 17},
+    "two_bordered_z42_sa": {"steps": 3606949984, "best_E": 30},
+    "explicit_solution_found": false,
+    "full_86x86_verified": false,
+    "witness_type": "none"
+  },
+  "bh94_6": {
+    "eisenstein_norm_94_integer_solutions": 0,
+    "feasible_norm_pairs": [[1,93],[3,91],[13,81],[19,75],[21,73],[27,67],[31,63],[37,57]],
+    "u23_exhaustive": {"states": 46656, "sols": 0, "min_E": 92},
+    "u2_sa": {"steps": 6720548144, "best_E": 24},
+    "two_bordered_z46_sa": {"steps": 2387236704, "best_E": 43},
+    "explicit_solution_found": false,
+    "full_94x94_verified": false,
+    "witness_type": "none"
+  }
+}
