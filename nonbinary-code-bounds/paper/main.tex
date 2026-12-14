@@ -1,5 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
@@ -9,7 +11,6 @@
 \usepackage{microtype}
 \usepackage{xcolor}
 \usepackage{graphicx}
-\usepackage{listings}
 \emergencystretch=1.5em
 
 \hypersetup{
@@ -56,7 +57,7 @@ For any prime $p$ and any code $C\subseteq \F_p^n$ of cardinality $M$ with $p\nm
 For quaternary codes ($G=(\Z_2^2)^n$), transitivity of $\GL(2,\F_2)^n\rtimes S_n$ on every Hamming sphere extends cell-integrality cuts to arbitrary additive $\F_2$-subgroups of order $2^m$ (including odd half-dimensions $m$) alongside the odd-$M$ parity floor $Y_k\ge 3^k\binom{n}{k}$.
 
 Coupled with compiled C99 basis-swap subspace pricers, cascading shortening-capacity cuts, residue-aware non-monotonic search, and scale-normalized exact rational Farkas certification, our pure-CPU sweep improves \textbf{31 entries} across Andries Brouwer's published non-binary tables in under two minutes total: \textbf{8 ternary bounds} ($n\in[8,16],\,d\in\{3,4,5,6,7\}$, including $A_3(11,3)\le 6988$ driven by the shortened ternary Golay $[11,5,6]_3$ code and Eisenstein floor, and $A_3(15,3)\le 434676$), \textbf{13 quaternary bounds} ($n\in[6,12],\,d\in\{3,4,5\}$, including $A_4(9,3)\le 8983$ and $A_4(12,3)\le 416454$), and \textbf{10 quinary bounds} ($n\in[6,11],\,d\in\{3,4,5\}$, including $A_5(7,3)\le 2239$, $A_5(9,3)\le 43575$, $A_5(11,3)\le 1046139$ ($-38{,}914$), and $A_5(11,5)\le 43561$, which improves Gijswijt--Schrijver--Tanaka's Terwilliger-algebra SDP bound $44379$ by $-818$).
-All 31 Farkas refutations and 11 underlying algebraic norm lemmas are machine-checked in a single self-contained Bare Lean~4.36.0 file (\texttt{qary\_farkas\_master.lean}, 2{,}699 lines, compiling in $17.50\text{ s}$) with zero Mathlib, zero \texttt{sorryAx}, zero custom axioms, and zero \texttt{Classical.choice}. Complete code, certificates, and Lean proofs are archived at \url{https://github.com/guileen/formal-math/tree/main/nonbinary-code-bounds}.
+All 31 Farkas refutations and 11 underlying algebraic norm lemmas are machine-checked in a single self-contained Bare Lean~4.36.0 file (\texttt{qary\_farkas\_master.lean}, 3{,}136 lines, compiling in $19.24\text{ s}$) with zero Mathlib, zero \texttt{sorryAx}, zero custom axioms, and zero \texttt{Classical.choice}. Complete code, certificates, and Lean proofs are archived at \url{https://github.com/guileen/formal-math/tree/main/nonbinary-code-bounds}.
 \end{abstract}
 
 \section{Introduction}
@@ -132,7 +133,7 @@ Writing $M=QN+r$ ($0\le r<N$), integer convexity of $u\mapsto u^2$ gives $\sum_z
 \end{proof}
 
 \begin{remark}[Half-Dimension $\F_2$-Subgroups in $(\Z_2^2)^n$]
-For $q=4$, Theorem~\ref{thm:subgroups} applies to \emph{every} additive $\F_2$-subgroup $W\le (\Z_2^2)^n$ of order $2^m$ ($1\le m\le 2n-1$), not just $\F_4$-subspaces of order $4^t$. Whenever $4^t\mid M$ causes $\rho_t^{(4)}(M)=0$, an odd-dimension subgroup of order $2^{2t+1}$ can still achieve maximal defect $\rho_{2t+1}^{(2)}(M)=4^{2t}>0$, explaining why our quaternary certificates frequently activate odd-$m$ cuts (\texttt{c\_dual\_m3}, \texttt{c\_dual\_m5}, \texttt{c\_dual\_m7}).
+For $q=4$, Theorem~\ref{thm:subgroups} applies to \emph{every} additive $\F_2$-subgroup $W\le (\Z_2^2)^n$ of order $2^m$ ($1\le m\le 2n-1$), not just $\F_4$-subspaces of order $4^t$. Whenever $4^t\mid M$ causes $\rho_{4^t}(M)=0$, an odd-dimension subgroup of order $2^{2t+1}$ can still achieve maximal defect $\rho_{2t+1}^{(2)}(M)=4^{2t}>0$, explaining why our quaternary certificates frequently activate odd-$m$ cuts (\texttt{c\_dual\_m3}, \texttt{c\_dual\_m5}, \texttt{c\_dual\_m7}).
 \end{remark}
 
 \subsection{Shortening Capacity Inequalities and Subcode Monotonicity}
@@ -203,8 +204,13 @@ For $p=5$, let $n_r=|\{c\in C:\langle a,c\rangle=r\}|$ ($r\in\F_5$), $A=\sum_{r=
 \end{proposition}
 
 \begin{proposition}[Ternary Sharpness Boundary at $3\mid M$ and Quaternary Odd-$M$ Floor]\label{prop:eisenstein-parity}
+\mbox{}
 \begin{enumerate}
-  \item For $q=3$, $|S_a|^2 = (n_0-n_2)^2-(n_0-n_2)(n_1-n_2)+(n_1-n_2)^2 =\allowbreak M^2-3(n_0n_1+n_1n_2+n_2n_0)$. When $3\nmid M$, $|S_a|^2\equiv 1\pmod{3}$ and $|S_a|^2\ge 1$ hold pointwise ($Y_k\ge 2^k\binom{n}{k}$). When $3\mid M$, $3$ ramifies in $\Z[\zeta_3]$ as $3=-\zeta_3^2(1-\zeta_3)^2$, so $3\mid M$ implies only $3\mid |S_a|^2$, \emph{not} $9\mid |S_a|^2$: $(n_0,n_1,n_2)=(2,1,0)$ has $|S_a|^2=3\notin 9\Z$. Moreover, for every $t\ge 1$, $3\mid M\implies 18\mid\rho_t^{(3)}(M)$, so rounding $\rho_t^{(3)}(M)$ up to a multiple of $3$ or $9$ yields zero gain.
+  \item For $q=3$, the Eisenstein norm satisfies
+  \[
+    |S_a|^2 = (n_0-n_2)^2-(n_0-n_2)(n_1-n_2)+(n_1-n_2)^2 = M^2-3(n_0n_1+n_1n_2+n_2n_0).
+  \]
+  When $3\nmid M$, $|S_a|^2\equiv 1\pmod{3}$ and $|S_a|^2\ge 1$ hold pointwise ($Y_k\ge 2^k\binom{n}{k}$). When $3\mid M$, $3$ ramifies in $\Z[\zeta_3]$ as $3=-\zeta_3^2(1-\zeta_3)^2$, so $3\mid M$ implies only $3\mid |S_a|^2$, \emph{not} $9\mid |S_a|^2$: $(n_0,n_1,n_2)=(2,1,0)$ has $|S_a|^2=3\notin 9\Z$. Moreover, for every $t\ge 1$, $3\mid M\implies 18\mid\rho_t^{(3)}(M)$, so rounding $\rho_t^{(3)}(M)$ up to a multiple of $3$ or $9$ yields zero gain.
   \item For $q=4$ ($G=(\Z_2^2)^n$), every character takes values in $\{\pm 1\}$, so odd $M$ forces $S_a\equiv M\equiv 1\pmod{2}$, hence $S_a^2\equiv 1\pmod{4}$, $S_a^2\ge 1$, and $Y_k\ge 3^k\binom{n}{k}$ for all $k\in\{1,\dots,n\}$.
 \end{enumerate}
 \end{proposition}
@@ -243,14 +249,14 @@ All sweeps ran on pure CPU (\texttt{CUDA\_VISIBLE\_DEVICES=""}, peak RAM $< 500\
 \toprule
 $(n,d)$ & $M_{\text{excl}}$ & Delsarte LP & Brouwer UB & \textbf{New UB} & $\Delta_{\text{Del}}$ & $\Delta_{\text{Brw}}$ & Cuts & Self? & Norm / Key Cuts \\
 \midrule
-$(9,3)$  & $921$    & $937.29$    & $937$    & \textbf{920}    & $-17$  & $-17$  & 7  & Yes & \texttt{coord\_t5}, \texttt{zerosum\_t4} \\
+$(9,3)$  & $921$    & $937.29$    & $937$    & \textbf{920}    & $-17$  & $-17$  & 7  & Yes & \texttt{coord\_int\_t5}, \texttt{zerosum\_t4} \\
 $(10,3)$ & $2747$   & $2811.86$   & $2808$   & \textbf{2746}   & $-65$  & $-62$  & 8  & No  & \textbf{Eis.\ dec.}; \texttt{cap\_s1\_U920} \\
 $(11,3)$ & $6989$   & $7029.64$   & $7029$   & \textbf{6988}   & $-41$  & $-41$  & 9  & Yes & \textbf{Eis.\ dec.}; \textbf{Golay} $[11,5,6]_3$ \\
-$(14,3)$ & $153420$ & $153527.40$ & $153527$ & \textbf{153419} & $-108$ & $-108$ & 12 & Yes & \texttt{coord\_t8}, \texttt{c\_dual\_t6} \\
-$(15,3)$ & $434677$ & $434815.36$ & $434815$ & \textbf{434676} & $-139$ & $-139$ & 13 & Yes & \textbf{Golay} $[12,6,6]_3$, \texttt{coord\_t9} \\
-$(10,4)$ & $888$    & $937.29$    & $891$    & \textbf{887}    & $-50$  & $-4$   & 7  & No  & \texttt{cap\_s3\_U33}, \texttt{coord\_t5} \\
+$(14,3)$ & $153420$ & $153527.40$ & $153527$ & \textbf{153419} & $-108$ & $-108$ & 12 & Yes & \texttt{coord\_int\_t8}, \texttt{c\_dual\_t6} \\
+$(15,3)$ & $434677$ & $434815.36$ & $434815$ & \textbf{434676} & $-139$ & $-139$ & 13 & Yes & \textbf{Golay} $[12,6,6]_3$, \texttt{coord\_int\_t9} \\
+$(10,4)$ & $888$    & $937.29$    & $891$    & \textbf{887}    & $-50$  & $-4$   & 7  & No  & \texttt{cap\_s3\_U33}, \texttt{coord\_int\_t5} \\
 $(12,5)$ & $1547$   & $1562.14$   & $1557$   & \textbf{1546}   & $-16$  & $-11$  & 8  & Yes & Eis.\ active ($k=4,5,11,12$) \\
-$(16,5)$ & $77195$  & $77217.92$  & $77217$  & \textbf{77194}  & $-23$  & $-23$  & 12 & Yes & \texttt{coord\_t7}, \texttt{simplex4} \\
+$(16,5)$ & $77195$  & $77217.92$  & $77217$  & \textbf{77194}  & $-23$  & $-23$  & 12 & Yes & \texttt{coord\_int\_t7}, \texttt{simplex4} \\
 \bottomrule
 \end{tabular}%
 }
@@ -273,13 +279,13 @@ $(8,3)$  & $2250$   & $2340.57$   & $2340$   & \textbf{2249}   & $-91$   & $-91$
 $(9,3)$  & $8984$   & $9362.29$   & $9344$   & \textbf{8983}   & $-379$  & $-361$  & 7  & No  & \texttt{cap\_s1\_U2249}, \textbf{Hexacode} \\
 $(10,3)$ & $30247$  & $30427.43$  & $30427$  & \textbf{30246}  & $-181$  & $-181$  & 8  & Yes & \textbf{Odd dec.}; \texttt{zerosum\_f4\_t5} \\
 $(11,3)$ & $108468$ & $109226.67$ & $109226$ & \textbf{108467} & $-759$  & $-759$  & 9  & Yes & \texttt{coord\_m8}, \texttt{c\_dual\_m5} \\
-$(12,3)$ & $416455$ & $419430.40$ & $419430$ & \textbf{416454} & $-2976$ & $-2976$ & 10 & Yes & \textbf{Odd dec.}; \textbf{Hexacode}$\times 2$ \\
-$(8,4)$  & $585$    & $614.40$    & $596$    & \textbf{584}    & $-30$   & $-12$   & 5  & Yes & \textbf{Odd dec.}; \texttt{coord\_m8} \\
+$(12,3)$ & $416455$ & $419430.40$ & $419430$ & \textbf{416454} & $-2976$ & $-2976$ & 10 & Yes & \textbf{Hexacode}$\times 2$, \texttt{c\_dual\_m5}, \texttt{c\_dual\_m7} \\
+$(8,4)$  & $585$    & $614.40$    & $596$    & \textbf{584}    & $-30$   & $-12$   & 5  & Yes & \texttt{coord\_m8}, \texttt{c\_dual\_m5} \\
 $(9,4)$  & $2250$   & $2340.57$   & $2314$   & \textbf{2249}   & $-91$   & $-65$   & 6  & No  & \texttt{cap\_s1\_U584} (casc.) \\
 $(11,4)$ & $30248$  & $30427.43$  & $30427$  & \textbf{30247}  & $-180$  & $-180$  & 8  & Yes & \textbf{Hexacode}, \texttt{zerosum\_f4\_t5} \\
 $(12,4)$ & $108506$ & $109226.67$ & $109226$ & \textbf{108505} & $-721$  & $-721$  & 9  & Yes & \texttt{bin\_ham7\_f4\_m8} \\
 $(11,5)$ & $6214$   & $6241.52$   & $6241$   & \textbf{6213}   & $-28$   & $-28$   & 7  & Yes & \texttt{coord\_m10}, \texttt{simplex5\_sum2} \\
-$(12,5)$ & $20767$  & $20852.36$  & $20852$  & \textbf{20766}  & $-86$   & $-86$   & 8  & Yes & \textbf{Hexacode}, \texttt{coord\_m12} \\
+$(12,5)$ & $20767$  & $20852.36$  & $20852$  & \textbf{20766}  & $-86$   & $-86$   & 8  & Yes & Odd active ($k{=}5,9,12$); \textbf{Hexacode}, \texttt{coord\_primal\_m12} \\
 \bottomrule
 \end{tabular}%
 }
@@ -296,15 +302,15 @@ $(12,5)$ & $20767$  & $20852.36$  & $20852$  & \textbf{20766}  & $-86$   & $-86$
 \toprule
 $(n,d)$ & $M_{\text{excl}}$ & Delsarte LP & Brouwer UB & \textbf{New UB} & $\Delta_{\text{Del}}$ & $\Delta_{\text{Brw}}$ & Cuts & Self? & Galois / Key Cuts \\
 \midrule
-$(7,3)$  & $2240$    & $2291.67$    & $2291$    & \textbf{2239}    & $-52$    & $-52$    & 5 & Yes & \texttt{coord\_t4}, \texttt{block\_w2\_t2} \\
+$(7,3)$  & $2240$    & $2291.67$    & $2291$    & \textbf{2239}    & $-52$    & $-52$    & 5 & Yes & \texttt{coord\_int\_t4}, \texttt{block\_w2\_t2} \\
 $(8,3)$  & $9588$    & $9672.62$    & $9672$    & \textbf{9587}    & $-85$    & $-85$    & 6 & Yes & \textbf{1D orbit ($\rho_5=6$)}; \texttt{simplex6} \\
 $(9,3)$  & $43576$   & $44642.86$   & $44642$   & \textbf{43575}   & $-1067$  & $-1067$  & 7 & Yes & \textbf{Galois floor ($k=5,6,9$)}; \textbf{Hamming}$_6$ \\
-$(10,3)$ & $209888$  & $217013.89$  & $217013$  & \textbf{209887}  & $-7126$  & $-7126$  & 8 & Yes & \texttt{coord\_t7}, \texttt{c\_primal\_t6} \\
+$(10,3)$ & $209888$  & $217013.89$  & $217013$  & \textbf{209887}  & $-7126$  & $-7126$  & 8 & Yes & \texttt{coord\_int\_t7}, \texttt{c\_primal\_t6} \\
 $(11,3)$ & $1046140$ & $1085069.44$ & $1085053$ & \textbf{1046139} & $-38930$ & $-38914$ & 9 & No  & \texttt{cap\_s1\_U209887} (casc.), \texttt{c\_dual\_t5} \\
-$(8,4)$  & $2240$    & $2291.67$    & $2291$    & \textbf{2239}    & $-52$    & $-52$    & 5 & Yes & \texttt{coord\_t4}, \texttt{block\_w2\_t2} \\
+$(8,4)$  & $2240$    & $2291.67$    & $2291$    & \textbf{2239}    & $-52$    & $-52$    & 5 & Yes & \texttt{coord\_int\_t4}, \texttt{block\_w2\_t2} \\
 $(9,4)$  & $9584$    & $9672.62$    & $9672$    & \textbf{9583}    & $-89$    & $-89$    & 6 & Yes & \texttt{zerosum\_t4}, \texttt{rs5\_k3}, \texttt{simplex6} \\
 $(10,4)$ & $43562$   & $44642.86$   & $44642$   & \textbf{43561}   & $-1081$  & $-1081$  & 7 & Yes & \textbf{MDS} $[6,3,4]_5$, \textbf{Hamming}$_6$ \\
-$(11,4)$ & $209887$  & $217013.89$  & $217013$  & \textbf{209886}  & $-7127$  & $-7127$  & 8 & Yes & \texttt{coord\_t7}, \texttt{c\_primal\_t6} \\
+$(11,4)$ & $209887$  & $217013.89$  & $217013$  & \textbf{209886}  & $-7127$  & $-7127$  & 8 & Yes & \texttt{coord\_int\_t7}, \texttt{c\_primal\_t6} \\
 $(11,5)$ & $43562$   & $44642.86$   & $44379$\textsuperscript{$\star$} & \textbf{43561} & $-1081$ & $-818$ & 7 & Yes & \textbf{MDS} $[6,3,4]_5$, \textbf{Hamming}$_6$ \\
 \bottomrule
 \end{tabular}%
@@ -315,11 +321,11 @@ $(11,5)$ & $43562$   & $44642.86$   & $44379$\textsuperscript{$\star$} & \textbf
 
 \section{Bare Lean 4.36.0 Zero-Axiom Formal Verification}\label{sec:lean}
 
-To eliminate any possibility of floating-point error, Krawtchouk indexing bugs, or hidden library assumptions, all \textbf{31 record-breaking refutations} and \textbf{11 algebraic norm obstruction lemmas} are formally verified in a single self-contained file \texttt{lean/qary\_farkas\_master.lean} (2{,}699 lines) using \textbf{Bare Lean~4.36.0} with \emph{zero Mathlib imports}.
+To eliminate any possibility of floating-point error, Krawtchouk indexing bugs, or hidden library assumptions, all \textbf{31 record-breaking refutations} and \textbf{11 algebraic norm obstruction lemmas} are formally verified in a single self-contained file \texttt{lean/qary\_farkas\_master.lean} (3{,}136 lines) using \textbf{Bare Lean~4.36.0} with \emph{zero Mathlib imports}.
 
 Non-negative rational distance distributions $x_i = X_i/S\in\Q_{\ge 0}$ are encoded homogeneously via integers $S>0$ and $X_i\ge 0$ with $\sum_{i=d}^n X_i=(M-1)S$. All Krawtchouk values (\texttt{krawtchouk3}, \texttt{krawtchouk4}, \texttt{krawtchouk5}), cell-integrality defects $\rho_N(M)$, norm floors $(q-1)^k\binom{n}{k}$, and shortening capacity right-hand sides are proved inside the Lean kernel by \texttt{decide}; compressed positive integer Farkas multipliers combine the hypotheses into a contradiction closed by \texttt{omega}. The algebraic part proves all ternary Eisenstein, quaternary parity, and quintic $\Z[\zeta_5]$ cyclotomic norm / Galois-orbit AM--GM theorems (\texttt{cyc5\_\allowbreak norm\_\allowbreak mod5\_\allowbreak eq}, \texttt{cyc5\_\allowbreak galois\_\allowbreak amgm\_\allowbreak eq}, \texttt{cyc5\_\allowbreak orbit\_\allowbreak sum\_\allowbreak eq\_\allowbreak sos}, \texttt{cyc5\_\allowbreak orbit\_\allowbreak sum\_\allowbreak ge\_\allowbreak rho5}, \texttt{cyc5\_\allowbreak galois\_\allowbreak orbit\_\allowbreak ge\_\allowbreak four}, and \texttt{cyc5\_\allowbreak pointwise\_\allowbreak lt\_\allowbreak one\_\allowbreak orbit\_\allowbreak ge\_\allowbreak four}) purely over \texttt{Int}.
 
-Compiling directly with \texttt{/usr/local/bin/lean lean/qary\_\allowbreak farkas\_\allowbreak master.lean} exits with code~$0$ and \textbf{zero warnings} in $17.50\text{ s}$ wall-clock time. Auditing all 42 theorems via \texttt{\#print axioms} confirms that \texttt{eisenstein\_\allowbreak mod3\_\allowbreak zero\_\allowbreak not\_\allowbreak div9} and \texttt{cyc5\_\allowbreak pointwise\_\allowbreak lt\_\allowbreak one\_\allowbreak orbit\_\allowbreak ge\_\allowbreak four} depend on \emph{zero axioms}, and the remaining 40 theorems depend solely on Lean's core constructive quotient axioms \texttt{[propext, Quot.sound]}, with \textbf{zero \texttt{sorryAx}}, \textbf{zero custom axioms}, and \textbf{zero \texttt{Classical.choice}}.
+Compiling directly with \texttt{/usr/local/bin/lean lean/qary\_\allowbreak farkas\_\allowbreak master.lean} exits with code~$0$ and \textbf{zero warnings} in $19.24\text{ s}$ wall-clock time. Auditing all 42 theorems via \texttt{\#print axioms} confirms that \texttt{eisenstein\_\allowbreak mod3\_\allowbreak zero\_\allowbreak not\_\allowbreak div9} and \texttt{cyc5\_\allowbreak pointwise\_\allowbreak lt\_\allowbreak one\_\allowbreak orbit\_\allowbreak ge\_\allowbreak four} depend on \emph{zero axioms}, and the remaining 40 theorems depend solely on Lean's core constructive quotient axioms \texttt{[propext, Quot.sound]}, with \textbf{zero \texttt{sorryAx}}, \textbf{zero custom axioms}, and \textbf{zero \texttt{Classical.choice}}.
 
 \section{Conclusion}
 
