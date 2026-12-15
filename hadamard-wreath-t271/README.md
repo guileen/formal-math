@@ -30,7 +30,7 @@ Plugging the verified $T(271)$ into Cooper–Wallis / Turyn ($\mathcal{F}_{271}$
 - $\mathcal{F}_{271} = \{\, 2 \cdot 271 \cdot (q+1)q^r : q \equiv 1 \pmod 4 \text{ prime power},\ r \ge 0 \,\}$
 - $\mathcal{G}_{271} = \{\, 271 \cdot (q+1) : q \equiv 3 \pmod 4 \text{ prime power} \,\}$
 
-Auditing $N = 4 \cdot 271 \cdot s \equiv 4 \pmod 8$ for all primes $s < 1000$ against all **22 Table 4 systematic constructions** and the **50 other odd prime $T$-matrix orders** catalogued in Egan–Kotsireas–London–Ó Catháin (`arXiv:2610.27175v3`, Dec 2026)—while crediting Kolpakov `[R19]` for independently constructing $T(271)$ (November 2026 `butson_towers`, which unlocked $\mathcal{F}_{271} \cup \mathcal{G}_{271}$) and RequirePants `[R27]` for $s \in \{211, 313, 331\}$—separates 16 Table 4 collisions (including $H(293{,}764) = 4\cdot 271^2$ via Miyamoto I / Yamada and a conservative syntactic `Kiyasu_Yamada` / `Kline` flag on $s = 229$) from **28 incremental-reach semiprime Hadamard orders** (**13 via $\mathcal{F}_{271}$**, **15 via $\mathcal{G}_{271}$**):
+Auditing $N = 4 \cdot 271 \cdot s \equiv 4 \pmod 8$ for all primes $s < 1000$ against all **22 Table 4 systematic constructions** and the **50 other odd prime $T$-matrix orders** catalogued in Egan–Kotsireas–London–Ó Catháin (`arXiv:2610.27175v3`, Dec 2026)—while crediting Kolpakov `[R19]` for independently constructing $T(271)$ (November 2026 `butson_towers`, which unlocked $\mathcal{F}_{271} \cup \mathcal{G}_{271}$) and RequirePants `[R27]` for $s \in \{211, 307, 313, 331, 421\}$—separates 16 Table 4 collisions (including $H(293{,}764) = 4\cdot 271^2$ via Miyamoto I / Yamada and a conservative syntactic `Kiyasu_Yamada` / `Kline` flag on $s = 229$) from **28 incremental-reach semiprime Hadamard orders** (**13 via $\mathcal{F}_{271}$**, **15 via $\mathcal{G}_{271}$**):
 
 - **Smallest newly reached orders:** $H(246{,}068) = 4\cdot 271\cdot 227$ ($\mathcal{G}_{271}, q=907$), $H(304{,}604) = 4\cdot 271\cdot 281$ ($\mathcal{G}_{271}, q=1123$), $H(317{,}612) = 4\cdot 271\cdot 293$ ($\mathcal{G}_{271}, q=1171$), $H(397{,}828) = 4\cdot 271\cdot 367$ ($\mathcal{F}_{271}, q=733$), $H(467{,}204) = 4\cdot 271\cdot 431$ ($\mathcal{G}_{271}, q=1723$), ...
 - **Full list of 28 orders ($s < 1000$):**
@@ -65,6 +65,8 @@ Individual targets:
 - **`make verify-lean`**: Compiles `lean/wreath_paper_master.lean` directly with Bare Lean 4.36.0 (~55–80 s on CPU) and asserts that `'wreath_paper_master_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]` with zero `sorryAx`.
 - **`make verify-t127-search`**: Re-runs `./build/t_wreath_family_sweep build/t127_repro.json --t127-only`, reproducing the `T(19)` (`2,484` solutions) positive control and full `T(127)` $U_9/U_3$ DFS classification (`1,508` canonical solutions across `359,968,681` nodes in ~8 s).
 - **`make clean`**: Removes `build/` and LaTeX auxiliary files.
+
+Note that `make verify` does **not** run the standalone `t127_monomial_mitm` DFS binary (~25 s, machine-dependent); to reproduce the full `T(127)` `$B_4$` monomial scan, run `./build/t127_monomial_mitm build/t127_cert.json`.
 
 ### Optional Full Solver & Paper Build
 

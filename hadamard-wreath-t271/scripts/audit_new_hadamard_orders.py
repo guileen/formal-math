@@ -77,7 +77,7 @@ def known_prime_t_orders_below(limit: int = 1000) -> set[int]:
     Conservative superset of odd primes s < limit for which periodic T-matrices T(s)
     are reported in arXiv:2610.27175v3 (Tables 3 & 7) and pre-Dec-2026 literature:
       - All odd primes < 149 (Table 3 lists 149 as the smallest open T-matrix order;
-        includes 97, 109, 197 Kumar; 103 Schneider [R29]; 127 Kolpakov [R19];
+        includes 97, 109 Kumar; 103 Schneider [R29]; 127 Kolpakov [R19];
         139 RequirePants [R27])
       - Golay-derived T(2g+1) & T(g+1) for g = 2^a * 10^b * 26^c
       - Explicit Table 7 / contemporaneous primes:
@@ -123,7 +123,10 @@ def is_known_wt(w: int) -> bool:
 
 
 def is_spence_odd_part(m: int) -> bool:
-    """Check if m = 1 + q + q^2 (q prime power) or m = 3^k."""
+    """Check if m = 1 + q + q^2 (q prime power) or m = 3^k.
+    NOTE: narrower than the Table 4 'Spence' row text. Relaxing to any integer q >= 2
+    adds hits only at s in {3, 331} (both already in the prior T-prime set), so the
+    28-order incremental-reach list and 16 exclusions are unchanged (checked 2026-12-15)."""
     pp = prime_power_base(m)
     if pp and pp[0] == 3:
         return True
@@ -206,7 +209,7 @@ def audit_22_constructions(t: int, s: int, known_t_prior: set[int]) -> dict:
     # 3. Sylvester: 2^a
     res["Sylvester"] = {"hit": False, "reason": "N === 4 (mod 8), odd part > 1"}
 
-    # 4. Spence: 4(1 + q + q^2) (also 4 * 3^k)
+    # 4. Spence: 4(1 + q + q^2), q restricted to prime powers here (see docstring), also 4 * 3^k
     h4 = is_spence_odd_part(m)
     res["Spence"] = {"hit": h4, "reason": f"m={m} matches Spence form" if h4 else f"m={m} != 1+q+q^2 and != 3^k"}
 

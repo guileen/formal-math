@@ -11,12 +11,14 @@ Repository path: [`https://github.com/guileen/formal-math/tree/main/nonbinary-co
 No Mathlib, no GPU, and no third-party Python packages are required to independently verify every single result:
 
 ```bash
-# 1. Bare Lean 4.36.0 zero-axiom kernel check (42 theorems: 11 integer algebraic norm lemmas + 31 conditional Farkas refutations, ~19s)
+# 1. Bare Lean 4.36.0 kernel check, no custom axioms (42 theorems: 11 integer algebraic norm lemmas + 31 conditional Farkas refutations, ~10 s)
 lean lean/qary_farkas_master.lean
 
 # 2. Standalone pure-Python (fractions.Fraction) blind verification of all 59 exact certificates + U_s dependency DAG (~1s)
 python3 scripts/verify_all_certs.py
 ```
+
+The zero-dependency reproduction covers exactly the two commands above (Lean `qary_farkas_master.lean` + `verify_all_certs.py`, 59/59 certificates). Re-running the full cutting-plane sweeps (`scripts/*_sweep.py`, `scripts/*_intproj_lp.py`) additionally requires compiling the C99 pricers in `c_pricer/` into `lib*_pricer.so` (loaded via `ctypes`).
 
 Expected Lean audit: exit code `0`, **0 warnings**, **0 Mathlib**, **0 `sorryAx`**, **0 `Classical.choice`**, **0 custom axioms** (every theorem depends solely on `[propext, Quot.sound]` or no axioms at all).
 
@@ -54,12 +56,14 @@ Expected Lean audit: exit code `0`, **0 warnings**, **0 Mathlib**, **0 `sorryAx`
 | $(10,3)$ | $30247$ | $30427.43$ | $30427$ | **$30246$** | $-181$ | 8 | Yes | **Odd-$M$ parity decisive**, `zerosum_f4_t5` |
 | $(11,3)$ | $108468$ | $109226.67$ | $109226$ | **$108467$** | $-759$ | 9 | Yes | `primal_coord_m8`, `c_dual_m5` |
 | $(12,3)$ | $416455$ | $419430.40$ | $419430$ | **$416454$** | $-2976$ | 10 | Yes | **Hexacode$\times 2$**, `c_dual_m5`, `c_dual_m7` |
-| $(8,4)$ | $585$ | $614.40$ | $596$ | **$584$** | $-12$ | 5 | Yes | `coord_m8`, `c_dual_m5` |
-| $(9,4)$ | $2250$ | $2340.57$ | $2314$ | **$2249$** | $-65$ | 6 | No (casc. $U_1=584$) | `cap_s1_U584`, `coord_m10` |
-| $(11,4)$ | $30248$ | $30427.43$ | $30427$ | **$30247$** | $-180$ | 8 | Yes | **Hexacode**, `zerosum_f4_t5` |
-| $(12,4)$ | $108506$ | $109226.67$ | $109226$ | **$108505$** | $-721$ | 9 | Yes | `bin_ham7_f4_m8`, `primal_coord_m10` |
+| $(8,4)$ | $585$ | $614.40$ | $596$ | **$584$**<sup>‡</sup> | $-12$ | 5 | Yes | `coord_m8`, `c_dual_m5` |
+| $(9,4)$ | $2250$ | $2340.57$ | $2314$ | **$2249$**<sup>‡</sup> | $-65$ | 6 | No (casc. $U_1=584$) | `cap_s1_U584`, `coord_m10` |
+| $(11,4)$ | $30248$ | $30427.43$ | $30427$ | **$30247$**<sup>†</sup> | $-180$ | 8 | Yes | **Hexacode**, `zerosum_f4_t5` |
+| $(12,4)$ | $108506$ | $109226.67$ | $109226$ | **$108505$**<sup>†</sup> | $-721$ | 9 | Yes | `bin_ham7_f4_m8`, `primal_coord_m10` |
 | $(11,5)$ | $6214$ | $6241.52$ | $6241$ | **$6213$** | $-28$ | 7 | Yes | `coord_m10`, `simplex5_sum2` |
 | $(12,5)$ | $20767$ | $20852.36$ | $20852$ | **$20766$** | $-86$ | 8 | Yes | Odd-$M$ parity active ($k=5,9,12$), **Hexacode**, `coord_primal_m12` |
+
+<sup>†</sup> Superseded via puncturing $A_q(n,d) \le A_q(n-1,d-1)$: $A_4(11,4) \le A_4(10,3) \le 30246$ and $A_4(12,4) \le A_4(11,3) \le 108467$; the LP certificates are reported as an independent check. <sup>‡</sup> Also implied by puncturing from the $(n-1,d-1)$ row of this table.
 
 ### 3. Quinary Codes $A_5(n, d)$ — 10 Improvements (`5ary-1.html`)
 
@@ -70,11 +74,13 @@ Expected Lean audit: exit code `0`, **0 warnings**, **0 Mathlib**, **0 `sorryAx`
 | $(9,3)$ | $43576$ | $44642.86$ | $44642$ | **$43575$** | $-1067$ | 7 | Yes | **Galois AM–GM floor ($k=5,6,9$)**, **Hamming $[6,4,3]_5$** |
 | $(10,3)$ | $209888$ | $217013.89$ | $217013$ | **$209887$** | $-7126$ | 8 | Yes | `coord_int_t7`, `c_primal_t6` |
 | $(11,3)$ | $1046140$ | $1085069.44$ | $1085053$ | **$1046139$** | $-38914$ | 9 | No (casc. $U_1=209887$) | `cap_s1_U209887`, `c_dual_t5` |
-| $(8,4)$ | $2240$ | $2291.67$ | $2291$ | **$2239$** | $-52$ | 5 | Yes | `coord_int_t4`, `block_w2_t2` |
+| $(8,4)$ | $2240$ | $2291.67$ | $2291$ | **$2239$**<sup>‡</sup> | $-52$ | 5 | Yes | `coord_int_t4`, `block_w2_t2` |
 | $(9,4)$ | $9584$ | $9672.62$ | $9672$ | **$9583$** | $-89$ | 6 | Yes | `zerosum_t4`, `rs5_k3`, `simplex6` |
 | $(10,4)$ | $43562$ | $44642.86$ | $44642$ | **$43561$** | $-1081$ | 7 | Yes | **MDS $[6,3,4]_5$**, **Hamming $[6,4,3]_5$** |
 | $(11,4)$ | $209887$ | $217013.89$ | $217013$ | **$209886$** | $-7127$ | 8 | Yes | `coord_int_t7`, `c_primal_t6` |
-| $(11,5)$ | $43562$ | $44642.86$ | $44379$ *(GST06 SDP)* | **$43561$** | $-818$ | 7 | Yes | **MDS $[6,3,4]_5$**, **Hamming $[6,4,3]_5$** |
+| $(11,5)$ | $43562$ | $44642.86$ | $44379$ *(GST06 SDP)* | **$43561$**<sup>‡</sup> | $-818$ | 7 | Yes | **MDS $[6,3,4]_5$**, **Hamming $[6,4,3]_5$** |
+
+<sup>‡</sup> Also implied by puncturing from the $(n-1,d-1)$ row of this table.
 
 ---
 
