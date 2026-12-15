@@ -211,19 +211,6 @@ static int mat_order_b4(const int p[4], const int s[4]) {
     return 0;
 }
 
-static void mat_pow_b4(const int p[4], const int s[4], int e, int out_p[4], int out_s[4]) {
-    int cp[4] = {0, 1, 2, 3}, cs[4] = {1, 1, 1, 1};
-    for (int k = 0; k < e; k++) {
-        int np[4], ns[4];
-        for (int i = 0; i < 4; i++) {
-            np[i] = p[cp[i]];
-            ns[i] = s[cp[i]] * cs[i];
-        }
-        for (int i = 0; i < 4; i++) { cp[i] = np[i]; cs[i] = ns[i]; }
-    }
-    for (int i = 0; i < 4; i++) { out_p[i] = cp[i]; out_s[i] = cs[i]; }
-}
-
 static void audit_skew_subgroups_89(SkewSubgroupAudit out[4]) {
     const int divs[4] = {8, 11, 22, 44};
     /* All odd integer solutions to rB^2 + rC^2 + rD^2 = 355 */
@@ -526,9 +513,7 @@ static void *worker_skew356(void *arg) {
             int dv[4]  = {-2*old1, -2*old1, -2*old2, -2*old2};
 
             /* Apply flip first, compute delta PAF cleanly */
-            int64_t dpaf[45];
-            /* First remove old contributions of pairs involving idx, then add new?
-             * Even simpler: flip one index at a time in 4 passes of 44 ops! */
+            /* Flip one index at a time in 4 passes of 44 ops */
             int64_t new_paf[45];
             memcpy(new_paf + 1, paf + 1, 44 * sizeof(int64_t));
             for (int k = 0; k < 4; k++) {

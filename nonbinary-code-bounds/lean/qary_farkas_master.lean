@@ -1,12 +1,22 @@
 /-
   ===============================================================================
-  Bare Lean 4.36.0 Master Zero-Axiom Formal Verification (q = 3, 4, 5 Non-Binary Codes)
-  Author: Lin Gui (guileen@gmail.com) — All 31 Record-Breaking Upper Bounds
-  vs. Brouwer's Published Tables (8 Ternary + 13 Quaternary + 10 Quinary)
+  Bare Lean 4.36.0 Master Zero-Axiom Kernel Check (q = 3, 4, 5 Non-Binary Codes)
+  Author: Lin Gui (guileen@gmail.com) — 11 Integer Algebraic Norm Lemmas
+  + 31 Conditional Farkas Cut-System Refutations vs. Brouwer's Published Tables
+  (8 Ternary + 13 Quaternary + 10 Quinary)
   ===============================================================================
 
   ZERO Mathlib, ZERO sorryAx, ZERO custom axioms, ZERO Classical.choice.
-  Compiled directly with `/usr/local/bin/lean`.
+  Compiled directly with `lean`.
+
+  Scope note:
+    Part I proves the integer algebraic norm lemmas over Int.
+    Part II checks exact binomial & q-ary Krawtchouk coefficients via `decide`.
+    Parts III-V prove that each active linear cut system (`hC1..hC_k`, `hsum`)
+    is infeasible (`False`) via `decide` + Farkas multipliers + `omega`.
+    The code-to-cut bridge (Poisson subgroup averaging & shortening capacities)
+    is proved mathematically in `paper/main.tex` and independently checked
+    from basis/DAG metadata by `scripts/verify_all_certs.py`.
 
   Contents:
     Part I   : Algebraic Norm Obstruction Lemmas (11 Theorems)

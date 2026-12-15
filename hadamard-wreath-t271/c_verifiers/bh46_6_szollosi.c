@@ -222,7 +222,6 @@ static void *worker_bh23(void *arg) {
     int64_t tNB = target_N[w->pair_idx][1];
 
     uint8_t A[23], B[23];
-    int64_t paf_a[12], paf_b[12];
     w->best_E = 1000000000LL;
     w->best_max_norm = 1000000000LL;
     w->steps = 0;
@@ -265,7 +264,6 @@ static void *worker_bh23(void *arg) {
                 sa += Z6_A[da] + Z6_A[db];
                 sb += Z6_B[da] + Z6_B[db];
             }
-            paf_a[s] = sa; paf_b[s] = sb;
             int64_t nm = eis_norm(sa, sb);
             if (nm > mx) mx = nm;
             E_paf += nm;

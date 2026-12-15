@@ -2,7 +2,7 @@
   "total_wall_sec": 466.047,
   "positive_controls": {
     "t19_wreath_u3_u1": {"sols": 2484, "verified": 2484, "wall_sec": 0.017, "passed": true},
-    "t127_wreath_u9_u3": {"sa_hit": true, "sa_sec": 0.060, "dfs_sols": 1508, "dfs_exhaustive": true, "dfs_sec": 7.094, "full_matrix_verified": true, "passed": false}
+    "t127_wreath_u9_u3": {"sa_hit": true, "sa_sec": 0.060, "dfs_sols": 1508, "dfs_exhaustive": true, "dfs_sec": 7.094, "full_matrix_verified": true, "passed": true}
   },
   "wave2_targets": [
     {

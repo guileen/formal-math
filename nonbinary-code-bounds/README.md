@@ -1,6 +1,6 @@
 # nonbinary-code-bounds
 
-**31 Bare Lean 4.36.0-verified upper-bound improvements over Brouwer's published ternary ($q=3$), quaternary ($q=4$), and quinary ($q=5$) code tables.**
+**31 exact rational Farkas upper-bound improvements over Brouwer's published ternary ($q=3$), quaternary ($q=4$), and quinary ($q=5$) code tables, with Bare Lean 4.36.0-checked Farkas cut-system refutations and algebraic norm lemmas.**
 
 Repository path: [`https://github.com/guileen/formal-math/tree/main/nonbinary-code-bounds`](https://github.com/guileen/formal-math/tree/main/nonbinary-code-bounds)
 
@@ -11,14 +11,20 @@ Repository path: [`https://github.com/guileen/formal-math/tree/main/nonbinary-co
 No Mathlib, no GPU, and no third-party Python packages are required to independently verify every single result:
 
 ```bash
-# 1. Bare Lean 4.36.0 zero-axiom formal verification (42 theorems: 11 algebraic lemmas + 31 world records, ~19s)
+# 1. Bare Lean 4.36.0 zero-axiom kernel check (42 theorems: 11 integer algebraic norm lemmas + 31 conditional Farkas refutations, ~19s)
 lean lean/qary_farkas_master.lean
 
-# 2. Standalone pure-Python (fractions.Fraction) blind verification of all 59 exact rational Farkas certificates (~1s)
+# 2. Standalone pure-Python (fractions.Fraction) blind verification of all 59 exact certificates + U_s dependency DAG (~1s)
 python3 scripts/verify_all_certs.py
 ```
 
 Expected Lean audit: exit code `0`, **0 warnings**, **0 Mathlib**, **0 `sorryAx`**, **0 `Classical.choice`**, **0 custom axioms** (every theorem depends solely on `[propext, Quot.sound]` or no axioms at all).
+
+### Verification Scope & Trust Boundary
+
+- **What Bare Lean 4 checks:** `lean/qary_farkas_master.lean` proves (i) 11 integer algebraic norm lemmas (Eisenstein $\Z[\zeta_3]$, quaternary odd-$M$ parity, and quintic $\Z[\zeta_5]$ Galois-orbit AM–GM identities), (ii) all exact Krawtchouk values, $\rho_N(M)$ defects, norm floors, and shortening-capacity RHS values via `decide`, and (iii) the 31 **conditional Farkas refutations** showing that each active linear cut system `hC1..hC_k` plus `hsum` ($\sum X_i = (M-1)S$) implies `False`.
+- **What is proved on paper and verified in Python:** The code-to-cut bridge (showing that any $(n, M, d)_q$ code satisfies the MacWilliams/Krawtchouk relation, subgroup-averaged Poisson summation inequalities, cyclotomic norm floors, and shortening-capacity cuts) is proved mathematically in `paper/main.tex` (Sections 2–3). `scripts/verify_all_certs.py` independently reconstructs every Krawtchouk matrix, $\F_q$/$\F_2$-subspace span, linear-independence check, Farkas combination, and the acyclic $U_s$ dependency DAG (25 zero-capacity self-contained records, 5 cascading strictly from earlier records in this repo, and 1 using Brouwer's published exact bound $A_3(7,4)=33$). Formalizing the code-to-cut bridge itself in Bare Lean 4 is left for future work.
+- **Certificate breakdown (59 total):** `certificates/*.json` contains the **31 Brouwer record breaks** listed below plus **28 auxiliary non-record sweep certificates** (intermediate entries beating the classical Delsarte LP floor during the sweep, e.g., `A3(8,3)_M340` giving `new_ub=339` vs. Brouwer's tighter `333`). Only the 31 record-breaking entries are claimed as improvements over Brouwer's tables.
 
 ---
 
@@ -75,10 +81,10 @@ Expected Lean audit: exit code `0`, **0 warnings**, **0 Mathlib**, **0 `sorryAx`
 ## Directory Layout
 
 - `CITATION.cff` & `LICENSE` — Software/article citation metadata (CFF 1.2.0) and MIT / CC BY 4.0 dual licensing.
-- `lean/qary_farkas_master.lean` — Self-contained Bare Lean 4.36.0 master proof (3,136 lines, 42 audited theorems).
+- `lean/qary_farkas_master.lean` — Self-contained Bare Lean 4.36.0 master proof (3,146 lines, 42 audited theorems: 11 integer norm lemmas + 31 conditional Farkas refutations).
 - `lean/lean_verify.log` — Captured `lean` compilation and `#print axioms` audit output.
-- `certificates/` — Exact rational JSON Farkas certificates for `q = 3, 4, 5` (59 certificates total, 31 Brouwer records).
-- `scripts/verify_all_certs.py` — Standalone Python 3 stdlib (`fractions.Fraction`) blind verifier.
+- `certificates/` — Exact rational JSON Farkas certificates for `q = 3, 4, 5` (59 certificates total: 31 Brouwer record breaks + 28 auxiliary LP-floor sweep certificates).
+- `scripts/verify_all_certs.py` — Standalone Python 3 stdlib (`fractions.Fraction`) blind verifier with explicit $U_s$ dependency DAG checking.
 - `scripts/` & `c_pricer/` — Full LP cutting-plane sweep scripts, C99 basis-swap subspace pricers, and Lean certificate generator.
 - `paper/main.tex` — Complete arXiv-ready LaTeX manuscript (`math.CO` / `cs.IT`).
 - `BROUWER_SUBMISSION_EMAIL.txt` — Ready-to-send update email for Andries Brouwer (`aeb@cwi.nl`).
@@ -99,7 +105,7 @@ See [`CITATION.cff`](CITATION.cff), or cite in BibTeX as:
 ```bibtex
 @misc{gui2026nonbinary,
   author       = {Lin Gui},
-  title        = {Integer Projections, Galois-Orbit Cyclotomic Norm Obstructions, and Lean-Verified Upper Bounds for Non-Binary Codes},
+  title        = {Integer Projections, Galois-Orbit Cyclotomic Norm Obstructions, and Lean-Checked Farkas Refutations for Non-Binary Codes},
   year         = {2026},
   howpublished = {GitHub repository \texttt{guileen/formal-math/nonbinary-code-bounds}},
   url          = {https://github.com/guileen/formal-math/tree/main/nonbinary-code-bounds},

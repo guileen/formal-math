@@ -1,17 +1,20 @@
 /-!
-  Bare Lean 4.36.0 Master Formalization (Zero `sorryAx`, Zero Custom Axioms)
+  Bare Lean 4.36.0 Master Kernel Check (Zero `sorryAx`, Zero Custom Axioms)
   Paper: "Wreath-Equivariant Multiplier Lifting and Spectral Parity Dichotomy
           for Prime-Order T-Matrices and Cyclotomic Hadamard Designs"
-  Author: Lin Gui (wreath-t271-hadamard)
+  Author: Lin Gui (hadamard-wreath-t271)
 
-  Four Core Formalized Pillars:
+  Formalized Arithmetic Core & Explicit Witness Pillars:
     1. `wreath_quadratic_series_admissible` + `t271_all_12_pure_subgroups_impossible`
-    2. `odd_even_wreath_parity_dichotomy`
-    3. Explicit kernel-verified world-record witnesses `T(127)` & `T(271)`
+    2. `odd_even_wreath_parity_dichotomy` (index-divisibility core)
+    3. Explicit kernel-checked witnesses `T(127)` & `T(271)`
        (full disjoint support + row sums + wreath equivariance + ALL nonzero shift PAFs == 0)
-    4. Cyclotomic & character-twist obstructions:
-       Skew-356 triple algebraic blockade + BH(46,6) obstruction & explicit witness +
-       BH(86,6) 1-bordered & Character-Twist Norm-85 theorem + BH(94,6) 1-bordered obstruction.
+    4. Cyclotomic & character-twist arithmetic cores + explicit BH(46,6) witness:
+       Skew-356 arithmetic core lemmas (`skew_involution_not_pm1`, `skew_galois_u4_contradiction`,
+       `skew356_u11_deadlocked`) + BH(46,6)/BH(86,6)/BH(94,6) norm obstructions & BH(46,6) witness.
+
+  Scope note: Representation/DFT bridges, floating-point spectral-pruned DFS exclusions,
+  Z[zeta_6] MITM exclusions, and the Hadamard order audit sit outside Lean.
 -/
 
 set_option maxRecDepth 400000

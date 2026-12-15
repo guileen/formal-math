@@ -2,9 +2,9 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25216218.svg)](https://doi.org/10.5281/zenodo.25216218)
 
-**Machine-checked combinatorial bounds, algebraic obstructions, explicit frontier constructions, and Bare Lean 4.36.0 formalizations.**
+**Machine-checked algebraic obstructions, rational Farkas refutations, explicit frontier constructions, and Bare Lean 4.36.0 kernel verifications.**
 
-Repository: [`https://github.com/guileen/formal-math`](https://github.com/guileen/formal-math) · Permanent Archive (v1.0.0): [`10.5281/zenodo.25216218`](https://doi.org/10.5281/zenodo.25216218)
+Repository: [`https://github.com/guileen/formal-math`](https://github.com/guileen/formal-math) · Permanent Archive (v1.0.0): [`10.5281/zenodo.25216218`](https://doi.org/10.5281/zenodo.25216218) *(note: `main` includes post-`v1.0.0` audit clarifications and solver/script errata relative to the frozen `v1.0.0` snapshot)*
 
 ---
 
@@ -12,18 +12,18 @@ Repository: [`https://github.com/guileen/formal-math`](https://github.com/guilee
 
 | Subproject | Domain | Headline Results | Bare Lean 4.36.0 Verification | Manuscript & Entry |
 | :--- | :--- | :--- | :--- | :--- |
-| **`nonbinary-code-bounds/`** | Non-Binary Coding Theory ($A_q(n,d)$, $q \in \{3,4,5\}$) | **31 new world records** over Brouwer's published tables (**8 ternary** + **13 quaternary** + **10 quinary**) via the **Galois-Orbit AM–GM Cyclotomic Norm Theorem** and half-dimension **$\mathbb{F}_2$-subgroup averaging**, including beating Gijswijt–Schrijver–Tanaka's SDP bound on $A_5(11,5)$ ($44379 \to 43561$) and Lang–Quistorff–Schneider on $A_5(11,3)$ ($1085053 \to 1046139$) | `lean/qary_farkas_master.lean` (**42 theorems**: 31 Farkas refutations + 11 algebraic norm lemmas; `19.24 s`, `0` warnings, `0` `sorryAx`, `0` `Classical.choice`, `[propext, Quot.sound]`) | [Directory](https://github.com/guileen/formal-math/tree/main/nonbinary-code-bounds) · [PDF (9 pp.)](https://github.com/guileen/formal-math/blob/main/nonbinary-code-bounds/paper/main.pdf) |
-| **`hadamard-wreath-t271/`** | Algebraic Combinatorics / Hadamard Matrices & Cyclotomic Designs | **First explicit zero-collision $T(271)$** & $H(1084)$ via $U_{15}/U_5$ wreath lifting unlocking **32 strictly first-closed semiprime Hadamard orders** ($s < 1000$, audited against all 19 constructions of Egan et al. 2026); **1,508** canonical $T(127)$ classified; **$T(193)$** $U_{12}/U_4$ exhaustive exclusion (`2.957B` nodes); **$T(331)$** $k_w \le 9$ exhaustive impossibility across **`4.475B` nodes** (`33.40B` total DFS nodes); explicit $\mathrm{BH}(46,6)$, $\mathrm{BH}(86,6)$ Norm-85 Theorem, & Skew-356 triple blockade | `lean/wreath_paper_master.lean` (**Master theorem** across all 4 algebraic pillars + $T(127)$, $T(271)$, $\mathrm{BH}(46,6)$ witnesses; `79.82 s`, `0` warnings, `0` `sorryAx`, `0` custom axioms, `[propext, Classical.choice, Quot.sound]`) | [Directory](https://github.com/guileen/formal-math/tree/main/hadamard-wreath-t271) · [PDF (14 pp.)](https://github.com/guileen/formal-math/blob/main/hadamard-wreath-t271/paper/wreath_lifting_t271_hadamard.pdf) |
+| **`nonbinary-code-bounds/`** | Non-Binary Coding Theory ($A_q(n,d)$, $q \in \{3,4,5\}$) | **31 new upper bounds** over Brouwer's published tables (**8 ternary** + **13 quaternary** + **10 quinary**) via the **Galois-Orbit AM–GM Cyclotomic Norm Theorem** and half-dimension **$\mathbb{F}_2$-subgroup averaging**, including beating Gijswijt–Schrijver–Tanaka's SDP bound on $A_5(11,5)$ ($44379 \to 43561$) and Lang–Quistorff–Schneider on $A_5(11,3)$ ($1085053 \to 1046139$); blind-checked by `verify_all_certs.py` with `U_s` DAG provenance | `lean/qary_farkas_master.lean` (**42 theorems**: 31 conditional Farkas cut-system refutations + 11 integer algebraic norm lemmas; code-to-cut bridge proved on paper & checked in Python; `~10–42 s`, `0` warnings, `0` `sorryAx`, `0` `Classical.choice`, `[propext, Quot.sound]`) | [Directory](https://github.com/guileen/formal-math/tree/main/nonbinary-code-bounds) · [PDF (9 pp.)](https://github.com/guileen/formal-math/blob/main/nonbinary-code-bounds/paper/main.pdf) |
+| **`hadamard-wreath-t271/`** | Algebraic Combinatorics / Hadamard Matrices & Cyclotomic Designs | **Independent explicit zero-collision $T(271)$** & $H(1084)$ via $U_{15}/U_5$ wreath lifting (crediting Kolpakov Nov 2026 `butson_towers`), reaching **28 incremental-reach semiprime Hadamard orders** ($s < 1000$, under the 22-construction Table 4/7 audit of Egan et al. `arXiv:2610.27175v3`); **1,508** canonical $T(127)$ via `359.97M`-node FP-DFS; FP-DFS exclusions for **$T(193)$** (`2.957B` nodes) & **$T(331)$** $k_w \le 9$ (`4.475B` nodes); explicit $\mathrm{BH}(46,6)$, $\mathrm{BH}(86,6)$ Norm-85 & exact $\mathbb{Z}[\zeta_6]$ MITM, & Skew-356 triple blockade | `lean/wreath_paper_master.lean` (**Master theorem**: core arithmetic pillars for all 4 theorems + explicit $T(127)$, $T(271)$, $\mathrm{BH}(46,6)$ witnesses; DFT bridges, FP-DFS exclusions, & Table 4/7 audit sit outside Lean; `~55–80 s`, `0` warnings, `0` `sorryAx`, `0` custom axioms, `[propext, Classical.choice, Quot.sound]`) | [Directory](https://github.com/guileen/formal-math/tree/main/hadamard-wreath-t271) · [PDF (15 pp.)](https://github.com/guileen/formal-math/blob/main/hadamard-wreath-t271/paper/wreath_lifting_t271_hadamard.pdf) |
 
 ---
 
-## Core Verification Philosophy
+## Verification Tiers & Trust Boundary
 
-Every result published in this monorepo adheres to three strict standards:
+Every result published in this monorepo is categorized by three explicit verification tiers:
 
-1. **Exact Integer / Rational Certification:** Floating-point solvers and heuristic searches are treated strictly as untrusted oracles. Every refutation or construction is exported as an exact integer or rational certificate and independently re-verified from scratch (pure Python `fractions.Fraction` or standalone 64-bit integer C99 verifiers).
-2. **Zero-Mathlib Bare Lean 4.36.0 Kernel Checking:** All headline theorems and algebraic obstruction lemmas compile directly with stock `lean` (**no Mathlib**, **zero `sorryAx`**, **zero custom axioms**, **zero warnings**).
-3. **One-Command CPU-Only Reproducibility:** Full third-party verification requires only stock Lean 4.36.0 (pinned via `lean-toolchain`), Python 3 standard library, and `gcc` (C99), running cleanly on CPU with `< 2 GiB` RAM.
+1. **Tier 1 — Zero-Mathlib Bare Lean 4.36.0 Kernel Checking:** Core integer algebraic norm lemmas, conditional Farkas cut-system refutations (`qary_farkas_master.lean`), Hadamard arithmetic obstructions, and explicit $T(127)$, $T(271)$, and $\mathrm{BH}(46,6)$ witness equations compile directly with stock `lean` (**no Mathlib**, **zero `sorryAx`**, **zero custom axioms**, **zero warnings**). Code-to-cut and DFT/representation bridge lemmas are proved in the manuscripts rather than Lean.
+2. **Tier 2 — Standalone Exact Rational / Integer Verifiers:** Zero-dependency pure Python (`fractions.Fraction`, including shortening-capacity `U_s` provenance checks in `verify_all_certs.py`) and 64-bit integer C99 checkers verify all 59 LP/Farkas certificates, full unreduced matrix orthogonality of $T(127)$, $T(271)$, $H(1084)$, and exact $\mathbb{Z}[\zeta_6]$ arithmetic / MITM exclusions for $\mathrm{BH}(46/86/94,6)$.
+3. **Tier 3 — Optional FP-Pruned DFS & Literature Order Audit:** The $T(127)$, $T(193)$, and $T(331)$ wreath DFS counts use IEEE-754 `double` spectral pruning ($\varepsilon_{\mathrm{tol}}=10^{-4}$, outside Lean with no interval-arithmetic replay), and `audit_new_hadamard_orders.py` runs a syntactic Python audit against the December 2026 `arXiv:2610.27175v3` Table 4/7 snapshot.
 
 ---
 
@@ -34,10 +34,10 @@ Every result published in this monorepo adheres to three strict standards:
 ```bash
 cd nonbinary-code-bounds
 
-# Bare Lean 4.36.0 verification (42 theorems: 31 world records + 11 algebraic norm lemmas, ~19s):
+# Bare Lean 4.36.0 verification (42 theorems: 31 conditional Farkas refutations + 11 algebraic norm lemmas):
 lean lean/qary_farkas_master.lean
 
-# Zero-dependency Python fractions.Fraction blind check of all 59 exact certificates:
+# Zero-dependency Python fractions.Fraction blind check (59 certificates + U_s DAG provenance):
 python3 scripts/verify_all_certs.py
 ```
 
@@ -46,10 +46,13 @@ python3 scripts/verify_all_certs.py
 ```bash
 cd hadamard-wreath-t271
 
-# Full C99 witness verification (T(127), T(271)+H(1084), BH(46,6)), 19-construction Hadamard audit, and Bare Lean 4 check:
+# Full C99 witness verification (T(127), T(271)+H(1084), BH(46,6)), 22-construction Table 4/7 Hadamard audit, and Bare Lean 4 check:
 CUDA_VISIBLE_DEVICES="" make verify
 
-# Or run Bare Lean 4.36.0 verification directly (~80s):
+# Optional: reproduce T(19) positive control & full T(127) U_9/U_3 DFS classification (~8 s):
+CUDA_VISIBLE_DEVICES="" make verify-t127-search
+
+# Or run Bare Lean 4.36.0 verification directly (~55-80 s):
 lean lean/wreath_paper_master.lean
 ```
 

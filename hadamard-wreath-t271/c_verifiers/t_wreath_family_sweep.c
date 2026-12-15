@@ -111,7 +111,9 @@ static int verify_t_paf_int(int t, const int8_t *T1, const int8_t *T2,
  *   1. For all (i,j), sum_k |T_k[i,j]| == 1 and entries in {-1,0,+1}.
  *   2. For all (i,j), sum_{k=0..3} sum_{l=0..t-1} T_k[i,l]*T_k[j,l] == t * delta_{i,j}.
  */
-static int verify_t_full_matrix_int(int t, const int8_t T[4][MAX_T]) {
+static int verify_t_full_matrix_int(int t, const int8_t *T0, const int8_t *T1,
+                                    const int8_t *T2, const int8_t *T3) {
+    const int8_t *Ts[4] = {T0, T1, T2, T3};
     int8_t *M[4];
     for (int k = 0; k < 4; k++) {
         M[k] = (int8_t *)malloc((size_t)t * (size_t)t);
@@ -120,7 +122,7 @@ static int verify_t_full_matrix_int(int t, const int8_t T[4][MAX_T]) {
             for (int j = 0; j < t; j++) {
                 int idx = j - i;
                 if (idx < 0) idx += t;
-                M[k][i * t + j] = T[k][idx];
+                M[k][i * t + j] = Ts[k][idx];
             }
         }
     }
@@ -452,7 +454,7 @@ static void *sa_worker_fn(void *arg) {
                 int8_t candT[4][MAX_T];
                 reconstruct_from_state(ctx, state, candT);
                 if (verify_t_paf_int(ctx->t, candT[0], candT[1], candT[2], candT[3], NULL, NULL)
-                    && verify_t_full_matrix_int(ctx->t, candT)) {
+                    && verify_t_full_matrix_int(ctx->t, candT[0], candT[1], candT[2], candT[3])) {
                     w->hit = 1;
                     memcpy(w->sol_T, candT, sizeof(candT));
                     *w->global_stop = 1;
@@ -621,7 +623,7 @@ static void dfs_wreath_rec(DFSState *ds, int depth, int rem_pos, int rem_neg,
             int8_t T[4][MAX_T];
             reconstruct_from_state(ctx, state, T);
             if (verify_t_paf_int(ctx->t, T[0], T[1], T[2], T[3], NULL, NULL)
-                && verify_t_full_matrix_int(ctx->t, T)) {
+                && verify_t_full_matrix_int(ctx->t, T[0], T[1], T[2], T[3])) {
                 ds->w->sols_found++;
                 if (!ds->w->hit) {
                     ds->w->hit = 1;
@@ -1065,7 +1067,7 @@ static void run_target(int t, int m, int d1, int d2, int nthreads,
 
     if (res->hit) {
         int ok_paf = verify_t_paf_int(t, res->sol_T[0], res->sol_T[1], res->sol_T[2], res->sol_T[3], NULL, NULL);
-        int ok_mat = verify_t_full_matrix_int(t, res->sol_T);
+        int ok_mat = verify_t_full_matrix_int(t, res->sol_T[0], res->sol_T[1], res->sol_T[2], res->sol_T[3]);
         res->full_matrix_verified = (ok_paf && ok_mat) ? 1 : 0;
         fprintf(stderr, "  [VERIFY t=%d] paf_int=%d full_%dx%d_matrix=%d\n", t, ok_paf, t, t, ok_mat);
     }
@@ -1083,6 +1085,7 @@ static void write_seq_json(FILE *f, const int8_t *arr, int len) {
 int main(int argc, char **argv) {
     const char *out_json = (argc > 1) ? argv[1]
         : "certificates/t_wreath_wave2_cert.json";
+    int t127_only = (argc > 2 && strcmp(argv[2], "--t127-only") == 0);
     int nthreads = 16;
     double t_start = wall_sec();
 
@@ -1095,7 +1098,29 @@ int main(int argc, char **argv) {
 
     /* Positive control 2: t = 127 (SA + full exhaustive DFS) */
     TargetResult r127;
-    run_target(127, 3, 1, 1, nthreads, 5.0, 20.0, 1, &r127);
+    run_target(127, 3, 1, 1, nthreads, 5.0, 30.0, 1, &r127);
+
+    if (t127_only) {
+        double total_sec = wall_sec() - t_start;
+        int passed = (t19_sols == 2484 && t19_ver == 2484 &&
+                      r127.dfs_sols == 1508 && r127.dfs_exhaustive && r127.full_matrix_verified);
+        FILE *f = fopen(out_json, "w");
+        if (!f) { perror("fopen"); return 1; }
+        fprintf(f, "{\n");
+        fprintf(f, "  \"total_wall_sec\": %.3f,\n", total_sec);
+        fprintf(f, "  \"positive_controls\": {\n");
+        fprintf(f, "    \"t19_wreath_u3_u1\": {\"sols\": %d, \"verified\": %d, \"wall_sec\": %.3f, \"passed\": %s},\n",
+                t19_sols, t19_ver, t19_sec, (t19_sols == 2484 && t19_ver == 2484) ? "true" : "false");
+        fprintf(f, "    \"t127_wreath_u9_u3\": {\"sa_hit\": %s, \"sa_sec\": %.3f, \"t1_canonical_cands\": %d, \"dfs_nodes\": %llu, \"dfs_sols\": %d, \"dfs_exhaustive\": %s, \"dfs_sec\": %.3f, \"full_matrix_verified\": %s, \"passed\": %s}\n",
+                r127.sa_hit ? "true" : "false", r127.sa_sec, r127.t1_cands,
+                (unsigned long long)r127.dfs_nodes, r127.dfs_sols,
+                r127.dfs_exhaustive ? "true" : "false", r127.dfs_sec,
+                r127.full_matrix_verified ? "true" : "false",
+                passed ? "true" : "false");
+        fprintf(f, "  }\n}\n");
+        fclose(f);
+        return passed ? 0 : 1;
+    }
 
     /* Wave 2 targets: <= 4 min per target (we use SA 45s + DFS 150s = max 195s <= 3.25m per target) */
     TargetResult targets[4];
@@ -1118,7 +1143,7 @@ int main(int argc, char **argv) {
             r127.sa_hit ? "true" : "false", r127.sa_sec, r127.dfs_sols,
             r127.dfs_exhaustive ? "true" : "false", r127.dfs_sec,
             r127.full_matrix_verified ? "true" : "false",
-            (r127.dfs_sols == 2 && r127.full_matrix_verified) ? "true" : "false");
+            (r127.dfs_sols == 1508 && r127.dfs_exhaustive && r127.full_matrix_verified) ? "true" : "false");
     fprintf(f, "  },\n");
     fprintf(f, "  \"wave2_targets\": [\n");
     for (int i = 0; i < 4; i++) {

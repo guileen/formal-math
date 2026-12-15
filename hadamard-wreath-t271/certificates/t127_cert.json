@@ -1,18 +1,18 @@
 {
   "target": "T(127) circulant T-matrices",
-  "total_wall_sec": 76.886,
+  "total_wall_sec": 24.872,
   "positive_controls": {
     "t19_u3_u1_wreath": {
       "solutions_found": 2484,
       "integer_paf_verified": 2484,
       "expected": 2484,
       "passed": true,
-      "wall_sec": 0.026
+      "wall_sec": 0.021
     },
     "t67_u3_pure": {
       "non_empty_witness_found": true,
       "passed": true,
-      "wall_sec": 62.099
+      "wall_sec": 11.627
     }
   },
   "negative_controls": {
@@ -22,21 +22,21 @@
       "dfs_spectral_hits": 0,
       "best_spectral_linf": 1000000000000000000.000000,
       "passed": true,
-      "wall_sec": 7.358
+      "wall_sec": 6.677
     }
   },
   "frontline_A_u9_u3_wreath_exhaustive": {
     "exhaustive": true,
-    "canonical_T1_candidates": 12210,
-    "surviving_by_p1": [1, 152, 2883, 7248, 1890, 36, 0],
-    "dfs_nodes_visited": 691603570,
-    "dfs_leaves_checked": 2,
-    "solutions_found": 2,
+    "canonical_T1_candidates": 3230,
+    "surviving_by_p1": [1, 76, 961, 1812, 377, 3, 0],
+    "dfs_nodes_visited": 359968681,
+    "dfs_leaves_checked": 1508,
+    "solutions_found": 1508,
     "min_spectral_linf": 0.000000,
     "min_spectral_l2": 0.000000,
     "best_nearmiss_int_paf_linf": 0,
     "best_nearmiss_int_paf_l2": 0,
-    "wall_sec": 7.387
+    "wall_sec": 6.537
   },
   "frontline_B_b4_monomial_scan": [
     {"subgroup_order": 6, "pure_arith_sols": 0, "compat_b4_homs": 115, "feasible_b4_homs": 0, "feasible_by_order": "ord1=0,ord2=0,ord3=0,ord4=0,ord6=0"},
@@ -52,7 +52,7 @@
   "k1_single_coset_split_rank_obstruction": {
     "matrix_shape": "7x3",
     "rank": 2,
-    "singular_values": [6.31671096, 4.85789693, 2.199e-08],
+    "singular_values": [6.31671096, 4.85789693, 0.000e+00],
     "row_sum_zero_norm": 1.110e-16,
     "k_min_lower_bound": 2
   },

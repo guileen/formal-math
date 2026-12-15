@@ -41,4 +41,4 @@
 'QaryFarkasMaster.quinary_A5_11_4_M209887_infeasible' depends on axioms: [propext, Quot.sound]
 'QaryFarkasMaster.quinary_A5_11_5_M43562_infeasible' depends on axioms: [propext, Quot.sound]
 
-[exit_code=0, wall_sec=19.24]
+[exit_code=0, wall_sec=9.54]

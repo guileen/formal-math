@@ -61,12 +61,12 @@
 We develop a wreath-equivariant multiplier lifting framework for prime-order circulant $T$-matrices over $\Z_t$ via order-$3$ monomial homomorphisms $\rho: U_{3m} \to S_3 \subset B_4$ fixing one block and cyclically permuting the remaining three on $U_m$-subcosets. We prove that whenever $m = 2k+1$ is odd, the infinite quadratic golden series $t_{\pm}(m) = 12m^2 \pm 6m + 1$ satisfies $3m \mid (t_{\pm}-1)$, $q_3 = (t_{\pm}-1)/(3m) = 4m \pm 2 \equiv 2 \pmod 4$, $t_{\pm} \equiv 3 \pmod 4$, and the exact wreath row-sum identity $(1 \pm 3m)^2 + 3m^2 = t_{\pm}$, bypassing the pure multiplier deadlocks forced by Legendre's three-square obstruction at $t \equiv 7 \pmod 8$. We further prove a sharp \emph{Spectral Parity Dichotomy}: for even $m$, $-1 \in U_m$ forces all Gaussian periods to be real and fixes every frequency coset under negation ($\mathrm{NFREQ} = \mathrm{NCOS}$), whereas for odd $m$ in the quadratic golden series, $-1 \notin U_{3m}$ pairs conjugate frequencies and halves the independent spectral constraints ($\mathrm{NFREQ} = \mathrm{NCOS}/2$).
 
 Applying exact bottleneck-first spectral-pruned branch-and-bound DFS and incremental-spectrum simulated annealing yields five concrete advances:
-(i)~complete exhaustive classification of all $1{,}508$ canonical $U_9/U_3$ wreath solutions for $T(127)$ ($m=3$, $t_+(3)=127$), complementing Kolpakov's single finite-field Butson restriction instance;
-(ii)~the first explicit zero-collision circulant $T$-matrix of prime order $T(271)$ ($m=5$, $t_-(5)=271$, $U_{15}/U_5$, row sums $(-14,5,5,5)$), independently verified on unreduced $271\times 271$ and Cooper--Wallis $1084\times 1084$ Hadamard matrices, which unlocks the infinite Hadamard families $\mathcal{F}_{271} = \{2\cdot 271(q+1)q^r : q \equiv 1 \pmod 4\text{ prime power}, r \ge 0\}$ and $\mathcal{G}_{271} = \{271(q+1) : q \equiv 3 \pmod 4\text{ prime power}\}$ and strictly first-closes $32$ semiprime orders $N = 4\cdot 271\cdot s \equiv 4 \pmod 8$ ($s < 1000$ prime, $T(s)$ unknown) audited against all $19$ constructions of Egan--Kotsireas--London--\'O~Cath\'ain (2026);
-(iii)~a $100\%$ exhaustive nonexistence proof for $T(193)$ in the even-$m$ space $U_{12}/U_4$ ($2.957 \times 10^9$ DFS nodes, $0$ solutions), together with odd-$m$ parity descent on $T(193)$ and $T(397)$;
-(iv)~a $33.40 \times 10^9$-node exact DFS census on the twin target $T(331) = t_+(5)$ proving $100\%$ exhaustive nonexistence across all $U_{15}/U_5$ branches with $p_1 \in \{10,9,8,7,6\}$ ($k_w \le 9$) plus $13.04 \times 10^9$ pre-filtered SA steps; and
-(v)~unified cyclotomic obstruction-and-descent theorems for Skew-Hadamard order $356$ (triple algebraic blockade) and Butson Hadamard matrices $\BH(2p,6)$, delivering an explicit $U_2$-symmetric $\BH(46,6)$, a $2.821 \times 10^{12}$-pair exhaustive exclusion of all $36$ $U_6$ character-twist classes for $\BH(86,6)$, and the Character-Twist Norm-$85$ Obstruction Theorem.
-All four algebraic pillars and explicit witnesses $T(127)$, $T(271)$, and $\BH(46,6)$ are formally verified in Bare Lean~4.36.0 with zero \texttt{sorryAx} and standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+(i)~complete $U_9/U_3$ wreath classification reporting all $1{,}508$ canonical solutions for $T(127)$ ($m=3$, $t_+(3)=127$, $359.97 \times 10^6$ DFS nodes), complementing Kolpakov's single finite-field Butson restriction instance;
+(ii)~an independent explicit $U_{15}/U_5$ circulant $T$-matrix of prime order $T(271)$ ($m=5$, $t_-(5)=271$, row sums $(-14,5,5,5)$, independently matching Kolpakov's November~2026 \texttt{butson\_towers} order), verified in exact integer arithmetic on unreduced $271\times 271$ and Cooper--Wallis $1084\times 1084$ Hadamard matrices, which via $\mathcal{F}_{271} = \{2\cdot 271(q+1)q^r : q \equiv 1 \pmod 4\text{ prime power}, r \ge 0\}$ and $\mathcal{G}_{271} = \{271(q+1) : q \equiv 3 \pmod 4\text{ prime power}\}$ reaches $28$ semiprime orders $N = 4\cdot 271\cdot s \equiv 4 \pmod 8$ ($s < 1000$ prime) outside our $22$-construction Table~4 and Table~7 baseline audit of Egan--Kotsireas--London--\'O~Cath\'ain (\texttt{arXiv:2610.27175v3});
+(iii)~a spectral-pruned DFS exclusion of $T(193)$ in the even-$m$ space $U_{12}/U_4$ ($2.957 \times 10^9$ DFS nodes, $0$ solutions), together with odd-$m$ parity descent on $T(193)$ and $T(397)$;
+(iv)~a $33.40 \times 10^9$-node spectral-pruned DFS census on the twin target $T(331) = t_+(5)$ excluding all $U_{15}/U_5$ branches with $p_1 \in \{10,9,8,7,6\}$ ($k_w \le 9$, $4.475 \times 10^9$ DFS nodes, corroborated by RequirePants's $p_1 \in \{2,3\}$ witnesses) plus $13.04 \times 10^9$ pre-filtered SA steps; and
+(v)~cyclotomic obstruction-and-descent results for Skew-Hadamard order $356$ (triple algebraic blockade) and Butson Hadamard matrices $\BH(2p,6)$, delivering an explicit $U_2$-symmetric $\BH(46,6)$, an exact-integer $\Z[\zeta_6]$ MITM exclusion of all $36$ $U_6$ character-twist classes for $\BH(86,6)$ ($2.821 \times 10^{12}$ pairs), and the Character-Twist Norm-$85$ Obstruction Theorem.
+Core algebraic identities, pure-multiplier deadlock eliminations, parity-index divisibilities, Skew-356 and $\BH(46/86/94,6)$ arithmetic core lemmas, and explicit witnesses $T(127)$, $T(271)$, and $\BH(46,6)$ are kernel-checked in Bare Lean~4.36.0 with zero \texttt{sorryAx} and standard axioms \texttt{[propext, Classical.choice, Quot.sound]}; exhaustive DFS exclusions and the Hadamard order audit sit outside Lean.
 \end{abstract}
 
 \noindent\textbf{Keywords:} Circulant $T$-matrices; Hadamard matrices; Wreath-equivariant multiplier lifting; Gaussian periods; Spectral parity dichotomy; Butson Hadamard matrices; Skew-Hadamard matrices; Lean~4 formal verification.
@@ -78,25 +78,25 @@ All four algebraic pillars and explicit witnesses $T(127)$, $T(271)$, and $\BH(4
 \label{sec:intro}
 % ============================================================================
 
-The Hadamard conjecture asserts that a Hadamard matrix $H \in \{\pm 1\}^{n \times n}$ satisfying $HH^\top = n I_n$ exists for every order $n$ divisible by $4$. In August~2026, Alp\"oge, Voinov, and Reynolds-Haertle~\cite{Alpoge2026} resolved all twelve remaining open Hadamard orders below $2{,}000$ ($668$, $716$, $892$, $1132$, $1244$, $1388$, $1436$, $1676$, $1772$, $1916$, $1948$, $1964$), closing order~$668$ after two decades. Shortly thereafter, Egan, Kotsireas, London, and \'O~Cath\'ain~\cite{Egan2026} surveyed the post-$668$ landscape up to order $10{,}000$, building on the SageMath constructive database of Cati and Pasechnik~\cite{CatiPasechnik2024}, and catalogued the nineteen systematic constructions governing Hadamard existence as well as the frontier problems for prime-order $T$-matrices, skew-Hadamard matrices, and sixth-root Butson Hadamard matrices $\BH(2p,6)$~\cite{CzifraMatolcsiSzollosi2026}.
+The Hadamard conjecture asserts that a Hadamard matrix $H \in \{\pm 1\}^{n \times n}$ satisfying $HH^\top = n I_n$ exists for every order $n$ divisible by $4$. In August~2026, Alp\"oge, Voinov, and Reynolds-Haertle~\cite{Alpoge2026} resolved all twelve remaining open Hadamard orders below $2{,}000$ ($668$, $716$, $892$, $1132$, $1244$, $1388$, $1436$, $1676$, $1772$, $1916$, $1948$, $1964$), closing order~$668$ after two decades. Shortly thereafter, Egan, Kotsireas, London, and \'O~Cath\'ain~\cite{Egan2026} (\texttt{arXiv:2610.27175v3}, December~2026) surveyed the post-$668$ landscape up to order $10{,}000$, building on the SageMath constructive database of Cati and Pasechnik~\cite{CatiPasechnik2024}, and catalogued the twenty-two systematic constructions (Table~4) and newly discovered ingredients (Table~7) governing Hadamard existence as well as the frontier problems for prime-order $T$-matrices, skew-Hadamard matrices, and sixth-root Butson Hadamard matrices $\BH(2p,6)$~\cite{CzifraMatolcsiSzollosi2026}.
 
 Circulant $T$-matrices of odd order $t$---introduced by Cooper and Wallis~\cite{CooperWallis1972} and systematically extended by Seberry and Yamada~\cite{SeberryYamada1990,SeberryYamada1992,SeberryYamada2020}---occupy a privileged position in this hierarchy. A single quadruple $(T_1,T_2,T_3,T_4)$ of circulant $\{0,\pm 1\}$-matrices of order $t$ yields an orthogonal design $\OD(4t;t,t,t,t)$ and, via plug-in multiplication with Williamson-type matrices and Paley cores, unlocks infinite families of real Hadamard orders $4tw \equiv 4 \pmod 8$ ($v_2(N) = 2$), the exact congruence class inaccessible to Sylvester, Kronecker, Agaian, Miyamoto~III, CHK, and CSZ multiplication theorems.
 
-Between November and December~2026, rapid contemporaneous progress occurred across prime-order $T$-matrices and related cyclotomic designs:
+Between August and December~2026, rapid contemporaneous progress occurred across prime-order $T$-matrices and related cyclotomic designs (summarized in Tables~7--8 of~\cite{Egan2026}):
 \begin{itemize}[leftmargin=1.5em]
-  \item Kolpakov~\cite{Kolpakov2611a,Kolpakov2611b} constructed single instances of periodic $T$-matrices of orders $t = 127$ and $t = 631$ via scalar restriction of finite-field Butson towers, and formulated the multiplicative prime-power families $\mathcal{F}_t$ and $\mathcal{G}_t$ derived from a fixed $T(t)$.
-  \item Jones~\cite{Jones2026} (\texttt{Hadamard-T}) constructed $T(163)$ and $T(181)$; Kumar~\cite{Kumar2026} constructed $T(97)$, $T(109)$, and $T(197)$; and Schumer~\cite{Schumer2026} constructed $T(151)$.
-  \item For sixth-root Butson Hadamard matrices $\BH(2p,6)$ following Czifra, Matolcsi, and Sz\"oll\H{o}si~\cite{CzifraMatolcsiSzollosi2026} (who constructed $\BH(62,6)$, $\BH(82,6)$, and $\BH(146,6)$), Stapleton~\cite{Stapleton2026} (\texttt{omega-principia}) independently addressed $\BH(46,6)$, $\BH(74,6)$, and $\BH(86,6)$.
-  \item For skew-Hadamard order $356 = 4\cdot 89$, \texttt{vxvware}~\cite{Vxvware2026} (\texttt{hadamards.com}) reported a non-symmetric construction, independently corroborating our algebraic proof that all cyclotomic symmetric ans\"atze at $p = 89$ are obstructed.
+  \item Kolpakov~\cite{Kolpakov2611a,Kolpakov2611b,KolpakovButsonRepo} constructed periodic $T$-matrices of orders $t \in \{127, 271, 547, 631\}$ with row sums $(a,b,b,b)$ ($t = a^2 + 3b^2$) via scalar restriction of finite-field Butson towers, and formulated the multiplicative prime-power families $\mathcal{F}_t$ and $\mathcal{G}_t$ derived from a fixed $T(t)$.
+  \item RequirePants~\cite{RequirePants2026} constructed periodic $T$-matrices of prime orders $139, 211, 307, 313, 331$ (two non-equivalent $U_{15}/U_5$ witnesses), and $421$; Jones~\cite{Jones2026} constructed $T(163)$ and $T(181)$; Kumar~\cite{Kumar2026} constructed $T(97)$, $T(109)$, and $T(197)$; Schneider~\cite{Schneider2026} constructed $T(103)$; Schumer~\cite{Schumer2026} constructed $T(151)$; and Wind~\cite{Wind2026} constructed $T(463)$.
+  \item For sixth-root Butson Hadamard matrices $\BH(2p,6)$ following Czifra, Matolcsi, and Sz\"oll\H{o}si~\cite{CzifraMatolcsiSzollosi2026} (who constructed $\BH(62,6)$, $\BH(82,6)$, and $\BH(146,6)$), Stapleton~\cite{Stapleton2026} (\texttt{omega-principia}) independently addressed $\BH(46,6)$, $\BH(74,6)$, and $\BH(86,6)$, and Nyam-Osor~\cite{NyamOsor2026} constructed $\BH(86,6)$ and $\BH(94,6)$.
+  \item For skew-Hadamard order $356 = 4\cdot 89$, Russo and Vincent~\cite{RussoVincent2026} (\texttt{hadamards.com}) reported a non-symmetric Goethals--Seidel construction with multipliers, independently corroborating our algebraic proof that all cyclotomic symmetric ans\"atze at $p = 89$ are obstructed.
 \end{itemize}
 
-The present work contributes both a general algebraic-spectral theory and zero-collision frontier constructions, completely formalized in Bare Lean~4.36.0:
+The present work contributes a general algebraic-spectral wreath theory, explicit witnesses verified in exact integer arithmetic, and Bare Lean~4.36.0 kernel checking of core arithmetic pillars and explicit witnesses:
 \begin{enumerate}[leftmargin=1.5em]
   \item \textbf{Wreath-Equivariant Multiplier Lifting and Quadratic Golden Series (Section~\ref{sec:theory}):} For odd $m = 2k+1$, we prove that the infinite series $t_{\pm}(m) = 12m^2 \pm 6m + 1$ admits a canonical $U_{3m}/U_m$ order-$3$ wreath lift solving the four-square row-sum equation $(1 \pm 3m)^2 + 3m^2 = t_{\pm}$ even when every pure multiplier subgroup $U_d$ ($d \ge 6$) is arithmetically deadlocked.
   \item \textbf{Spectral Parity Dichotomy (Section~\ref{sec:parity}):} We prove that even-$m$ wreath lifts satisfy $-1 \in U_m$, forcing real Gaussian periods and $\mathrm{NFREQ} = \mathrm{NCOS}$ (1:1 over-constrained rigidity), whereas odd-$m$ lifts in the quadratic golden series satisfy $-1 \notin U_{3m}$, halving independent spectral equations to $\mathrm{NFREQ} = \mathrm{NCOS}/2$.
-  \item \textbf{Complete Classification of $T(127)$, World-Record Zero-Collision $T(271)$, and Exhaustive Exclusions of $T(193)$ and $T(331)$ (Section~\ref{sec:results}):} We independently classify all $1{,}508$ canonical $U_9/U_3$ solutions of $T(127)$; construct and fully verify the first explicit zero-collision $T(271)$ ($m=5$, $t_-(5)=271$) together with its unreduced $1084 \times 1084$ Cooper--Wallis Hadamard matrix; prove $0$ solutions for $T(193)$ in $U_{12}/U_4$ over $2.957 \times 10^9$ DFS nodes; and execute a $33.40 \times 10^9$-node exact DFS proof on the twin prime $T(331) = t_+(5)$ excluding all branches $p_1 \in \{10,9,8,7,6\}$ ($k_w \le 9$).
-  \item \textbf{19-Construction Hadamard Closure Audit (Section~\ref{sec:hadamard}):} Auditing $N = 4 \cdot 271 \cdot s \equiv 4 \pmod 8$ ($s < 1000$ prime, $T(s)$ unknown) against all $19$ constructions of~\cite{Egan2026}, we separate $18$ orders already covered by prior methods (notably catching that $H(293{,}764) = 4 \cdot 271^2$ is already covered by Miyamoto~I and Yamada since $271^2 \equiv 1 \pmod 8$ is a prime power) from \textbf{$32$ strictly first-closed Hadamard orders} in $\mathcal{F}_{271} \cup \mathcal{G}_{271}$, beginning at $H(228{,}724) = 4\cdot 271\cdot 211$ and $H(246{,}068) = 4\cdot 271\cdot 227$.
-  \item \textbf{Companion Cyclotomic Obstructions and Lean~4 Master Formalization (Sections~\ref{sec:companion}--\ref{sec:lean}):} We establish the triple blockade on symmetric Skew-$356$, exhibit a kernel-verified $U_2$-symmetric $\BH(46,6)$, prove the Character-Twist Norm-$85$ Obstruction Theorem for $\BH(86,6)$ alongside $2.821 \times 10^{12}$-pair exhaustive $U_6$ exclusion and an $E_7 = 2$ near-miss, and compile all core theorems in Bare Lean~4.36.0 with zero custom axioms.
+  \item \textbf{Classification of $T(127)$, Independent Explicit $T(271)$, and Exclusions of $T(193)$ and $T(331)$ (Section~\ref{sec:results}):} We classify $1{,}508$ canonical $U_9/U_3$ solutions of $T(127)$ via spectral-pruned DFS; construct and verify an independent explicit $U_{15}/U_5$ witness $T(271)$ ($m=5$, $t_-(5)=271$) together with its unreduced $1084 \times 1084$ Cooper--Wallis Hadamard matrix; report $0$ solutions for $T(193)$ in $U_{12}/U_4$ over $2.957 \times 10^9$ DFS nodes; and execute a $33.40 \times 10^9$-node DFS census on the twin prime $T(331) = t_+(5)$ excluding branches $p_1 \in \{10,9,8,7,6\}$ ($k_w \le 9$, $4.475 \times 10^9$ nodes).
+  \item \textbf{22-Construction Table 4/7 Hadamard Incremental-Reach Audit (Section~\ref{sec:hadamard}):} Auditing $N = 4 \cdot 271 \cdot s \equiv 4 \pmod 8$ ($s < 1000$ prime) against all $22$ Table~4 constructions and the $50$ other odd prime $T$-matrix orders in Tables~3 and~7 of~\cite{Egan2026}, we separate $16$ Table~4 collisions (including $H(293{,}764) = 4 \cdot 271^2$ via Miyamoto~I / Yamada and a conservative syntactic flag for $s=229$ under Kiyasu--Yamada / Kline) from \textbf{$28$ semiprime orders} reached unconditionally by $\mathcal{F}_{271} \cup \mathcal{G}_{271}$ ($13$ via $\mathcal{F}_{271}$, $15$ via $\mathcal{G}_{271}$), beginning at $H(246{,}068) = 4\cdot 271\cdot 227$ and $H(304{,}604) = 4\cdot 271\cdot 281$.
+  \item \textbf{Companion Cyclotomic Obstructions and Lean~4 Scope (Sections~\ref{sec:companion}--\ref{sec:lean}):} We establish the triple blockade on symmetric Skew-$356$, exhibit a kernel-verified $U_2$-symmetric $\BH(46,6)$, prove the Character-Twist Norm-$85$ Obstruction Theorem for $\BH(86,6)$ alongside $2.821 \times 10^{12}$-pair exact $\Z[\zeta_6]$ MITM $U_6$ exclusion and an $E_7 = 2$ near-miss, and kernel-check the underlying arithmetic lemmas and explicit witnesses ($T(127)$, $T(271)$, $\BH(46,6)$) in Bare Lean~4.36.0 with zero custom axioms.
 \end{enumerate}
 
 % ============================================================================
@@ -187,8 +187,8 @@ Evaluating Theorem~\ref{thm:golden} on small odd $m$ recovers the entire prime-o
 \begin{itemize}[leftmargin=1.5em]
   \item $m = 1$: $t_-(1) = 7$, $t_+(1) = 19$ ($U_3/U_1$, positive control with $2{,}484$ solutions);
   \item $m = 3$: $t_-(3) = 91$ (composite), $t_+(3) = 127$ ($U_9/U_3$, $n_{\mathrm{cos}} = 14$, $r = (10,3,3,3)$, $1{,}508$ canonical solutions);
-  \item $m = 5$: $t_-(5) = 271$ ($U_{15}/U_5$, $n_{\mathrm{cos}} = 18$, $r = (-14,5,5,5)$, \textbf{solved in Section~\ref{sec:t271}}), and its twin prime $t_+(5) = 331$ ($U_{15}/U_5$, $n_{\mathrm{cos}} = 22$, $r = (16,5,5,5)$, \textbf{audited in Section~\ref{sec:t331}});
-  \item $m = 7$: $t_-(7) = 547$ ($U_{21}/U_7$, $n_{\mathrm{cos}} = 26$, open), $t_+(7) = 631$ ($U_{21}/U_7$, $n_{\mathrm{cos}} = 30$, single instance via Butson restriction in~\cite{Kolpakov2611a}).
+  \item $m = 5$: $t_-(5) = 271$ ($U_{15}/U_5$, $n_{\mathrm{cos}} = 18$, $r = (-14,5,5,5)$, \textbf{constructed independently in Section~\ref{sec:t271}}, matching~\cite{KolpakovButsonRepo}), and its twin prime $t_+(5) = 331$ ($U_{15}/U_5$, $n_{\mathrm{cos}} = 22$, $r = (16,5,5,5)$, \textbf{audited in Section~\ref{sec:t331}}, complementing~\cite{RequirePants2026});
+  \item $m = 7$: $t_-(7) = 547$ ($U_{21}/U_7$, $n_{\mathrm{cos}} = 26$) and $t_+(7) = 631$ ($U_{21}/U_7$, $n_{\mathrm{cos}} = 30$), both realized via Butson restriction in~\cite{Kolpakov2611a,KolpakovButsonRepo}.
 \end{itemize}
 
 \begin{theorem}[Pure Multiplier Deadlock at $t = 127$ and $t = 271$]
@@ -197,7 +197,7 @@ For $t = 127$ and every divisor $d \in \{6,7,9,14,18,21,42,63,126\}$ of $126$, a
 \end{theorem}
 
 \begin{proof}
-Since $127 \equiv 271 \equiv 7 \pmod 8$, any solution of~\eqref{eq:foursq} satisfies $r_k \neq 0$ for all $k$ and $|r_k| \le \lfloor\sqrt{t}\rfloor$ ($\le 11$ for $t=127$, $\le 16$ for $t=271$). Finite enumeration over all $(r_1,r_2,r_3,r_4) \in [-\lfloor\sqrt{t}\rfloor, \lfloor\sqrt{t}\rfloor]^4$ obeying~\eqref{eq:pure_cong}---verified both by C audit and universally in Bare Lean~4.36.0 (\texttt{t271\_all\_12\_pure\_subgroups\_impossible})---yields zero solutions. For $t=127$, exhaustive enumeration over all $384$ homomorphisms $\rho: U_d \to B_4$ in \texttt{t127\_monomial\_mitm.c} confirms $0$ feasible lifts for $d \in \{6,7,14,18,21,42,63,126\}$ and exactly $32$ order-$3$ lifts for $d = 9$.
+Since $127 \equiv 271 \equiv 7 \pmod 8$, any solution of~\eqref{eq:foursq} satisfies $r_k \neq 0$ for all $k$ and $|r_k| \le \lfloor\sqrt{t}\rfloor$ ($\le 11$ for $t=127$, $\le 16$ for $t=271$). Finite enumeration over all $(r_1,r_2,r_3,r_4) \in [-\lfloor\sqrt{t}\rfloor, \lfloor\sqrt{t}\rfloor]^4$ obeying~\eqref{eq:pure_cong}---checked for $t=127$ by C99 audit and for all $12$ divisors of $270$ in Bare Lean~4.36.0 (\texttt{t271\_all\_12\_pure\_subgroups\_impossible})---yields zero solutions. For $t=127$, enumeration over all $384$ homomorphisms $\rho: U_d \to B_4$ in \texttt{t127\_monomial\_mitm.c} confirms $0$ feasible lifts for $d \in \{6,7,14,18,21,42,63,126\}$ and exactly $32$ order-$3$ lifts for $d = 9$.
 \end{proof}
 
 \subsection{Spectral Parity Dichotomy}
@@ -248,28 +248,33 @@ For a prime $t$ and odd $m$ with $U_{3m}/U_m$ wreath structure, write $n_{\mathr
   \item \textbf{Stage~3 (Pre-Filtered Conditional Incremental-Spectrum SA):} Over the spectrally flattest surviving $T_1$ anchors from Stage~1 (lowest standard deviation of $R_f$), $16$ threads run $O(n_{\mathrm{freq}})$ incremental-spectrum simulated annealing (half fixed-$T_1$ pure-wreath moves, half power-filtered $T_1$-perturbation plus wreath moves). Every candidate hit undergoes independent $64$-bit integer verification of all $t-1$ PAFs, the unreduced $t \times t$ matrix identity $\sum_{k=1}^4 T_k T_k^\top = t I_t$, and the unreduced $4t \times 4t$ Cooper--Wallis / Goethals--Seidel Hadamard matrix $H(4t) H(4t)^\top = 4t I_{4t}$.
 \end{enumerate}
 
-\begin{remark}[Exact Symmetry Group on Cosets]
-\label{rem:sym}
-Because $\F_t$ is a prime field, $\Aut(\Z_t, +) = \F_t^*$ acts on the coset space $\F_t^*/U_{3m} \cong \Z_{n_{\mathrm{cos}}}$ purely by cyclic translations $j \mapsto j + s \pmod{n_{\mathrm{cos}}}$ (order $n_{\mathrm{cos}}$; note $-1 \in C_{n_{\mathrm{cos}}/2}$ for odd $m$ is already a translation). Multiplicative automorphisms $j \mapsto \alpha j \pmod{n_{\mathrm{cos}}}$ ($\alpha \in \Z_{n_{\mathrm{cos}}}^*$) correspond to non-additive exponentiation $x \mapsto x^\alpha$ on $\F_t^*$ and do \emph{not} preserve Fourier power spectra $|\widehat{T}_1(a)|^2$. Accordingly, our exhaustive DFS proofs quotient strictly by $\Z_{n_{\mathrm{cos}}}$ (never by $\Aut(\Z_{n_{\mathrm{cos}}})$), guaranteeing $100\%$ mathematical soundness of all exclusion counts.
+\begin{remark}[Floating-Point Spectral Pruning vs.\ Exact Certification]
+\label{rem:fp}
+In Stages~1 and~2 of our $T$-matrix DFS solvers (\texttt{t\_\allowbreak wreath\_\allowbreak family\_\allowbreak sweep.c}, \texttt{t127\_\allowbreak monomial\_\allowbreak mitm.c}, \texttt{t331\_\allowbreak exact\_\allowbreak snipe.c}), Gaussian periods $\eta_{f,j,c}$ and norms $M_{f,j}$ are evaluated in IEEE-754 \texttt{double} arithmetic with conservative pruning tolerances $\varepsilon_{\mathrm{tol}} = 10^{-4}$ on suffix intervals (over $10^7\times$ larger than worst-case double-precision rounding error, $\sim 10^{-12}$). While this makes false pruning negligible numerically, these DFS exclusion counts and classifications are \emph{not} certified by interval arithmetic, independent replayable proof trees, or Lean~4. By contrast: (i)~every discovered $T$-matrix witness is verified strictly in $64$-bit integer arithmetic and Bare Lean~4.36.0, and (ii)~all $\BH(46/86/94,6)$ MITM exclusions in Section~\ref{sec:companion} operate strictly in exact integer $\Z[\zeta_6]$ arithmetic.
 \end{remark}
 
-\subsection{Complete Classification of \texorpdfstring{$T(127)$}{T(127)} in \texorpdfstring{$U_9/U_3$}{U\_9/U\_3}}
+\begin{remark}[Exact Symmetry Group on Cosets]
+\label{rem:sym}
+Because $\F_t$ is a prime field, $\Aut(\Z_t, +) = \F_t^*$ acts on the coset space $\F_t^*/U_{3m} \cong \Z_{n_{\mathrm{cos}}}$ purely by cyclic translations $j \mapsto j + s \pmod{n_{\mathrm{cos}}}$ (order $n_{\mathrm{cos}}$; note $-1 \in C_{n_{\mathrm{cos}}/2}$ for odd $m$ is already a translation). Multiplicative automorphisms $j \mapsto \alpha j \pmod{n_{\mathrm{cos}}}$ ($\alpha \in \Z_{n_{\mathrm{cos}}}^*$) correspond to non-additive exponentiation $x \mapsto x^\alpha$ on $\F_t^*$ and do \emph{not} preserve Fourier power spectra $|\widehat{T}_1(a)|^2$. Accordingly, our DFS searches quotient strictly by $\Z_{n_{\mathrm{cos}}}$ (never by $\Aut(\Z_{n_{\mathrm{cos}}})$).
+\end{remark}
 
-With exact precomputed Gaussian periods $\eta_{f,j,c}$ (eliminating index-wrap $h$-twist approximations when $\gcd(n_{\mathrm{cos}}, 3m) > 1$), exhaustive DFS for $t = 127$ ($g = 3$, $h = 3^{14} \equiv 22 \pmod{127}$, $u_{\mathrm{sub}} = 3^{42} \equiv 107 \pmod{127}$, $n_{\mathrm{cos}} = 14$, $n_{\mathrm{freq}} = 7$, $r = (10,3,3,3)$) visits all $3{,}230$ $\Z_{14}$-canonical $T_1$ survivors ($360.76 \times 10^6$ DFS nodes in $7.09\text{ s}$) and classifies \textbf{exactly $1{,}508$ canonical $U_9/U_3$ solutions}, each verified on the unreduced $127 \times 127$ matrices. An explicit representative witness ($p_+ = 4, p_- = 3, k_w = 7$, $T_1(0) = +1$) is given by:
+\subsection{Classification of \texorpdfstring{$T(127)$}{T(127)} in \texorpdfstring{$U_9/U_3$}{U\_9/U\_3}}
+
+With exact precomputed Gaussian periods $\eta_{f,j,c}$ (avoiding index-wrap $h$-twist approximations when $\gcd(n_{\mathrm{cos}}, 3m) > 1$), spectral-pruned DFS for $t = 127$ ($g = 3$, $h = 3^{14} \equiv 22 \pmod{127}$, $u_{\mathrm{sub}} = 3^{42} \equiv 107 \pmod{127}$, $n_{\mathrm{cos}} = 14$, $n_{\mathrm{freq}} = 7$, $r = (10,3,3,3)$) traverses all $3{,}230$ $\Z_{14}$-canonical $T_1$ survivors ($359{,}968{,}681$ DFS nodes in $6.54\text{ s}$ via \texttt{t127\_monomial\_mitm.c}, or $7.51\text{ s}$ via \texttt{t\_wreath\_family\_sweep.c}) and classifies \textbf{$1{,}508$ canonical $U_9/U_3$ solutions}, each passing exact $127 \times 127$ integer verification. An explicit representative witness ($p_+ = 4, p_- = 3, k_w = 7$, $T_1(0) = +1$), kernel-checked in Bare Lean~4.36.0, is given by:
 \begin{align*}
   +T_1\text{ cosets } (4):&\quad j \in \{0, 10, 12, 13\}, \\
   -T_1\text{ cosets } (3):&\quad j \in \{8, 9, 11\}, \\
   \text{Wreath } W(c,\varepsilon)\ (7):&\quad
   (1;0,+),\,(2;1,-),\,(3;2,+),\,(4;0,+),\,(5;2,+),\,(6;0,-),\,(7;0,-).
 \end{align*}
-This completely classifies the $U_9/U_3$ wreath space of $T(127)$, complementing Kolpakov's single finite-field Butson scalar-restriction instance~\cite{Kolpakov2611a}.
+This complements Kolpakov's single finite-field Butson scalar-restriction instance~\cite{Kolpakov2611a}.
 
-\subsection{World-Record Zero-Collision Explicit Construction of \texorpdfstring{$T(271)$}{T(271)}}
+\subsection{Independent Explicit \texorpdfstring{$U_{15}/U_5$}{U\_15/U\_5} Construction of \texorpdfstring{$T(271)$}{T(271)}}
 \label{sec:t271}
 
-The prime $t = 271 = t_-(5) = 12\cdot 5^2 - 6\cdot 5 + 1$ had no previously known $T$-matrix in any literature or preprint. For $g = 6$, $n_{\mathrm{cos}} = 18$, $h = 6^{18} \equiv 90 \pmod{271}$ (order $15$), and $u_{\mathrm{sub}} = 6^{54} \equiv 10 \pmod{271}$ (order $5$), the $U_{15}/U_5$ wreath lift resolves $271 = (-14)^2 + 3\cdot 5^2$ ($d_1 = -1$, $d_2 = +1$).
+The prime $t = 271 = t_-(5) = 12\cdot 5^2 - 6\cdot 5 + 1$ was independently realized via finite-field Butson scalar restriction by Kolpakov~\cite{KolpakovButsonRepo} (\texttt{butson\_towers}, November~2026; \texttt{[R19]} in~\cite{Egan2026}). Here we construct an independent explicit $U_{15}/U_5$ wreath-equivariant witness directly in $\Z_{271}$ ($g = 6$, $n_{\mathrm{cos}} = 18$, $h = 6^{18} \equiv 90 \pmod{271}$ of order $15$, $u_{\mathrm{sub}} = 6^{54} \equiv 10 \pmod{271}$ of order $5$), resolving $271 = (-14)^2 + 3\cdot 5^2$ ($d_1 = -1$, $d_2 = +1$).
 
-\begin{theorem}[Explicit Zero-Collision Circulant $T(271)$ and $H(1084)$]
+\begin{theorem}[Explicit $U_{15}/U_5$ Circulant $T(271)$ and $H(1084)$]
 \label{thm:t271}
 There exists an explicit $U_{15}/U_5$ wreath-equivariant circulant $T$-matrix $(T_1, T_2, T_3, T_4)$ of prime order $271$ with row sums $(-14, 5, 5, 5)$. Setting $T_1(0) = +1$, $T_2(0) = T_3(0) = T_4(0) = 0$, and partitioning $\F_{271}^*$ into cosets $C_j = 6^j U_{15}$ ($0 \le j \le 17$) and subcosets $C_{j,c} = 6^j \cdot 90^c U_5$ ($c \in \{0,1,2\}$), the assignment
 \begin{align*}
@@ -304,11 +309,11 @@ Table~\ref{tab:sweep} summarizes our full multi-prime wreath sweep across $t \in
 $t$ & Wreath & $m$ parity & $n_{\mathrm{cos}}$ & $n_{\mathrm{freq}}$ & Row sums $r$ & SA steps / $\ell_\infty$ & DFS coverage & Verdict \\
 \midrule
 $19$  & $U_3/U_1$    & Odd ($1$)  & $6$  & $3$  & $(4,1,1,1)$    & ---                   & $100\%$ exh. ($0.017\text{ s}$) & $2{,}484$ sols \\
-$127$ & $U_9/U_3$    & Odd ($3$)  & $14$ & $7$  & $(10,3,3,3)$   & $7.88\text{M}$ / $0$  & $100\%$ exh. ($360.8\text{M}$, $7.1\text{ s}$) & $1{,}508$ canon. sols \\
-$193$ & $U_{12}/U_4$ & Even ($4$) & $16$ & $16$ & $(1,8,8,8)$    & $4.21\text{B}$ / $38.95$ & $100\%$ exh. ($2.957\text{B}$, $134.4\text{ s}$) & \textbf{PROVED $0$ SOLS} \\
+$127$ & $U_9/U_3$    & Odd ($3$)  & $14$ & $7$  & $(10,3,3,3)$   & $7.88\text{M}$ / $0$  & FP-DFS ($359.97\text{M}$, $6.5\text{ s}$) & $1{,}508$ canon. sols \\
+$193$ & $U_{12}/U_4$ & Even ($4$) & $16$ & $16$ & $(1,8,8,8)$    & $4.21\text{B}$ / $38.95$ & FP-DFS ($2.957\text{B}$, $134.4\text{ s}$) & \textbf{DFS $0$ SOLS} \\
 $193$ & $U_3/U_1$    & Odd ($1$)  & $64$ & $32$ & $(1,8,8,8)$    & $0.73\text{B}$ / $31.82$ & --- & Gap reduced \\
-$271$ & $U_{15}/U_5$ & Odd ($5$)  & $18$ & $9$  & $(-14,5,5,5)$  & $0.94\text{B}$ / $0$  & $p_1{=}5$ hit ($9.0\text{M}$, $0.46\text{ s}$) & \textbf{SOLVED \& VERIFIED} \\
-$331$ & $U_{15}/U_5$ & Odd ($5$)  & $22$ & $11$ & $(16,5,5,5)$   & $22.51\text{B}$ / $18.10$ & $p_1{\ge}6$ $100\%$ exh. ($33.40\text{B}$) & \textbf{$p_1{\ge}6$ PROVED $0$} \\
+$271$ & $U_{15}/U_5$ & Odd ($5$)  & $18$ & $9$  & $(-14,5,5,5)$  & $0.94\text{B}$ / $0$  & $p_1{=}5$ hit ($9.0\text{M}$, $0.46\text{ s}$) & \textbf{VERIFIED (Lean/Int)} \\
+$331$ & $U_{15}/U_5$ & Odd ($5$)  & $22$ & $11$ & $(16,5,5,5)$   & $22.51\text{B}$ / $18.10$ & FP-DFS $p_1{\ge}6$ ($33.40\text{B}$) & \textbf{$p_1{\ge}6$ DFS $0$} \\
 $397$ & $U_{18}/U_6$ & Even ($6$) & $22$ & $22$ & $(-17,6,6,6)$  & $3.22\text{B}$ / $121.38$ & Partial ($303$ $T_1$, $27.5\text{M}$) & Rigid real-period gap \\
 $397$ & $U_9/U_3$    & Odd ($3$)  & $44$ & $22$ & $(-17,6,6,6)$  & $1.33\text{B}$ / $46.12$ & --- & Gap $121.4 \to 46.1$ \\
 \bottomrule
@@ -319,25 +324,21 @@ $397$ & $U_9/U_3$    & Odd ($3$)  & $44$ & $22$ & $(-17,6,6,6)$  & $1.33\text{B}
 \parbox{0.96\linewidth}{\footnotesize\emph{Subgroup generators:} $T(127)$ uses $g=3$, $h = 3^{14} \equiv 22 \pmod{127}$, $u_{\mathrm{sub}} = 3^{42} \equiv 107 \pmod{127}$; $T(271)$ uses $g=6$, $h = 6^{18} \equiv 90 \pmod{271}$, $u_{\mathrm{sub}} = 6^{54} \equiv 10 \pmod{271}$; $T(331)$ uses $g=3$, $h = 3^{22} \equiv 203 \pmod{331}$, $u_{\mathrm{sub}} = 3^{66} \equiv 64 \pmod{331}$.}
 \end{table}
 
-\begin{theorem}[Exhaustive Exclusion of $T(193)$ in $U_{12}/U_4$]
+\begin{proposition}[Spectral-Pruned DFS Exclusion of $T(193)$ in $U_{12}/U_4$]
 \label{thm:t193}
-There exist no $U_{12}/U_4$ wreath-equivariant circulant $T$-matrices of order $193$ with row sums $(1, 8, 8, 8)$.
-\end{theorem}
-
-\begin{proof}
-In $U_{12}/U_4$ ($m=4$ even, $n_{\mathrm{cos}} = n_{\mathrm{freq}} = 16$), all $619$ $\Z_{16}$-canonical $T_1$ candidates passing the $16$-frequency real-period power bound $|\widehat{T}_1(a_f)|^2 \le 193$ and wreath capacity bound were exhaustively searched by \texttt{t\_wreath\_family\_sweep.c}, visiting $2{,}957{,}090{,}739$ DFS nodes ($0$ leaves, $134.38\text{ s}$, $16$ threads) with zero solutions.
-\end{proof}
+Under our floating-point spectral-pruned DFS (\texttt{t\_wreath\_family\_sweep.c}, $\varepsilon_{\mathrm{tol}} = 10^{-4}$), no $U_{12}/U_4$ wreath-equivariant circulant $T$-matrices of order $193$ with row sums $(1, 8, 8, 8)$ were found across all $619$ $\Z_{16}$-canonical $T_1$ candidates ($2{,}957{,}090{,}739$ DFS nodes, $0$ leaves, $134.38\text{ s}$, $16$ threads).
+\end{proposition}
 
 Crucially, descending from even $m$ to an odd divisor of $m$ immediately relaxes the real-period rigidity: for $t = 397$, descending from $U_{18}/U_6$ ($m=6$ even, $\mathrm{NFREQ}=22$, $\mathrm{NCOS}=22$) to $U_9/U_3$ ($m=3$ odd, $\mathrm{NFREQ}=22$, $\mathrm{NCOS}=44$) drops the spectral $\ell_\infty$ gap from $121.38$ to $46.12$; similarly, descending $T(193)$ from $U_{12}/U_4$ to $U_3/U_1$ drops the gap from $38.95$ to $31.82$.
 
-\subsection{Precision Census and Exact Exclusion Branches for Twin Prime \texorpdfstring{$T(331)$}{T(331)}}
+\subsection{Precision Census and Spectral-Pruned DFS Exclusion for \texorpdfstring{$T(331)$}{T(331)}}
 \label{sec:t331}
 
 For the twin golden-series prime $t = 331 = t_+(5)$ ($g = 3$, $h = 3^{22} \equiv 203 \pmod{331}$, $u_{\mathrm{sub}} = 3^{66} \equiv 64 \pmod{331}$, $n_{\mathrm{cos}} = 22$, $n_{\mathrm{freq}} = 11$, $r = (16,5,5,5)$, $p_+ = p_1 + 1$, $p_- = p_1$, $k_w = 21 - 2p_1$), we executed our full three-stage solver \texttt{t331\_exact\_snipe.c} on $16$ CPU threads ($642.23\text{ s}$ combined wall time, after validating the positive control $T(271)$ at $p_1 = 5, k_w = 7$ in $0.456\text{ s}$).
 
 \begin{table}[htbp]
 \centering
-\caption{Exact $\Z_{22}$-canonical $T_1$ census and bottleneck-first DFS statistics for $T(331)$ in $U_{15}/U_5$ ($g=3$, $h = 3^{22} \equiv 203 \pmod{331}$, $u_{\mathrm{sub}} = 3^{66} \equiv 64 \pmod{331}$, $r=(16,5,5,5)$).}
+\caption{Exact $\Z_{22}$-canonical $T_1$ census and bottleneck-first spectral-pruned DFS statistics for $T(331)$ in $U_{15}/U_5$ ($g=3$, $h = 3^{22} \equiv 203 \pmod{331}$, $u_{\mathrm{sub}} = 3^{66} \equiv 64 \pmod{331}$, $r=(16,5,5,5)$).}
 \label{tab:t331}
 \small
 \resizebox{\linewidth}{!}{%
@@ -345,11 +346,11 @@ For the twin golden-series prime $t = 331 = t_+(5)$ ($g = 3$, $h = 3^{22} \equiv
 \toprule
 $p_1$ & $k_w$ & $\Z_{22}$ $T_1$ checked & $|\widehat{T}_1|^2 \le 331$ & Cap.\ pass & DFS cands done & DFS nodes & Time (s) & Status \\
 \midrule
-$10$ & $1$  & $314$           & $0$         & $0$         & $0/0$                  & $0$                    & $0.00$   & \textbf{100\% Excluded} \\
-$9$  & $3$  & $40{,}693$      & $0$         & $0$         & $0/0$                  & $0$                    & $0.00$   & \textbf{100\% Excluded} \\
-$8$  & $5$  & $878{,}836$     & $163$       & $153$       & $153/153$              & $3{,}990$              & $0.00$   & \textbf{100\% Excluded} \\
-$7$  & $7$  & $5{,}117{,}036$ & $18{,}614$  & $18{,}614$  & $18{,}614/18{,}614$    & $10{,}533{,}402$       & $0.08$   & \textbf{100\% Excluded} \\
-$6$  & $9$  & $9{,}959{,}103$ & $289{,}592$ & $289{,}592$ & $289{,}592/289{,}592$  & $4{,}464{,}464{,}766$  & $31.98$  & \textbf{100\% Excluded} \\
+$10$ & $1$  & $314$           & $0$         & $0$         & $0/0$                  & $0$                    & $0.00$   & \textbf{DFS 0} \\
+$9$  & $3$  & $40{,}693$      & $0$         & $0$         & $0/0$                  & $0$                    & $0.00$   & \textbf{DFS 0} \\
+$8$  & $5$  & $878{,}836$     & $163$       & $153$       & $153/153$              & $3{,}990$              & $0.00$   & \textbf{DFS 0} \\
+$7$  & $7$  & $5{,}117{,}036$ & $18{,}614$  & $18{,}614$  & $18{,}614/18{,}614$    & $10{,}533{,}402$       & $0.08$   & \textbf{DFS 0} \\
+$6$  & $9$  & $9{,}959{,}103$ & $289{,}592$ & $289{,}592$ & $289{,}592/289{,}592$  & $4{,}464{,}464{,}766$  & $31.98$  & \textbf{DFS 0} \\
 $5$  & $11$ & $7{,}211{,}911$ & $929{,}668$ & $929{,}668$ & $25{,}794/929{,}668$   & $28{,}925{,}570{,}248$ & $297.75$ & Partial ($2.77\%$) \\
 $4$  & $13$ & $2{,}054{,}310$ & $748{,}976$ & $748{,}976$ & Stage~3 SA             & ---                    & ---      & SA anchors \\
 $3$  & $15$ & $240{,}551$     & $166{,}885$ & $166{,}885$ & Stage~3 SA             & ---                    & ---      & SA anchors \\
@@ -363,23 +364,23 @@ $0$  & $21$ & $1$             & $1$         & $1$         & ---                 
 }
 \end{table}
 
-\begin{theorem}[Exhaustive $k_w \le 9$ Exclusion for $T(331)$ in $U_{15}/U_5$]
+\begin{proposition}[Spectral-Pruned DFS Census for $k_w \le 9$ on $T(331)$ in $U_{15}/U_5$]
 \label{thm:t331}
-No $U_{15}/U_5$ wreath-equivariant circulant $T$-matrix of order $331$ with row sums $(16,5,5,5)$ exists with $k_w \le 9$ wreath cosets (equivalently, $p_1 \in \{6, 7, 8, 9, 10\}$). In particular, any $U_{15}/U_5$ solution for $T(331)$ must satisfy $k_w \ge 11$ ($p_1 \le 5$).
-\end{theorem}
+Under our floating-point spectral-pruned DFS (\texttt{t331\_exact\_snipe.c}, $\varepsilon_{\mathrm{tol}} = 10^{-4}$), all $308{,}359$ surviving $\Z_{22}$-canonical $T_1$ candidates with $k_w \le 9$ ($p_1 \in \{6, 7, 8, 9, 10\}$) yield zero solutions across $4{,}475{,}002{,}158$ DFS nodes ($0$ leaves, $32.06\text{ s}$). In particular, any $U_{15}/U_5$ solution with row sums $(16,5,5,5)$ is forced into $k_w \ge 11$ ($p_1 \le 5$), consistent with the two non-equivalent $T(331)$ witnesses found independently by RequirePants~\cite{RequirePants2026} at $p_1 = 3$ ($k_w = 15$) and $p_1 = 2$ ($k_w = 17$).
+\end{proposition}
 
-\begin{proof}
-Stage~1 completed the exact $\Z_{22}$-canonical $T_1$ census across all $p_1 \in \{0,\dots,10\}$ in $11.77\text{ s}$ (Table~\ref{tab:t331}). For $p_1 \in \{9,10\}$, zero canonical $T_1$ satisfy $|\widehat{T}_1(a_f)|^2 \le 331$. For $p_1 \in \{6,7,8\}$, bottleneck-first exact DFS exhaustively traversed all $308{,}359$ surviving canonical $T_1$ ($4{,}475{,}002{,}158$ DFS nodes in $32.06\text{ s}$, $0$ leaves). A further $297.75\text{ s}$ exact DFS burst searched the $25{,}794$ spectrally flattest $p_1 = 5$ candidates ($28{,}925{,}570{,}248$ nodes, $0$ leaves), and Stage~3 pre-filtered conditional SA over $2{,}048$ flattest surviving $T_1$ anchors from $p_1 \in \{2,3,4,5\}$ executed $13{,}044{,}179{,}344$ steps ($300.00\text{ s}$, $\min \ell_\infty = 19.3545$; combined with blind SA, $22.51 \times 10^9$ steps, $\min \ell_\infty = 18.0952$), yielding no hit.
+\begin{proof}[Computational summary]
+Stage~1 completed the $\Z_{22}$-canonical $T_1$ census across all $p_1 \in \{0,\dots,10\}$ in $11.77\text{ s}$ (Table~\ref{tab:t331}). For $p_1 \in \{9,10\}$, zero canonical $T_1$ satisfy $|\widehat{T}_1(a_f)|^2 \le 331$. For $p_1 \in \{6,7,8\}$, bottleneck-first DFS traversed all $308{,}359$ surviving candidates ($4{,}475{,}002{,}158$ nodes, $0$ leaves). A further $297.75\text{ s}$ burst searched the $25{,}794$ flattest $p_1 = 5$ candidates ($28{,}925{,}570{,}248$ nodes, $0$ leaves), and Stage~3 pre-filtered conditional SA over $2{,}048$ flattest surviving $T_1$ anchors from $p_1 \in \{2,3,4,5\}$ executed $13{,}044{,}179{,}344$ steps ($300.00\text{ s}$, $\min \ell_\infty = 19.3545$; combined with blind SA, $22.51 \times 10^9$ steps, $\min \ell_\infty = 18.0952$), yielding no hit.
 \end{proof}
 
 % ============================================================================
-\section{Infinite Hadamard Families \texorpdfstring{$\mathcal{F}_{271} \cup \mathcal{G}_{271}$}{F\_271 U G\_271} and 19-Construction Audit}
+\section{Infinite Hadamard Families \texorpdfstring{$\mathcal{F}_{271} \cup \mathcal{G}_{271}$}{F\_271 U G\_271} and 22-Construction Table 4/7 Audit}
 \label{sec:hadamard}
 % ============================================================================
 
 Combining our explicit $T(271)$ (Theorem~\ref{thm:t271}) with the Cooper--Wallis~\cite{CooperWallis1972}, Turyn~\cite{Turyn1972}, Whiteman~\cite{Whiteman1973}, and Seberry--Yamada~\cite{SeberryYamada1990,SeberryYamada1992,SeberryYamada2020} plug-in theorems (as organized in Kolpakov~\cite{Kolpakov2611b}) yields two infinite families of real Hadamard matrices.
 
-\begin{theorem}[Infinite Hadamard Families Unlocked by $T(271)$]
+\begin{theorem}[Infinite Hadamard Families from $T(271)$]
 \label{thm:families}
 There exists a real Hadamard matrix of every order $N \in \mathcal{F}_{271} \cup \mathcal{G}_{271}$, where
 \begin{align*}
@@ -389,46 +390,44 @@ There exists a real Hadamard matrix of every order $N \in \mathcal{F}_{271} \cup
 In particular, $H(4 \cdot 271 \cdot s)$ ($N \equiv 4 \pmod 8$) exists unconditionally whenever either $2s - 1 \equiv 1 \pmod 4$ is a prime power (via $\mathcal{F}_{271}$, $r=0$) or $4s - 1 \equiv 3 \pmod 8$ is a prime power (via $\mathcal{G}_{271}$).
 \end{theorem}
 
-To determine which orders $N = 4 \cdot 271 \cdot s \equiv 4 \pmod 8$ ($s < 1000$ prime, $T(s)$ unknown in the pre-$T(271)$ literature) are \emph{strictly first closed} by Theorem~\ref{thm:families}, we implemented \texttt{audit\_new\_hadamard\_orders.py} checking every one of the $19$ constructions catalogued in Egan, Kotsireas, London, and \'O~Cath\'ain~\cite[Tables~3--4]{Egan2026}:
-(1)~Paley~I, (2)~Paley~II, (3)~Sylvester, (4)~Spence, (5)~Mathon, (6)~Seberry--Whiteman, (7)~prior Cooper--Wallis, (8)~Paley--Miyamoto, (9)~direct Williamson, (10)~Miyamoto~I, (11)~Miyamoto~II, (12)~Miyamoto~III, (13)~Agaian, (14)~Kronecker, (15)~CHK, (16)~CSZ, (17)~prior Seberry--Yamada, (18)~Yamada, and (19)~small/direct orders $\le 10{,}000$.
-We conservatively exclude all $38$ primes $s < 1000$ for which $T(s)$ is known (all primes $\le 109$, Golay-derived primes $257$, $401$, $521$, $641$ constrained by~\cite{Eliahou1990}, plus $113$, $127$, $131$, $137$, $139$, $151$, $163$, $181$, $197$, $631$).
+Because periodic $T(271)$ was also independently constructed by Kolpakov~\cite{KolpakovButsonRepo}, we evaluate in \texttt{audit\_new\_hadamard\_orders.py} the \emph{incremental multiplicative reach} of the $T(271)$ ingredient on semiprime orders $N = 4 \cdot 271 \cdot s \equiv 4 \pmod 8$ ($s < 1000$ prime) against all \textbf{$22$ systematic constructions} in Table~4 of Egan, Kotsireas, London, and \'O~Cath\'ain~\cite{Egan2026} (\texttt{arXiv:2610.27175v3}, December~2026) and the other \textbf{$50$ odd prime $T$-matrix orders} $< 1000$ catalogued in Tables~3 and~7 of~\cite{Egan2026} (all odd primes $< 149$, Golay-derived primes $257, 401, 521, 641, 677$, plus $151, 163, 181, 197, 211, 307, 313, 331, 421, 463, 547, 631$). The $22$ screened Table~4 rows are:
+(1)~Paley~I, (2)~Paley~II, (3)~Sylvester, (4)~Spence, (5)~Mathon, (6)~Seberry--Whiteman, (7)~Turyn ($\BH(n,4)$), (8)~prior Cooper--Wallis, (9)~prior Paley--Miyamoto blocks, (10)~Williamson array, (11)~Miyamoto~II ($\mathrm{WT}(q)$ for $q \equiv 1 \pmod 4$), (12)~Agaian, (13)~Kronecker, (14)~CHK, (15)~CSZ, (16)~Kamali--Kharaghani, (17)~Miyamoto~III, (18)~Miyamoto~I (including Yamada~1989), (19)~Seberry--Yamada ($8q$), (20)~Kiyasu--Yamada, (21)~Kline, and (22)~sporadic/direct orders $\le 10{,}000$.
 
-\begin{remark}[Subtle Prior-Coverage Collisions Caught by the 19-Construction Audit]
-Out of $50$ primes $s < 1000$ ($T(s)$ unknown) unconditionally realized by $\mathcal{F}_{271} \cup \mathcal{G}_{271}$, exactly $18$ are already reached by one of the $19$ prior constructions and are strictly excluded from Table~\ref{tab:new_orders}. Notably:
+\begin{remark}[Excluded Collisions and Audit Limitations]
+Among the $44$ primes $s < 1000$ outside the $50$ other Table~7 $T$-primes that are realized unconditionally by $\mathcal{F}_{271} \cup \mathcal{G}_{271}$, $16$ are matched by the $22$-row Table~4 screen:
 \begin{itemize}[leftmargin=1.5em]
-  \item $H(293{,}764) = 4 \cdot 271^2$ ($s = 271$): although $2\cdot 271 - 1 = 541$ is prime so $H(293{,}764) \in \mathcal{F}_{271}$, the odd part $q = 271^2 = 73{,}441 \equiv 1 \pmod 8$ is itself a prime power and both $H(q-1) = H(73{,}440)$ and $H((q-1)/2) = H(36{,}720)$ exist via Agaian/Kronecker products of $H(108), H(20), H(68)$; hence Miyamoto~I~\cite{Miyamoto1991} and Yamada~\cite{Yamada1989} already cover $H(293{,}764)$.
-  \item $s = 157, 199, 307, 337, 379, 421, \dots$ are covered by Paley~II ($2\cdot 271\cdot s - 1$ is prime), and $s = 173, 263, 383, \dots$ are covered by Paley~I ($4\cdot 271\cdot s - 1$ is prime).
-  \item $s = 113$ has $T(113)$ previously known and $W(271)$ Turyn ($q=541$), so prior Cooper--Wallis already reaches $H(122{,}492)$; $s = 149$ is not in unconditional $\mathcal{F}_{271} \cup \mathcal{G}_{271}$ (neither $297$ nor $595$ is a prime power).
+  \item $H(293{,}764) = 4 \cdot 271^2$ ($s = 271$): although $2\cdot 271 - 1 = 541$ is prime ($H(293{,}764) \in \mathcal{F}_{271}$), $q = 271^2 \equiv 1 \pmod 8$ is a prime power and both $H(q-1)$ and $H((q-1)/2)$ exist via Agaian/Kronecker products, so Miyamoto~I~\cite{Miyamoto1991} and Yamada~\cite{Yamada1989} already cover $H(293{,}764)$.
+  \item $s \in \{157, 199, 337, 379, 877, 967, 997\}$ are covered by Paley~II ($2\cdot 271\cdot s - 1$ prime), and $s \in \{173, 263, 383, 683, 887, 911, 977\}$ by Paley~I ($4\cdot 271\cdot s - 1$ prime).
+  \item $s = 229$ ($N = 248{,}236$, $m = 62{,}059$): $q = m - 2 = 62{,}057 \equiv 1 \pmod 4$ is prime, matching the Kiyasu--Yamada / Kline form; we conservatively exclude $s=229$ even though existence of the required $\mathrm{QC}(31{,}030)$ or $W(62{,}060, 62{,}058)$ matrix is unverified.
+  \item Primes $s \in \{211, 313, 331\}$ (along with $307, 421$) are excluded from the incremental count because $T(s)$ itself is reported in Table~7~\cite{RequirePants2026}. Note also that syntactic Table~4 screening cannot formally exclude unknown sporadic $\mathrm{WT}(m)$ or unknown $\BH(2m,4)$ (Turyn) inputs.
 \end{itemize}
 \end{remark}
 
-After removing all $18$ collisions, exactly \textbf{$32$ semiprime orders $N = 4 \cdot 271 \cdot s \equiv 4 \pmod 8$ ($s < 1000$)} pass $0/19$ prior constructions and are strictly first closed by Theorem~\ref{thm:families} ($17$ via $\mathcal{F}_{271}$, $15$ via $\mathcal{G}_{271}$), listed in full in Table~\ref{tab:new_orders}. Notice that $H(358{,}804) = 4 \cdot 271 \cdot 331$ is itself closed via $\mathcal{F}_{271}$ ($q = 661$).
+After removing these $16$ Table~4 collisions, \textbf{$28$ semiprime orders $N = 4 \cdot 271 \cdot s \equiv 4 \pmod 8$ ($s < 1000$)} pass $0/22$ other Table~4 hits relative to this baseline snapshot ($13$ via $\mathcal{F}_{271}$, $15$ via $\mathcal{G}_{271}$), listed in full in Table~\ref{tab:new_orders}.
 
 \begin{table}[htbp]
 \centering
-\caption{Complete list of all $32$ strictly first-closed Hadamard orders $N = 4 \cdot 271 \cdot s \equiv 4 \pmod 8$ ($s < 1000$ prime, $T(s)$ unknown, $0/19$ prior constructions in~\cite{Egan2026}) from $\mathcal{F}_{271} \cup \mathcal{G}_{271}$.}
+\caption{Complete list of $28$ semiprime Hadamard orders $N = 4 \cdot 271 \cdot s \equiv 4 \pmod 8$ ($s < 1000$ prime, outside the $50$ other Table~7 $T$-primes and passing $0/22$ other Table~4 syntactic checks in~\cite{Egan2026}) reached by $\mathcal{F}_{271} \cup \mathcal{G}_{271}$.}
 \label{tab:new_orders}
 \scriptsize
 \begin{tabular}{@{}rrlrr|rrlrr@{}}
 \toprule
 \# & $s$ & Family & $q$ witness & Order $N = 4{\cdot}271{\cdot}s$ & \# & $s$ & Family & $q$ witness & Order $N = 4{\cdot}271{\cdot}s$ \\
 \midrule
-1  & $211$ & $\mathcal{F}_{271}$ & $421$      & $228{,}724$ & 17 & $593$ & $\mathcal{G}_{271}$ & $2371$ & $642{,}812$ \\
-2  & $227$ & $\mathcal{G}_{271}$ & $907$      & $246{,}068$ & 18 & $601$ & $\mathcal{F}_{271}$ & $1201$ & $651{,}484$ \\
-3  & $229$ & $\mathcal{F}_{271}$ & $457$      & $248{,}236$ & 19 & $607$ & $\mathcal{F}_{271}$ & $1213$ & $657{,}988$ \\
-4  & $281$ & $\mathcal{G}_{271}$ & $1123$     & $304{,}604$ & 20 & $617$ & $\mathcal{G}_{271}$ & $2467$ & $668{,}828$ \\
-5  & $293$ & $\mathcal{G}_{271}$ & $1171$     & $317{,}612$ & 21 & $619$ & $\mathcal{F}_{271}$ & $1237$ & $670{,}996$ \\
-6  & $313$ & $\mathcal{F}_{271}$ & $625=5^4$  & $339{,}292$ & 22 & $661$ & $\mathcal{F}_{271}$ & $1321$ & $716{,}524$ \\
-7  & $331$ & $\mathcal{F}_{271}$ & $661$      & $358{,}804$ & 23 & $691$ & $\mathcal{F}_{271}$ & $1381$ & $749{,}044$ \\
-8  & $367$ & $\mathcal{F}_{271}$ & $733$      & $397{,}828$ & 24 & $701$ & $\mathcal{G}_{271}$ & $2803$ & $759{,}884$ \\
-9  & $431$ & $\mathcal{G}_{271}$ & $1723$     & $467{,}204$ & 25 & $727$ & $\mathcal{F}_{271}$ & $1453$ & $788{,}068$ \\
-10 & $439$ & $\mathcal{F}_{271}$ & $877$      & $475{,}876$ & 26 & $743$ & $\mathcal{G}_{271}$ & $2971$ & $805{,}412$ \\
-11 & $467$ & $\mathcal{G}_{271}$ & $1867$     & $506{,}228$ & 27 & $797$ & $\mathcal{G}_{271}$ & $3187$ & $863{,}948$ \\
-12 & $499$ & $\mathcal{F}_{271}$ & $997$      & $540{,}916$ & 28 & $811$ & $\mathcal{F}_{271}$ & $1621$ & $879{,}124$ \\
-13 & $503$ & $\mathcal{G}_{271}$ & $2011$     & $545{,}252$ & 29 & $827$ & $\mathcal{G}_{271}$ & $3307$ & $896{,}468$ \\
-14 & $563$ & $\mathcal{G}_{271}$ & $2251$     & $610{,}292$ & 30 & $829$ & $\mathcal{F}_{271}$ & $1657$ & $898{,}636$ \\
-15 & $577$ & $\mathcal{F}_{271}$ & $1153$     & $625{,}468$ & 31 & $937$ & $\mathcal{F}_{271}$ & $1873$ & $1{,}015{,}708$ \\
-16 & $587$ & $\mathcal{G}_{271}$ & $2347$     & $636{,}308$ & 32 & $983$ & $\mathcal{G}_{271}$ & $3931$ & $1{,}065{,}572$ \\
+ 1 & $227$ & $\mathcal{G}_{271}$ & $907$     & $246{,}068$ & 15 & $607$ & $\mathcal{F}_{271}$ & $1213$ & $657{,}988$ \\
+ 2 & $281$ & $\mathcal{G}_{271}$ & $1123$    & $304{,}604$ & 16 & $617$ & $\mathcal{G}_{271}$ & $2467$ & $668{,}828$ \\
+ 3 & $293$ & $\mathcal{G}_{271}$ & $1171$    & $317{,}612$ & 17 & $619$ & $\mathcal{F}_{271}$ & $1237$ & $670{,}996$ \\
+ 4 & $367$ & $\mathcal{F}_{271}$ & $733$     & $397{,}828$ & 18 & $661$ & $\mathcal{F}_{271}$ & $1321$ & $716{,}524$ \\
+ 5 & $431$ & $\mathcal{G}_{271}$ & $1723$    & $467{,}204$ & 19 & $691$ & $\mathcal{F}_{271}$ & $1381$ & $749{,}044$ \\
+ 6 & $439$ & $\mathcal{F}_{271}$ & $877$     & $475{,}876$ & 20 & $701$ & $\mathcal{G}_{271}$ & $2803$ & $759{,}884$ \\
+ 7 & $467$ & $\mathcal{G}_{271}$ & $1867$    & $506{,}228$ & 21 & $727$ & $\mathcal{F}_{271}$ & $1453$ & $788{,}068$ \\
+ 8 & $499$ & $\mathcal{F}_{271}$ & $997$     & $540{,}916$ & 22 & $743$ & $\mathcal{G}_{271}$ & $2971$ & $805{,}412$ \\
+ 9 & $503$ & $\mathcal{G}_{271}$ & $2011$    & $545{,}252$ & 23 & $797$ & $\mathcal{G}_{271}$ & $3187$ & $863{,}948$ \\
+10 & $563$ & $\mathcal{G}_{271}$ & $2251$    & $610{,}292$ & 24 & $811$ & $\mathcal{F}_{271}$ & $1621$ & $879{,}124$ \\
+11 & $577$ & $\mathcal{F}_{271}$ & $1153$    & $625{,}468$ & 25 & $827$ & $\mathcal{G}_{271}$ & $3307$ & $896{,}468$ \\
+12 & $587$ & $\mathcal{G}_{271}$ & $2347$    & $636{,}308$ & 26 & $829$ & $\mathcal{F}_{271}$ & $1657$ & $898{,}636$ \\
+13 & $593$ & $\mathcal{G}_{271}$ & $2371$    & $642{,}812$ & 27 & $937$ & $\mathcal{F}_{271}$ & $1873$ & $1{,}015{,}708$ \\
+14 & $601$ & $\mathcal{F}_{271}$ & $1201$    & $651{,}484$ & 28 & $983$ & $\mathcal{G}_{271}$ & $3931$ & $1{,}065{,}572$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -457,7 +456,7 @@ For Skew-Hadamard order $n = 356 = 4 \cdot 89$:
 \end{enumerate}
 \end{theorem}
 
-This triple blockade explains why \texttt{vxvware}~\cite{Vxvware2026} needed a non-symmetric construction for Skew-$356$, and matches our $5.49 \times 10^9$-step $U_{11}$-skew $A$ + $U_2$-even $(B,C,D)$ probe (minimum PAF $\ell_\infty = 12$, $\ell_2 = 2240$).
+This triple blockade explains why Russo and Vincent~\cite{RussoVincent2026} needed a non-symmetric construction for Skew-$356$, and matches our $5.49 \times 10^9$-step $U_{11}$-skew $A$ + $U_2$-even $(B,C,D)$ probe (minimum PAF $\ell_\infty = 12$, $\ell_2 = 2240$).
 
 \subsection{Butson Hadamard \texorpdfstring{$\BH(46,6)$}{BH(46,6)}, \texorpdfstring{$\BH(86,6)$}{BH(86,6)}, and \texorpdfstring{$\BH(94,6)$}{BH(94,6)}}
 
@@ -510,55 +509,58 @@ Let $\mathcal{D}(p)$ be a prime-order circulant orthogonal design family over $\
 \end{conjecture}
 
 % ============================================================================
-\section{Machine-Checked Formalization in Bare Lean~4.36.0}
+\section{Bare Lean~4.36.0 Verification Scope}
 \label{sec:lean}
 % ============================================================================
 
-To eliminate transcription or floating-point verification error, all four algebraic pillars and explicit witnesses are formally proved in a single zero-dependency Bare Lean~4.36.0 file \texttt{lean/wreath\_\allowbreak paper\_\allowbreak master.lean} (compiled directly with \texttt{lean}, zero Mathlib dependencies, zero \texttt{sorryAx}, zero \texttt{native\_decide}). Table~\ref{tab:lean} maps each paper result to its machine-checked Lean~4 identifier.
+To eliminate transcription or floating-point error on the algebraic core lemmas and explicit witnesses, key arithmetic theorems and the explicit $T(127)$, $T(271)$, and $\BH(46,6)$ witnesses are checked in a single zero-dependency Bare Lean~4.36.0 file \texttt{lean/wreath\_\allowbreak paper\_\allowbreak master.lean} (compiled directly with \texttt{lean}, zero Mathlib dependencies, zero \texttt{sorryAx}, zero \texttt{native\_decide}). Table~\ref{tab:lean} records the exact statement checked by each Lean~4 identifier.
 
 \begin{table}[htbp]
 \centering
-\caption{Theorem-to-Lean~4.36.0 kernel map in \texttt{lean/wreath\_paper\_master.lean}.}
+\caption{Exact theorem-to-Lean~4.36.0 kernel map in \texttt{lean/wreath\_paper\_master.lean}.}
 \label{tab:lean}
 \footnotesize
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{7.2cm}@{}}
 \toprule
-Paper Result & Lean~4 Identifier & Machine-Checked Statement \\
+Paper Result & Lean~4 Identifier & Exact Machine-Checked Statement \\
 \midrule
 Theorem~\ref{thm:golden}   & \texttt{wreath\_\allowbreak quadratic\_\allowbreak series\_\allowbreak admissible} & $\forall k \in \Z$, $(3m)\mid(t_{\pm}-1)$, $q_3 \equiv 2 \pmod 4$, $t_{\pm}\equiv 3\pmod 4$, $(1\pm 3m)^2+3m^2=t_{\pm}$ \\
 Theorem~\ref{thm:deadlock} & \texttt{t271\_\allowbreak all\_\allowbreak 12\_\allowbreak pure\_\allowbreak subgroups\_\allowbreak impossible} & $\forall d \in \{6,\dots,270\},\ \forall a,b,c,e \in \Z$, pure congruences $\implies a^2+b^2+c^2+e^2 \neq 271$ \\
-Theorem~\ref{thm:parity}   & \texttt{odd\_\allowbreak even\_\allowbreak wreath\_\allowbreak parity\_\allowbreak dichotomy} & Even $m \implies q \mid (t-1)/2$; odd $m$ golden series $\implies q_3 \nmid (t-1)/2$ \\
+Theorem~\ref{thm:parity}   & \texttt{odd\_\allowbreak even\_\allowbreak wreath\_\allowbreak parity\_\allowbreak dichotomy} & Index-divisibility core: even $m \implies q \mid (t-1)/2$; odd $m$ golden series $\implies q_3 \nmid (t-1)/2$ \\
 Section~\ref{sec:results}  & \texttt{t127\_\allowbreak witness\_\allowbreak complete} & $T(127)$ disjoint support, $r=(10,3,3,3)$, $U_9/U_3$ ($h=22$), all $126$ PAFs $= 0$ \\
 Theorem~\ref{thm:t271}     & \texttt{t271\_\allowbreak witness\_\allowbreak complete} & $T(271)$ disjoint support, $r=(-14,5,5,5)$, $U_{15}/U_5$ ($h=90$), $\forall s \in [1,270]$, $\PAF(s)=0$ \\
-Theorem~\ref{thm:skew356}  & \texttt{skew\_\allowbreak involution\_\allowbreak not\_\allowbreak pm1}, \texttt{skew\_\allowbreak galois\_\allowbreak u4\_\allowbreak contradiction}, \texttt{skew356\_\allowbreak u11\_\allowbreak deadlocked} & Complete Skew-$356$ triple algebraic blockade \\
-Theorem~\ref{thm:butson}   & \texttt{eisenstein\_\allowbreak norm\_\allowbreak 2mod4\_\allowbreak impossible}, \texttt{bh86\_\allowbreak character\_\allowbreak twist\_\allowbreak norm85\_\allowbreak impossible}, \texttt{bh46\_\allowbreak witness\_\allowbreak verified} & General $n \equiv 2 \pmod 4$ obstruction ($46,86,94$), Norm-$85$ theorem, and exact $\Z[\zeta_6]$ $\BH(46,6)$ witness \\
-Master & \texttt{wreath\_\allowbreak paper\_\allowbreak master\_\allowbreak theorem} & Conjunction of all four pillars; \texttt{\#print axioms} = \texttt{[propext, Classical.choice, Quot.sound]} \\
+Theorem~\ref{thm:skew356}  & \texttt{skew\_\allowbreak involution\_\allowbreak not\_\allowbreak pm1}, \texttt{skew\_\allowbreak galois\_\allowbreak u4\_\allowbreak contradiction}, \texttt{skew356\_\allowbreak u11\_\allowbreak deadlocked} & Three arithmetic core steps: $x=-x \Rightarrow x \notin \{\pm 1\}$; $\sigma^2\alpha=-\alpha$ sign contradiction; finite $[-19,19]^3$ mod-$11$ residue check \\
+Theorem~\ref{thm:butson}   & \texttt{eisenstein\_\allowbreak norm\_\allowbreak 2mod4\_\allowbreak impossible}, \texttt{bh86\_\allowbreak character\_\allowbreak twist\_\allowbreak norm85\_\allowbreak impossible}, \texttt{bh46\_\allowbreak witness\_\allowbreak verified} & $n \equiv 2 \pmod 4$ norm obstruction ($46,86,94$), arithmetic step $a^2+ab+b^2 \neq 85$, and exact $\Z[\zeta_6]$ $\BH(46,6)$ PAF check \\
+Master & \texttt{wreath\_\allowbreak paper\_\allowbreak master\_\allowbreak theorem} & Conjunction of the formalized items above; \texttt{\#print axioms} = \texttt{[propext, Classical.choice, Quot.sound]} \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\paragraph{Non-formalized components.}
+To keep the verification boundary explicit, Lean~4 does \emph{not} formalize: (i)~the representation-theoretic and DFT bridge lemmas mapping circulant $T$-matrices, skew-Hadamard designs, or $\BH(2p,6)$ matrices to the integer equations above (e.g., why $p \equiv 1 \pmod 4$ skewness induces $\sigma_\tau^2(\alpha) = -\alpha$, or why nontrivial character twists force $\Norm(r_B) = 85$); (ii)~the floating-point spectral-pruned DFS counts and exclusions (Theorem~\ref{thm:deadlock}'s $384$-element $B_4$ scan, $T(127)$'s $1{,}508$ classification, Proposition~\ref{thm:t193}'s $T(193)$ exclusion, or Proposition~\ref{thm:t331}'s $T(331)$ $k_w \le 9$ exclusion); (iii)~the exact $\Z[\zeta_6]$ MITM exclusions for $\BH(46/86/94,6)$; or (iv)~the $22$-construction Hadamard order audit (Section~\ref{sec:hadamard}).
 
 % ============================================================================
 \section{Concluding Remarks and Open Problems}
 \label{sec:conclusion}
 % ============================================================================
 
-Wreath-equivariant multiplier lifting reveals that prime-order $T$-matrices obey a crisp arithmetic and spectral geometry: the quadratic golden series $t_{\pm}(m) = 12m^2 \pm 6m + 1$ aligns Diophantine solvability with odd-$m$ half-spectrum freedom, yielding complete classification at $m=3$ ($T(127)$, $1{,}508$ solutions) and the world-record zero-collision witness at $m=5$ ($T(271)$, $32$ strictly newly closed Hadamard orders $4\cdot 271\cdot s$ for $s < 1000$). Three concrete frontier problems remain open for future computational efforts:
+Wreath-equivariant multiplier lifting reveals that prime-order $T$-matrices obey a crisp arithmetic and spectral geometry: the quadratic golden series $t_{\pm}(m) = 12m^2 \pm 6m + 1$ aligns Diophantine solvability with odd-$m$ half-spectrum freedom, yielding $1{,}508$ classified $U_9/U_3$ solutions at $m=3$ ($T(127)$) and an independent kernel-verified witness at $m=5$ ($T(271)$) with $28$ incremental-reach Hadamard orders $4\cdot 271\cdot s$ ($s < 1000$) outside our $22$-construction Table~4/7 baseline. Three structural problems remain open for future computational and formal work:
 \begin{enumerate}[leftmargin=1.5em]
-  \item \textbf{Twin Prime $T(331) = t_+(5)$:} With $p_1 \in \{6,7,8,9,10\}$ ($k_w \le 9$) exhaustively excluded, resolving the remaining branches $p_1 \le 5$ ($k_w \ge 11$)---either via distributed exact DFS on $p_1 = 5$ or targeted $U_5$ subgroup descent---is the natural next milestone.
-  \item \textbf{Next Golden-Series Prime $T(547) = t_-(7)$:} With $U_{21}/U_7$, $n_{\mathrm{cos}} = 26$, $n_{\mathrm{freq}} = 13$, and row sums $(-20, 7, 7, 7)$, $T(547)$ is the twin of Kolpakov's $T(631) = t_+(7)$ and remains completely open.
-  \item \textbf{Untwisted $U_3$ Closure of $\BH(86,6)$:} Our Norm-$85$ Obstruction Theorem and $2.821 \times 10^{12}$-pair $U_6$ exclusion leave untwisted $U_3$ ($14$ cosets per block, where our SA already reached $E_7 = 2$) as the unique multiplier frontier for 2-circulant $\BH(86,6)$.
+  \item \textbf{Certified Wreath Exclusions and Full $T(331)$ Census:} While RequirePants~\cite{RequirePants2026} resolved existence of $T(331) = t_+(5)$ via witnesses at $p_1 \in \{2,3\}$ ($k_w \in \{15,17\}$), completing the $p_1 \le 5$ census and replacing floating-point pruning with interval-arithmetic or proof-tree certificates for $T(127)$, $T(193)$, and $T(331)$ remains open.
+  \item \textbf{Wreath Structure at $T(547) = t_-(7)$:} Although Kolpakov~\cite{KolpakovButsonRepo} constructed $T(547)$ via Butson scalar restriction, realizing or classifying $T(547)$ directly inside the $U_{21}/U_7$ wreath space ($n_{\mathrm{cos}} = 26$, $n_{\mathrm{freq}} = 13$, $r = (-20, 7, 7, 7)$) remains open.
+  \item \textbf{Untwisted $U_3$ 2-Circulant $\BH(86,6)$:} Although $\BH(86,6)$ itself was resolved by Nyam-Osor~\cite{NyamOsor2026}, our Norm-$85$ Obstruction Theorem and $2.821 \times 10^{12}$-pair $U_6$ exclusion leave open whether an untwisted $U_3$-invariant 2-circulant $\BH(86,6)$ exists despite our $E_7 = 2$ near-miss.
 \end{enumerate}
 
 \subsection*{Statement of AI Use}
 
-Large language models and autonomous coding agents were used to assist with literature cross-checking, C99 and Lean~4 code generation, and manuscript drafting. All mathematical statements, exhaustive search exclusions, and explicit constructions were independently verified through standalone exact-integer C99 verifiers and the Bare Lean~4.36.0 theorem prover without external axioms. The author takes full responsibility for all results and text in this work.
+Large language models and autonomous coding agents were used to assist with literature cross-checking, C99 and Lean~4 code generation, and manuscript drafting. All explicit witnesses ($T(127)$, $T(271)$, $H(1084)$, $\BH(46,6)$) and $\Z[\zeta_6]$ MITM exclusions were checked by standalone exact-integer C99 code; core arithmetic lemmas and the three explicit witnesses were kernel-checked in Bare Lean~4.36.0; and the spectral-pruned DFS exclusions and Table~4/7 Hadamard audit were executed via standalone C99 and Python scripts outside Lean. The author takes full responsibility for all mathematical claims, code, and text in this work.
 
 \begin{thebibliography}{99}
 
 \bibitem{Alpoge2026}
 L.~Alp\"oge, P.~Voinov, and S.~Reynolds-Haertle,
-\emph{Hadamard matrices of all orders up to $2000$},
-August 2026 (settling the twelve open orders $668$, $716$, $892$, $1132$, $1244$, $1388$, $1436$, $1676$, $1772$, $1916$, $1948$, $1964$).
+\emph{Hadamard matrices of orders $668, 716, 892, 1132, 1244, 1388, 1436, 1676, 1772, 1916, 1948$ and $1964$},
+Announcement, August 2026.
 
 \bibitem{CatiPasechnik2024}
 M.~Cati and D.~V.~Pasechnik,
@@ -573,12 +575,12 @@ Bull.\ Austral.\ Math.\ Soc.\ \textbf{7} (1972), 269--277.
 \bibitem{CzifraMatolcsiSzollosi2026}
 D.~Czifra, M.~Matolcsi, and F.~Sz\"oll\H{o}si,
 \emph{A nonexistence criterion and new constructions for Butson Hadamard matrices},
-J.\ Algebraic Combin.\ (2026), constructing $\BH(18,14)$, $\BH(34,10)$, $\BH(62,6)$, $\BH(82,6)$, and $\BH(146,6)$.
+J.\ Algebraic Combin.\ \textbf{64} (2026), no.~2, Paper No.~29, 15~pp.
 
 \bibitem{Egan2026}
 R.~Egan, I.~S.~Kotsireas, S.~London, and P.~\'O~Cath\'ain,
 \emph{Recent progress in the construction of Hadamard matrices},
-arXiv:2610.27175v2 [math.CO], November 2026.
+arXiv:2610.27175v3 [math.CO], December 2026.
 
 \bibitem{Eliahou1990}
 S.~Eliahou, M.~Kervaire, and B.~Saffari,
@@ -586,35 +588,59 @@ S.~Eliahou, M.~Kervaire, and B.~Saffari,
 J.\ Combin.\ Theory Ser.\ A \textbf{55} (1990), 49--59.
 
 \bibitem{Jones2026}
-A.~Jones,
-\emph{Hadamard-T: Circulant $T$-matrices of prime orders $163$ and $181$},
-Computational repository and preprint, November--December 2026.
+J.~D. Jones,
+\emph{Hadamard-T: $T$-matrix witnesses and the Hadamard orders they close},
+\url{https://github.com/JD-Jones-ASES/Hadamard-T}, v0.1.0, August 2026.
 
 \bibitem{Kolpakov2611a}
 A.~Kolpakov,
 \emph{Butson towers and high-rank Hadamard matrices},
-Hexagon Mathematics Foundation preprint \texttt{2611.01070v4}, November 2026
-(constructing single periodic $T$-matrix instances at $t=127$ and $t=631$ via finite-field Butson scalar restriction).
+Hexagon Mathematics Foundation preprint \texttt{2611.01070v4}, November 2026.
 
 \bibitem{Kolpakov2611b}
 A.~Kolpakov,
 \emph{New Hadamard orders via multiplicative functions},
 Hexagon Mathematics Foundation preprint \texttt{2611.01381v2}, November 2026.
 
+\bibitem{KolpakovButsonRepo}
+A.~Kolpakov,
+\emph{\texttt{butson\_towers}: Periodic $T$-matrices of orders $127, 271, 547$, and $631$},
+\url{https://github.com/sashakolpakov/butson_towers}, November 2026.
+
 \bibitem{Kumar2026}
-R.~Kumar,
-\emph{Explicit $T$-matrices of prime orders $97$, $109$, and $197$},
-Preprint, November--December 2026.
+K.~Kumar,
+\emph{New Hadamard matrices} (including prime-order $T$-matrices $97, 109, 197$),
+\url{https://github.com/vatskishan03/Hadamard}, October 2026.
 
 \bibitem{Miyamoto1991}
 M.~Miyamoto,
 \emph{A construction of Hadamard matrices},
 J.\ Combin.\ Theory Ser.\ A \textbf{57} (1991), 86--108.
 
+\bibitem{NyamOsor2026}
+U.~Nyam-Osor,
+\emph{Butson Hadamard matrices $\BH(86,6)$ and $\BH(94,6)$},
+Zenodo, DOI: \url{https://doi.org/10.5281/zenodo.23611443}, October 2026.
+
+\bibitem{RequirePants2026}
+RequirePants,
+\emph{Periodic $T$-matrices and Williamson-type matrices} (orders $139, 211, 307, 313, 331, 421$),
+\url{https://github.com/RequirePants/periodic-t-matrices-139-307-313-331-421}, November--December 2026.
+
+\bibitem{RussoVincent2026}
+V.~Russo and T.~Vincent,
+\emph{Hunting Hadamards: Skew Hadamard matrix of order $356$},
+\url{https://hadamards.com}, November 2026.
+
+\bibitem{Schneider2026}
+L.~Schneider,
+\emph{\texttt{hadamard-2060}: $T$-matrices of order $103$},
+\url{https://github.com/schneiderlo/hadamard-2060}, October 2026.
+
 \bibitem{Schumer2026}
-P.~Schumer,
-\emph{A circulant $T$-matrix of order $151$},
-Preprint, November--December 2026.
+A.~Schumer,
+\emph{Periodic $T$-matrices of order $151$ and a skew spin Goethals--Seidel family over $\Z/919\Z$},
+Zenodo, DOI: \url{https://doi.org/10.5281/zenodo.22820997}, September 2026.
 
 \bibitem{SeberryYamada1990}
 J.~Seberry and M.~Yamada,
@@ -632,8 +658,8 @@ J.~Seberry and M.~Yamada,
 Wiley, Hoboken, NJ, 2020.
 
 \bibitem{Stapleton2026}
-J.~Stapleton,
-\emph{omega-principia: Explicit sixth-root Butson Hadamard constructions for $\BH(46,6)$, $\BH(74,6)$, and $\BH(86,6)$},
+M.~D. Stapleton,
+\emph{\texttt{omega-principia}: Sixth-root Butson Hadamard searches for $\BH(46,6)$, $\BH(74,6)$, and $\BH(86,6)$},
 Contemporaneous computational report, November--December 2026.
 
 \bibitem{Turyn1972}
@@ -641,15 +667,15 @@ R.~J.~Turyn,
 \emph{An infinite class of Williamson matrices},
 J.\ Combin.\ Theory Ser.\ A \textbf{12} (1972), 319--321.
 
-\bibitem{Vxvware2026}
-\texttt{vxvware},
-\emph{hadamards.com: Asymmetric skew-Hadamard matrix of order $356$},
-Online Hadamard catalog, 2026.
-
 \bibitem{Whiteman1973}
 A.~L.~Whiteman,
 \emph{An infinite family of Hadamard matrices of Williamson type},
 J.\ Combin.\ Theory Ser.\ A \textbf{14} (1973), 334--340.
+
+\bibitem{Wind2026}
+J.~S. Wind,
+\emph{Hadamard: $T$-matrices of order $463$ and Hadamard matrices of orders $4156, 4412$, and $9260$},
+\url{https://github.com/johanwind/Hadamard}, December 2026.
 
 \bibitem{Yamada1989}
 M.~Yamada,

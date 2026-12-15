@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, certificates, or formal proofs, please cite this work as below."
 type: software
-title: "Integer Projections, Galois-Orbit Cyclotomic Norm Obstructions, and Lean-Verified Upper Bounds for Non-Binary Codes"
+title: "Integer Projections, Galois-Orbit Cyclotomic Norm Obstructions, and Lean-Checked Farkas Refutations for Non-Binary Codes"
 authors:
   - family-names: "Gui"
     given-names: "Lin"
@@ -20,7 +20,7 @@ keywords:
   - "Lean 4"
 preferred-citation:
   type: article
-  title: "Integer Projections, Galois-Orbit Cyclotomic Norm Obstructions, and Lean-Verified Upper Bounds for Non-Binary Codes"
+  title: "Integer Projections, Galois-Orbit Cyclotomic Norm Obstructions, and Lean-Checked Farkas Refutations for Non-Binary Codes"
   authors:
     - family-names: "Gui"
       given-names: "Lin"

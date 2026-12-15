@@ -1,5 +1,5 @@
 To: Andries Brouwer <aeb@cwi.nl>
-Subject: New Lean-verified upper bounds for ternary, quaternary, and 5-ary codes (31 improvements)
+Subject: New upper bounds for ternary, quaternary, and 5-ary codes (31 improvements, Farkas-certified & Lean-checked)
 
 Dear Prof. Brouwer,
 
@@ -48,7 +48,7 @@ Summary of new upper bounds:
    A_5(11, 5) <= 43561   (was 44379, Gijswijt-Schrijver-Tanaka 2006)
 
 Formal verification & exact certificates:
-All 31 refutations and the 11 underlying algebraic norm lemmas are formally verified in a single self-contained Bare Lean 4.36.0 file (zero Mathlib, zero sorryAx, zero Classical.choice, zero custom axioms; compiles in ~19 seconds via `lean lean/qary_farkas_master.lean`) and independently blind-verified via a zero-dependency Python `fractions.Fraction` script (`python3 scripts/verify_all_certs.py`).
+All 31 refutations are blindly checked from scratch via a zero-dependency Python `fractions.Fraction` verifier (`python3 scripts/verify_all_certs.py`, including shortening-capacity `U_s` dependency checks), and all 31 conditional Farkas cut-system refutations plus the 11 underlying integer algebraic norm lemmas are kernel-checked in a single self-contained Bare Lean 4.36.0 file (zero Mathlib, zero sorryAx, zero Classical.choice, zero custom axioms; compiles in ~19 seconds via `lean lean/qary_farkas_master.lean`).
 
 Full manuscript, JSON certificates, and Lean 4 proofs:
 https://github.com/guileen/formal-math/tree/main/nonbinary-code-bounds

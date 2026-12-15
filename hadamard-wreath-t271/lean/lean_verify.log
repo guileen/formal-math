@@ -1,3 +1,3 @@
 'wreath_paper_master_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-[exit_code=0, wall_sec=79.82]
+[exit_code=0, wall_sec=57.18]

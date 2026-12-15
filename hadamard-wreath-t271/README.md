@@ -2,7 +2,7 @@
 
 **Wreath-Equivariant Multiplier Lifting and Spectral Parity Dichotomy for Prime-Order $T$-Matrices and Cyclotomic Hadamard Designs**
 
-Part of [`guileen/formal-math`](https://github.com/guileen/formal-math/tree/main/hadamard-wreath-t271). This subproject provides zero-dependency C99 verifiers and solvers, JSON proof certificates, a Python 19-construction Hadamard order auditor, a standalone Bare Lean 4.36.0 formalization (`lean/wreath_paper_master.lean` with zero Mathlib dependencies, zero `sorryAx`, and zero custom axioms), and the LaTeX manuscript (`paper/wreath_lifting_t271_hadamard.tex` / `.pdf`).
+Part of [`guileen/formal-math`](https://github.com/guileen/formal-math/tree/main/hadamard-wreath-t271). This subproject provides zero-dependency C99 verifiers and solvers, JSON proof certificates, a Python 22-construction Table 4/7 Hadamard order auditor, Bare Lean 4.36.0 kernel checking of core arithmetic pillars and explicit witnesses (`lean/wreath_paper_master.lean` with zero Mathlib dependencies, zero `sorryAx`, and zero custom axioms), and the LaTeX manuscript (`paper/wreath_lifting_t271_hadamard.tex` / `.pdf`).
 
 ---
 
@@ -12,32 +12,42 @@ We introduce **wreath-equivariant multiplier lifting** via order-3 monomial homo
 
 | Target | Subgroup / Parameters | Method | Verified Result |
 |---|---|---|---|
-| **$T(127)$** ($t_+(3)$) | $U_9/U_3$, $g=3$, $h=3^{14}\equiv 22$, $u_{\mathrm{sub}}=3^{42}\equiv 107 \pmod{127}$, $r=(10,3,3,3)$ | Exact spectral-pruned DFS | **1,508 canonical solutions** classified (`360.8M` nodes); full $127\times 127$ & Lean 4 verified |
-| **$T(271)$** ($t_-(5)$) | $U_{15}/U_5$, $g=6$, $h=6^{18}\equiv 90$, $u_{\mathrm{sub}}=6^{54}\equiv 10 \pmod{271}$, $r=(-14,5,5,5)$ | Incremental-spectrum SA & bottleneck DFS | **First explicit zero-collision $T(271)$**; full $271\times 271$, $H(1084)$, & Lean 4 verified |
-| **$T(193)$** | $U_{12}/U_4$ ($m=4$ even, $n_{\mathrm{cos}} = n_{\mathrm{freq}} = 16$, $r=(1,8,8,8)$) | Exact spectral-pruned DFS | **0 solutions (100% exhaustive)** (`2.957B` nodes, `134.4s`); confirms Even-$m$ Real-Period Rigidity |
-| **$T(331)$** ($t_+(5)$) | $U_{15}/U_5$, $g=3$, $h=3^{22}\equiv 203$, $u_{\mathrm{sub}}=3^{66}\equiv 64 \pmod{331}$, $r=(16,5,5,5)$ | Exact $\mathbb{Z}_{22}$ census + bottleneck DFS + SA | **0 solutions for $p_1 \in \{10,9,8,7,6\}$ ($k_w \le 9$, 100% exhaustive across `4.475B` nodes)**; `33.40B` total DFS nodes incl. partial $p_1=5$ |
-| **$\mathrm{BH}(46,6)$** | $\mathbb{Z}_{23}$, $U_2$-symmetric 2-circulant | Exact $\mathbb{Z}[\zeta_6]$ MITM + SA | **Explicit verified $\mathrm{BH}(46,6)$** in norm pair $(3,43)$; $U_{11}$ (`46,656` states) excluded |
-| **$\mathrm{BH}(86,6)$** | $\mathbb{Z}_{43}$, 2-circulant | Exact $\mathbb{Z}[\zeta_6]$ MITM + Norm-85 Thm | **Character-Twist Norm-85 Obstruction** + exhaustive $U_7$ (`2.18B`) & all 36 $U_6$ twists (`2.821T` pairs) + $U_3$ near-miss $E_7=2$ |
-| **$\mathrm{BH}(94,6)$** | $\mathbb{Z}_{47}$, 2-circulant | Exact $\mathbb{Z}[\zeta_6]$ | 1-bordered obstructed; $U_{23}$ (`46,656` states) excluded |
-| **Skew-$356$** | $\mathbb{Z}_{89}$, Goethals–Seidel | Galois + $B_4$ monomial audit | **Triple algebraic blockade** (order-88 abelian involutions, Galois $U_4$-skew, $|U|\in\{8,11,22,44\}$) |
+| **$T(127)$** ($t_+(3)$) | $U_9/U_3$, $g=3$, $h=3^{14}\equiv 22$, $u_{\mathrm{sub}}=3^{42}\equiv 107 \pmod{127}$, $r=(10,3,3,3)$ | FP spectral-pruned DFS | **1,508 canonical solutions** classified (`359.97M` / `359,968,681` nodes); full $127\times 127$ integer & Lean 4 witness verified |
+| **$T(271)$** ($t_-(5)$) | $U_{15}/U_5$, $g=6$, $h=6^{18}\equiv 90$, $u_{\mathrm{sub}}=6^{54}\equiv 10 \pmod{271}$, $r=(-14,5,5,5)$ | Incremental-spectrum SA & bottleneck DFS | **Independent explicit zero-collision $T(271)$** (crediting Kolpakov Nov 2026 `butson_towers`); full $271\times 271$, $H(1084)$, & Lean 4 verified |
+| **$T(193)$** | $U_{12}/U_4$ ($m=4$ even, $n_{\mathrm{cos}} = n_{\mathrm{freq}} = 16$, $r=(1,8,8,8)$) | FP spectral-pruned DFS (outside Lean) | **0 solutions reported** under FP pruning (`2.957B` nodes, `134.4s`); consistent with Even-$m$ Real-Period Rigidity |
+| **$T(331)$** ($t_+(5)$) | $U_{15}/U_5$, $g=3$, $h=3^{22}\equiv 203$, $u_{\mathrm{sub}}=3^{66}\equiv 64 \pmod{331}$, $r=(16,5,5,5)$ | Exact $\mathbb{Z}_{22}$ census + FP-DFS + SA (outside Lean) | **0 solutions reported for $p_1 \in \{10,9,8,7,6\}$** ($k_w \le 9$, `4.475B` nodes); `33.40B` total DFS nodes incl. partial $p_1=5$ (RequirePants found $p_1 \in \{2,3\}$ witnesses) |
+| **$\mathrm{BH}(46,6)$** | $\mathbb{Z}_{23}$, $U_2$-symmetric 2-circulant | Exact $\mathbb{Z}[\zeta_6]$ MITM + SA | **Explicit verified $\mathrm{BH}(46,6)$** in norm pair $(3,43)$ (Lean 4 + exact $\mathbb{Z}[\zeta_6]$); $U_{11}$ (`46,656` states) excluded |
+| **$\mathrm{BH}(86,6)$** | $\mathbb{Z}_{43}$, 2-circulant | Exact $\mathbb{Z}[\zeta_6]$ MITM + Norm-85 Thm | **Character-Twist Norm-85 Theorem** (arithmetic step in Lean) + exact $\mathbb{Z}[\zeta_6]$ $U_7$ (`2.18B`) & all 36 $U_6$ twists (`2.821T` pairs) excluded + $U_3$ near-miss $E_7=2$ |
+| **$\mathrm{BH}(94,6)$** | $\mathbb{Z}_{47}$, 2-circulant | Exact $\mathbb{Z}[\zeta_6]$ | 1-bordered norm-2 obstructed (arithmetic step in Lean); $U_{23}$ (`46,656` states) exact-integer excluded |
+| **Skew-$356$** | $\mathbb{Z}_{89}$, Goethals–Seidel | Galois + $B_4$ monomial audit | **Triple algebraic blockade** (three arithmetic core lemmas in Lean; DFT/representation bridge proved on paper) |
 
 ---
 
-## 32 Strictly First-Closed Hadamard Orders from $T(271)$
+## 28 Incremental-Reach Hadamard Orders from $T(271)$ (22-Row Table 4/7 Audit)
 
 Plugging the verified $T(271)$ into Cooper–Wallis / Turyn ($\mathcal{F}_{271}$) and Seberry–Yamada / Paley I ($\mathcal{G}_{271}$) yields two infinite families of real Hadamard matrices:
 
 - $\mathcal{F}_{271} = \{\, 2 \cdot 271 \cdot (q+1)q^r : q \equiv 1 \pmod 4 \text{ prime power},\ r \ge 0 \,\}$
 - $\mathcal{G}_{271} = \{\, 271 \cdot (q+1) : q \equiv 3 \pmod 4 \text{ prime power} \,\}$
 
-Auditing $N = 4 \cdot 271 \cdot s \equiv 4 \pmod 8$ for all primes $s < 1000$ (with $T(s)$ unknown in the prior literature) against all **19 systematic constructions** catalogued in Egan–Kotsireas–London–Ó Catháin (2026, Tables 3–4) separates 18 prior-coverage collisions (including $H(293{,}764) = 4\cdot 271^2$, already covered by Miyamoto I and Yamada) from **32 strictly first-closed Hadamard orders** (**17 via $\mathcal{F}_{271}$**, **15 via $\mathcal{G}_{271}$**):
+Auditing $N = 4 \cdot 271 \cdot s \equiv 4 \pmod 8$ for all primes $s < 1000$ against all **22 Table 4 systematic constructions** and the **50 other odd prime $T$-matrix orders** catalogued in Egan–Kotsireas–London–Ó Catháin (`arXiv:2610.27175v3`, Dec 2026)—while crediting Kolpakov `[R19]` for independently constructing $T(271)$ (November 2026 `butson_towers`, which unlocked $\mathcal{F}_{271} \cup \mathcal{G}_{271}$) and RequirePants `[R27]` for $s \in \{211, 313, 331\}$—separates 16 Table 4 collisions (including $H(293{,}764) = 4\cdot 271^2$ via Miyamoto I / Yamada and a conservative syntactic `Kiyasu_Yamada` / `Kline` flag on $s = 229$) from **28 incremental-reach semiprime Hadamard orders** (**13 via $\mathcal{F}_{271}$**, **15 via $\mathcal{G}_{271}$**):
 
-- **Smallest newly closed orders:** $H(228{,}724) = 4\cdot 271\cdot 211$ ($\mathcal{F}_{271}, q=421$), $H(246{,}068) = 4\cdot 271\cdot 227$ ($\mathcal{G}_{271}, q=907$), $H(248{,}236) = 4\cdot 271\cdot 229$ ($\mathcal{F}_{271}, q=457$), $H(304{,}604) = 4\cdot 271\cdot 281$ ($\mathcal{G}_{271}, q=1123$), $H(317{,}612) = 4\cdot 271\cdot 293$ ($\mathcal{G}_{271}, q=1171$), $H(339{,}292) = 4\cdot 271\cdot 313$ ($\mathcal{F}_{271}, q=625=5^4$), $H(358{,}804) = 4\cdot 271\cdot 331$ ($\mathcal{F}_{271}, q=661$), ...
-- **Full list of 32 orders ($s < 1000$):**
-  `211, 227, 229, 281, 293, 313, 331, 367, 431, 439, 467, 499, 503, 563, 577, 587, 593, 601, 607, 617, 619, 661, 691, 701, 727, 743, 797, 811, 827, 829, 937, 983`
+- **Smallest newly reached orders:** $H(246{,}068) = 4\cdot 271\cdot 227$ ($\mathcal{G}_{271}, q=907$), $H(304{,}604) = 4\cdot 271\cdot 281$ ($\mathcal{G}_{271}, q=1123$), $H(317{,}612) = 4\cdot 271\cdot 293$ ($\mathcal{G}_{271}, q=1171$), $H(397{,}828) = 4\cdot 271\cdot 367$ ($\mathcal{F}_{271}, q=733$), $H(467{,}204) = 4\cdot 271\cdot 431$ ($\mathcal{G}_{271}, q=1723$), ...
+- **Full list of 28 orders ($s < 1000$):**
+  `227, 281, 293, 367, 431, 439, 467, 499, 503, 563, 577, 587, 593, 601, 607, 617, 619, 661, 691, 701, 727, 743, 797, 811, 827, 829, 937, 983`
   (largest in range: $H(1{,}065{,}572) = 4\cdot 271\cdot 983$ via $\mathcal{G}_{271}, q=3931$).
 
-See [`certificates/new_hadamard_orders_t271.json`](certificates/new_hadamard_orders_t271.json) and [`scripts/audit_new_hadamard_orders.py`](scripts/audit_new_hadamard_orders.py) for the complete 19-construction audit output.
+See [`certificates/new_hadamard_orders_t271.json`](certificates/new_hadamard_orders_t271.json) and [`scripts/audit_new_hadamard_orders.py`](scripts/audit_new_hadamard_orders.py) for the complete 22-construction Table 4/7 audit output.
+
+---
+
+## Verification Scope & Trust Boundary
+
+Verification in this directory spans three distinct trust tiers:
+
+1. **Bare Lean 4.36.0 (`lean/wreath_paper_master.lean`):** Kernel-checks pure-multiplier arithmetic deadlock lemmas (Theorem 1), spectral-parity index divisibilities (Theorem 2), three Skew-356 arithmetic core steps, $n \equiv 2 \pmod 4$ / Norm-85 arithmetic obstructions for $\mathrm{BH}(2p,6)$, and exact integer PAF/row-sum/wreath equations for the explicit witnesses $T(127)$, $T(271)$, and $\mathrm{BH}(46,6)$. Lean does **not** formalize DFT/representation-theoretic bridge lemmas mapping matrix designs to those integer equations, floating-point DFS exclusions, $\mathbb{Z}[\zeta_6]$ MITM exclusions, or the Hadamard order audit.
+2. **Exact Integer C99 Verifiers & $\mathbb{Z}[\zeta_6]$ MITM:** Standalone $64$-bit integer verifiers check all $t(t-1)$ off-diagonal inner products of unreduced $T(127)$, $T(271)$, and Cooper–Wallis $H(1084)$, and exact $\mathbb{Z}[\zeta_6]$ integer arithmetic checks $\mathrm{BH}(46,6)$ and executes the $\mathrm{BH}(46/86/94,6)$ MITM exclusions.
+3. **Floating-Point Spectral-Pruned DFS & Literature Order Audit:** The $T(127)$ classification and the $T(193)$ / $T(331)$ DFS exclusions evaluate Fourier suffix bounds in IEEE-754 `double` with conservative tolerance $\varepsilon_{\mathrm{tol}} = 10^{-4}$ (outside Lean, with no proof-tree replay or interval arithmetic), and `scripts/audit_new_hadamard_orders.py` encodes a syntactic Python audit against the December 2026 `arXiv:2610.27175v3` Table 4/7 literature snapshot.
 
 ---
 
@@ -51,13 +61,14 @@ CUDA_VISIBLE_DEVICES="" make verify
 
 Individual targets:
 
-- **`make verify-c`**: Compiles all 11 C99 sources under `-std=c99 -O3 -Wall` with zero external libraries (beyond standard C/POSIX threads and `libm`), runs the standalone exact-integer witness verifiers for `T(127)`, `T(271)` + `H(1084)`, and `BH(46,6)`, re-runs `audit_new_hadamard_orders.py` and asserts exact match with `certificates/new_hadamard_orders_t271.json` (32 strictly newly closed orders), and validates all 9 JSON certificate files.
-- **`make verify-lean`**: Compiles `lean/wreath_paper_master.lean` directly with Bare Lean 4.36.0 (~80 s on CPU) and asserts that `'wreath_paper_master_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]` with zero `sorryAx`.
+- **`make verify-c`**: Compiles all 11 C99 sources under `-std=c99 -O3 -Wall` with zero warnings and zero external libraries (beyond standard C/POSIX threads and `libm`), runs the standalone exact-integer witness verifiers for `T(127)`, `T(271)` + `H(1084)`, and `BH(46,6)`, re-runs `audit_new_hadamard_orders.py` and asserts exact match with `certificates/new_hadamard_orders_t271.json` (28 incremental-reach orders: 13 $\mathcal{F}_{271}$, 15 $\mathcal{G}_{271}$), and verifies that all 9 JSON certificate files parse cleanly with all recorded checks passing.
+- **`make verify-lean`**: Compiles `lean/wreath_paper_master.lean` directly with Bare Lean 4.36.0 (~55–80 s on CPU) and asserts that `'wreath_paper_master_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]` with zero `sorryAx`.
+- **`make verify-t127-search`**: Re-runs `./build/t_wreath_family_sweep build/t127_repro.json --t127-only`, reproducing the `T(19)` (`2,484` solutions) positive control and full `T(127)` $U_9/U_3$ DFS classification (`1,508` canonical solutions across `359,968,681` nodes in ~8 s).
 - **`make clean`**: Removes `build/` and LaTeX auxiliary files.
 
 ### Optional Full Solver & Paper Build
 
-To re-run the multi-threaded search/exclusion campaigns (writing to `build/` so tracked certificates remain untouched):
+To re-run the multi-threaded search/exclusion campaigns (writing to `build/` so tracked certificates remain untouched; `./build/t127_monomial_mitm` completes `t=19` and `t=67` positive controls plus exact `3,230`-candidate / `1,508`-solution `T(127)` classification in ~20–25 s):
 
 ```bash
 ./build/t127_monomial_mitm build/t127_cert.json

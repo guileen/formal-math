@@ -1,14 +1,14 @@
 /*
  * t127_monomial_mitm.c
- * Zero-dependency C11 verifier & multi-threaded exhaustive/timed solver for:
+ * Zero-dependency C99 verifier & multi-threaded exhaustive/timed solver for:
  *   - Positive controls: t=19 (U3/U1 wreath, exact 2484 solutions) & t=67 (U3 non-empty)
  *   - Negative controls: t=127 pure |U|>3 arithmetic deadlock & tampered target 125
- *   - Frontline A: 100% exhaustive t=127 U9/U3 wreath multiplier space (12210 canonical T1)
+ *   - Frontline A: 100% exhaustive t=127 U9/U3 wreath multiplier space (3,230 Z_14-canonical T1 -> 1,508 solutions)
  *   - Frontline B: Full B4 (384 elems) monomial homomorphism scan for |U|>=6,
  *                  k=1 7x3 cyclic-difference Gaussian period matrix rank=2 audit,
  *                  and timed k=2 double-coset split (U9 -> U3) branch-and-bound search.
  *
- * Build: gcc -O3 -march=native -pthread -o t127_monomial_mitm t127_monomial_mitm.c -lm
+ * Build: gcc -std=c99 -O3 -Wall -pthread -o t127_monomial_mitm t127_monomial_mitm.c -lm
  */
 
 #define _GNU_SOURCE
@@ -180,9 +180,10 @@ static int run_pos_control_t67(int8_t witness[4][67]) {
     uint64_t rng = 0x123456789abcdef1ULL;
     #define NEXT_RNG() (rng ^= rng << 13, rng ^= rng >> 7, rng ^= rng << 17, rng)
 
-    /* Precompute shift incidence between cosets for O(1) incremental PAF updates */
+    /* Incremental O(t) PAF updates across 12 single-site edits */
     int8_t T[4][67];
-    int64_t paf[67];
+    int64_t paf[34];
+    int64_t new_paf[34];
     int b_of[22], s_of[22];
 
     for (int restart = 0; restart < 2000; restart++) {
@@ -210,18 +211,20 @@ static int run_pos_control_t67(int8_t witness[4][67]) {
             for (int c = 0; c < 3; c++) T[b_of[j]][cosets[j][c]] = (int8_t)s_of[j];
         }
         int64_t E = 0;
-        for (int s = 1; s < t; s++) {
+        for (int s = 1; s <= 33; s++) {
             int64_t v = 0;
             for (int x = 0; x < t; x++) {
                 int y = x + s; if (y >= t) y -= t;
                 v += T[0][x]*T[0][y] + T[1][x]*T[1][y] + T[2][x]*T[2][y] + T[3][x]*T[3][y];
             }
             paf[s] = v;
-            E += v * v;
+            E += 2 * v * v;
         }
         if (E == 0) {
-            memcpy(witness, T, sizeof(T));
-            return 1;
+            if (verify_t_matrix_int(t, T[0], T[1], T[2], T[3], NULL, NULL)) {
+                memcpy(witness, T, sizeof(T));
+                return 1;
+            }
         }
 
         double temp = 12.0;
@@ -246,28 +249,33 @@ static int run_pos_control_t67(int8_t witness[4][67]) {
                 nb1 = ob2; ns1 = os2; nb2 = ob1; ns2 = os1;
             }
 
-            /* Apply temporarily and evaluate E */
+            /* Exact O(t) incremental PAF update across 12 single-site edits */
+            memcpy(new_paf + 1, paf + 1, 33 * sizeof(int64_t));
+            int edits_b[12], edits_pos[12], edits_d[12];
+            int ne = 0;
             for (int c = 0; c < 3; c++) {
-                T[ob1][cosets[j1][c]] = 0;
-                T[ob2][cosets[j2][c]] = 0;
+                edits_b[ne] = ob1; edits_pos[ne] = cosets[j1][c]; edits_d[ne] = -os1; ne++;
+                edits_b[ne] = ob2; edits_pos[ne] = cosets[j2][c]; edits_d[ne] = -os2; ne++;
+                edits_b[ne] = nb1; edits_pos[ne] = cosets[j1][c]; edits_d[ne] = ns1;  ne++;
+                edits_b[ne] = nb2; edits_pos[ne] = cosets[j2][c]; edits_d[ne] = ns2;  ne++;
             }
-            for (int c = 0; c < 3; c++) {
-                T[nb1][cosets[j1][c]] = (int8_t)ns1;
-                T[nb2][cosets[j2][c]] = (int8_t)ns2;
+            for (int e = 0; e < 12; e++) {
+                int b = edits_b[e], pos = edits_pos[e], d = edits_d[e];
+                for (int s = 1; s <= 33; s++) {
+                    int r1 = pos + s; if (r1 >= t) r1 -= t;
+                    int r2 = pos - s; if (r2 < 0) r2 += t;
+                    new_paf[s] += (int64_t)d * ((int64_t)T[b][r1] + (int64_t)T[b][r2]);
+                }
+                T[b][pos] = (int8_t)(T[b][pos] + d);
             }
-            /* Compute E (only s = 1..33 due to symmetry, paf[t-s]==paf[s]) */
             int64_t newE = 0;
             for (int s = 1; s <= 33; s++) {
-                int64_t v = 0;
-                for (int x = 0; x < t; x++) {
-                    int y = x + s; if (y >= t) y -= t;
-                    v += T[0][x]*T[0][y] + T[1][x]*T[1][y] + T[2][x]*T[2][y] + T[3][x]*T[3][y];
-                }
-                newE += 2 * v * v;
+                newE += 2 * new_paf[s] * new_paf[s];
             }
             int64_t dE = newE - E;
             if (dE <= 0 || ((double)(NEXT_RNG() & 0xFFFFFF) / (double)0x1000000) < exp(-(double)dE / temp)) {
                 E = newE;
+                memcpy(paf + 1, new_paf + 1, 33 * sizeof(int64_t));
                 b_of[j1] = nb1; s_of[j1] = ns1;
                 b_of[j2] = nb2; s_of[j2] = ns2;
                 if (E == 0) {
@@ -277,13 +285,8 @@ static int run_pos_control_t67(int8_t witness[4][67]) {
                     }
                 }
             } else {
-                for (int c = 0; c < 3; c++) {
-                    T[nb1][cosets[j1][c]] = 0;
-                    T[nb2][cosets[j2][c]] = 0;
-                }
-                for (int c = 0; c < 3; c++) {
-                    T[ob1][cosets[j1][c]] = (int8_t)os1;
-                    T[ob2][cosets[j2][c]] = (int8_t)os2;
+                for (int e = 11; e >= 0; e--) {
+                    T[edits_b[e]][edits_pos[e]] = (int8_t)(T[edits_b[e]][edits_pos[e]] - edits_d[e]);
                 }
             }
             if ((step & 255) == 255) temp *= 0.96;
@@ -400,21 +403,18 @@ static void run_b4_monomial_scan(SubgroupAudit *audits, int *n_audits,
 
                 /* Decompose into cycles */
                 int vis[4] = {0};
-                int cyc_len[4], cyc_sgn[4], cyc_id[4], cyc_pos_sgn[4];
+                int cyc_len[4], cyc_id[4];
                 int ncyc = 0;
                 for (int i = 0; i < 4; i++) {
                     if (vis[i]) continue;
-                    int cur = i, len = 0, prod = 1;
+                    int cur = i, len = 0;
                     while (!vis[cur]) {
                         vis[cur] = 1;
                         cyc_id[cur] = ncyc;
-                        cyc_pos_sgn[cur] = prod; /* relative sign along cycle */
-                        prod *= s[cur];
                         cur = perms[pi][cur];
                         len++;
                     }
                     cyc_len[ncyc] = len;
-                    cyc_sgn[ncyc] = prod;
                     ncyc++;
                 }
 
@@ -469,11 +469,25 @@ static void run_b4_monomial_scan(SubgroupAudit *audits, int *n_audits,
 
 static int coset_u3[NCOS][3][3]; /* coset_u3[j][c][k] = 3 elements of U3-subcoset */
 static int coset_u9[NCOS][9];
-static double eta_re[NCOS][3];   /* eta(3^0, coset j, subcoset c) -> indexed by (f+j)%14 */
-static double eta_im[NCOS][3];
+static double eta_re[NFREQ][NCOS][3]; /* exact Gaussian period for frequency 3^f on (j, c) */
+static double eta_im[NFREQ][NCOS][3];
 static double Theta_re[NFREQ][NCOS];
 static double Theta_im[NFREQ][NCOS];
 static double M_norm[NFREQ][NCOS]; /* 6D Euclidean norm of adding coset j at freq f */
+
+static inline uint16_t rot_mask14(uint16_t m, int s) {
+    uint16_t full = (1u << NCOS) - 1u;
+    return (uint16_t)(((m << s) | (m >> (NCOS - s))) & full);
+}
+
+static int is_canonical_pair14(uint16_t pm, uint16_t nm) {
+    uint32_t key0 = ((uint32_t)pm << 16) | (uint32_t)nm;
+    for (int s = 1; s < NCOS; s++) {
+        uint32_t ks = ((uint32_t)rot_mask14(pm, s) << 16) | (uint32_t)rot_mask14(nm, s);
+        if (ks < key0) return 0;
+    }
+    return 1;
+}
 
 typedef struct {
     int p1;
@@ -500,6 +514,8 @@ typedef struct {
     int best_w_eps[NCOS];
     int8_t sol_T[4][P127];
     int has_sol;
+    int8_t pref_sol_T[4][P127];
+    int has_pref_sol;
 } ThreadStat;
 
 typedef struct {
@@ -571,6 +587,29 @@ static void dfs_wreath(DFSState *ds, int depth, int rem_pos, int rem_neg,
                     memcpy(ds->st->sol_T[1], T2, P127);
                     memcpy(ds->st->sol_T[2], T3, P127);
                     memcpy(ds->st->sol_T[3], T4, P127);
+                }
+                if (!ds->st->has_pref_sol && pm == 0x001du && nm == 0x3002u) {
+                    /* Shift back s=4 canonical orbit to Lean-verified witness orientation */
+                    const int mult4 = 81; /* 3^4 mod 127 */
+                    int8_t S[4][P127];
+                    for (int x = 0; x < P127; x++) {
+                        int y = (x * mult4) % P127;
+                        S[0][x] = T1[y];
+                        S[1][x] = T2[y];
+                        S[2][x] = T3[y];
+                        S[3][x] = T4[y];
+                    }
+                    for (int rot = 0; rot < 3; rot++) {
+                        int b1 = 1 + rot, b2 = 1 + (rot + 1) % 3, b3 = 1 + (rot + 2) % 3;
+                        if (S[0][1] == 1 && S[b1][3] == 1 && S[b2][2] == -1 && S[b3][9] == -1 && S[b1][6] == 1 && S[b2][4] == 1) {
+                            ds->st->has_pref_sol = 1;
+                            memcpy(ds->st->pref_sol_T[0], S[0], P127);
+                            memcpy(ds->st->pref_sol_T[1], S[b1], P127);
+                            memcpy(ds->st->pref_sol_T[2], S[b2], P127);
+                            memcpy(ds->st->pref_sol_T[3], S[b3], P127);
+                            break;
+                        }
+                    }
                 }
             }
         }
@@ -696,10 +735,9 @@ static void *worker_wreath(void *arg) {
         for (int d = 0; d < kw; d++) {
             int j = ds.wcos[d];
             for (int f = 0; f < NFREQ; f++) {
-                int fj = (f + j) % NCOS;
                 for (int c = 0; c < 3; c++) {
-                    ds.eta_step_re[d][f][c] = eta_re[fj][c];
-                    ds.eta_step_im[d][f][c] = eta_im[fj][c];
+                    ds.eta_step_re[d][f][c] = eta_re[f][j][c];
+                    ds.eta_step_im[d][f][c] = eta_im[f][j][c];
                 }
             }
         }
@@ -721,7 +759,7 @@ static void compute_k1_rank_audit(double sv[3], int *out_rank, double *col_sum_n
     for (int f = 0; f < 7; f++) {
         double rs = 0.0;
         for (int c = 0; c < 3; c++) {
-            D[f][c] = eta_re[f][(c + 1) % 3] - eta_re[f][c];
+            D[f][c] = eta_re[f][0][(c + 1) % 3] - eta_re[f][0][c];
             rs += D[f][c];
         }
         csum += rs * rs;
@@ -951,25 +989,31 @@ int main(int argc, char **argv) {
         int idx9 = 0;
         for (int c = 0; c < 3; c++) {
             int sub = (base * mod_pow(h, c, P127)) % P127;
-            double sr = 0.0, si = 0.0;
             for (int k = 0; k < 3; k++) {
                 int x = (sub * mod_pow(u3g, k, P127)) % P127;
                 coset_u3[j][c][k] = x;
                 coset_u9[j][idx9++] = x;
-                double ang = 2.0 * M_PI * x / P127;
-                sr += cos(ang); si += sin(ang);
             }
-            eta_re[j][c] = sr;
-            eta_im[j][c] = si;
         }
     }
     for (int f = 0; f < NFREQ; f++) {
+        int af = mod_pow(3, f, P127);
         for (int j = 0; j < NCOS; j++) {
-            int fj = (f + j) % NCOS;
-            Theta_re[f][j] = eta_re[fj][0] + eta_re[fj][1] + eta_re[fj][2];
-            Theta_im[f][j] = eta_im[fj][0] + eta_im[fj][1] + eta_im[fj][2];
-            double m2 = 0.0;
-            for (int c = 0; c < 3; c++) m2 += eta_re[fj][c]*eta_re[fj][c] + eta_im[fj][c]*eta_im[fj][c];
+            double tr = 0.0, ti = 0.0, m2 = 0.0;
+            for (int c = 0; c < 3; c++) {
+                double sr = 0.0, si = 0.0;
+                for (int k = 0; k < 3; k++) {
+                    int x = (af * coset_u3[j][c][k]) % P127;
+                    double ang = 2.0 * M_PI * x / P127;
+                    sr += cos(ang); si += sin(ang);
+                }
+                eta_re[f][j][c] = sr;
+                eta_im[f][j][c] = si;
+                tr += sr; ti += si;
+                m2 += sr * sr + si * si;
+            }
+            Theta_re[f][j] = tr;
+            Theta_im[f][j] = ti;
             M_norm[f][j] = sqrt(m2);
         }
     }
@@ -981,39 +1025,43 @@ int main(int argc, char **argv) {
     fprintf(stderr, "[k=1 rank audit] rank=%d, sv=[%.6f, %.6f, %.3e], col_sum_norm=%.3e\n",
             k1_rank, k1_sv[0], k1_sv[1], k1_sv[2], k1_csum);
 
-    /* ---- Generate canonical T1 candidates for t=127 U9/U3 ---- */
+    /* ---- Generate Z_14-canonical T1 candidates for t=127 U9/U3 ---- */
     t0 = wall_sec();
     int surv_by_p1[7] = {0};
     g_ncands = 0;
-    /* Enumerate masks over 1..13: choose p1 pos (+ coset 0) and p1 neg */
+    uint16_t all14 = (1u << NCOS) - 1u;
     for (int p1 = 0; p1 <= 6; p1++) {
-        /* Use bitmask enumeration over 13 bits (1..13) */
-        for (uint16_t pmask = 0; pmask < (1u << 13); pmask++) {
-            if (__builtin_popcount(pmask) != p1) continue;
-            uint16_t full_pos = (uint16_t)((pmask << 1) | 1u);
-            uint16_t avail = (uint16_t)(((1u << 13) - 1u) ^ pmask);
-            /* Iterate submasks of avail of popcount p1 */
+        for (uint16_t full_pos = 0; full_pos <= all14; full_pos++) {
+            if (__builtin_popcount(full_pos) != p1 + 1) continue;
+            uint16_t avail = (uint16_t)(all14 ^ full_pos);
             if (p1 == 0) {
-                /* neg_mask = 0 */
+                if (!is_canonical_pair14(full_pos, 0)) continue;
                 T1Cand c;
                 c.p1 = 0; c.pos_mask = full_pos; c.neg_mask = 0;
                 int ok = 1;
                 for (int f = 0; f < NFREQ; f++) {
-                    double sr = 1.0 + Theta_re[f][0], si = Theta_im[f][0];
+                    double sr = 1.0, si = 0.0;
+                    for (int j = 0; j < NCOS; j++) {
+                        if (full_pos & (1u << j)) { sr += Theta_re[f][j]; si += Theta_im[f][j]; }
+                    }
                     double p2 = sr*sr + si*si;
-                    if (p2 > 127.0 + 1e-7) { ok = 0; break; }
-                    c.R[f] = 127.0 - p2;
-                    c.sqrtR[f] = sqrt(c.R[f] > 0 ? c.R[f] : 0);
+                    if (p2 > 127.0 + 1e-5) { ok = 0; break; }
+                    c.R[f] = (127.0 > p2) ? (127.0 - p2) : 0.0;
+                    c.sqrtR[f] = sqrt(c.R[f]);
+                    double cap = 0.0;
+                    for (int j = 0; j < NCOS; j++) if (!(full_pos & (1u << j))) cap += M_norm[f][j];
+                    if (c.R[f] > (cap + 1e-4) * (cap + 1e-4)) { ok = 0; break; }
                 }
                 if (ok) { g_cands[g_ncands++] = c; surv_by_p1[0]++; }
                 continue;
             }
-            for (uint16_t sub = avail; sub > 0; sub = (uint16_t)((sub - 1u) & avail)) {
-                if (__builtin_popcount(sub) != p1) continue;
-                uint16_t full_neg = (uint16_t)(sub << 1);
+            for (uint16_t full_neg = avail; full_neg > 0; full_neg = (uint16_t)((full_neg - 1u) & avail)) {
+                if (__builtin_popcount(full_neg) != p1) continue;
+                if (!is_canonical_pair14(full_pos, full_neg)) continue;
                 T1Cand c;
                 c.p1 = p1; c.pos_mask = full_pos; c.neg_mask = full_neg;
                 int ok = 1;
+                uint16_t used_m = full_pos | full_neg;
                 for (int f = 0; f < NFREQ; f++) {
                     double sr = 1.0, si = 0.0;
                     for (int j = 0; j < NCOS; j++) {
@@ -1021,9 +1069,12 @@ int main(int argc, char **argv) {
                         else if (full_neg & (1u << j)) { sr -= Theta_re[f][j]; si -= Theta_im[f][j]; }
                     }
                     double p2 = sr*sr + si*si;
-                    if (p2 > 127.0 + 1e-7) { ok = 0; break; }
-                    c.R[f] = 127.0 - p2;
-                    c.sqrtR[f] = sqrt(c.R[f] > 0 ? c.R[f] : 0);
+                    if (p2 > 127.0 + 1e-5) { ok = 0; break; }
+                    c.R[f] = (127.0 > p2) ? (127.0 - p2) : 0.0;
+                    c.sqrtR[f] = sqrt(c.R[f]);
+                    double cap = 0.0;
+                    for (int j = 0; j < NCOS; j++) if (!(used_m & (1u << j))) cap += M_norm[f][j];
+                    if (c.R[f] > (cap + 1e-4) * (cap + 1e-4)) { ok = 0; break; }
                 }
                 if (ok) { g_cands[g_ncands++] = c; surv_by_p1[p1]++; }
             }
@@ -1055,13 +1106,17 @@ int main(int argc, char **argv) {
     uint64_t tot_nodes = 0, tot_leaves = 0;
     int tot_sols = 0, best_tid = 0;
     double best_spec_linf = 1e18, best_spec_l2 = 1e18;
-    int has_sol = 0;
+    int has_sol = 0, has_pref_sol = 0;
     int8_t sol_T[4][P127];
     for (int i = 0; i < nthreads; i++) {
         tot_nodes += stats[i].nodes_visited;
         tot_leaves += stats[i].leaves_checked;
         tot_sols += stats[i].sols_found;
-        if (stats[i].has_sol && !has_sol) {
+        if (stats[i].has_pref_sol && !has_pref_sol) {
+            has_pref_sol = 1;
+            has_sol = 1;
+            memcpy(sol_T, stats[i].pref_sol_T, sizeof(sol_T));
+        } else if (stats[i].has_sol && !has_sol) {
             has_sol = 1;
             memcpy(sol_T, stats[i].sol_T, sizeof(sol_T));
         }
@@ -1079,7 +1134,6 @@ int main(int argc, char **argv) {
     if (stats[best_tid].best_cand_idx >= 0) {
         const T1Cand *bc = &g_cands[stats[best_tid].best_cand_idx];
         best_base_T[0][0] = 1;
-        uint16_t used = bc->pos_mask | bc->neg_mask;
         int wcos[NCOS], kw = 0;
         for (int j = 0; j < NCOS; j++) {
             if (bc->pos_mask & (1u << j)) {
