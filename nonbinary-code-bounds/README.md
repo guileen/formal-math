@@ -2,7 +2,7 @@
 
 **31 exact rational Farkas upper-bound improvements over Brouwer's published ternary ($q=3$), quaternary ($q=4$), and quinary ($q=5$) code tables, with Bare Lean 4.36.0-checked Farkas cut-system refutations and algebraic norm lemmas.**
 
-Repository path: [`https://github.com/guileen/formal-math/tree/main/nonbinary-code-bounds`](https://github.com/guileen/formal-math/tree/main/nonbinary-code-bounds)
+Repository path: [`https://github.com/guileen/formal-math/tree/main/nonbinary-code-bounds`](https://github.com/guileen/formal-math/tree/main/nonbinary-code-bounds) · Permanent Archive (Zenodo v1.0.2): [`10.5281/zenodo.25232966`](https://doi.org/10.5281/zenodo.25232966) (Concept DOI: [`10.5281/zenodo.25216217`](https://doi.org/10.5281/zenodo.25216217))
 
 ---
 
@@ -107,6 +107,8 @@ See [`CITATION.cff`](CITATION.cff), or cite in BibTeX as:
   author       = {Lin Gui},
   title        = {Integer Projections, Galois-Orbit Cyclotomic Norm Obstructions, and Lean-Checked Farkas Refutations for Non-Binary Codes},
   year         = {2026},
+  version      = {v1.0.2},
+  doi          = {10.5281/zenodo.25232966},
   howpublished = {GitHub repository \texttt{guileen/formal-math/nonbinary-code-bounds}},
   url          = {https://github.com/guileen/formal-math/tree/main/nonbinary-code-bounds},
   email        = {guileen@gmail.com}

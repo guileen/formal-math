@@ -1,10 +1,10 @@
 # formal-math
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25216218.svg)](https://doi.org/10.5281/zenodo.25216218)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25232966.svg)](https://doi.org/10.5281/zenodo.25232966)
 
 **Machine-checked algebraic obstructions, rational Farkas refutations, explicit frontier constructions, and Bare Lean 4.36.0 kernel verifications.**
 
-Repository: [`https://github.com/guileen/formal-math`](https://github.com/guileen/formal-math) · Permanent Archive (v1.0.0): [`10.5281/zenodo.25216218`](https://doi.org/10.5281/zenodo.25216218) *(note: `main` includes post-`v1.0.0` audit clarifications and solver/script errata relative to the frozen `v1.0.0` snapshot)*
+Repository: [`https://github.com/guileen/formal-math`](https://github.com/guileen/formal-math) · Permanent Archive (v1.0.2): [`10.5281/zenodo.25232966`](https://doi.org/10.5281/zenodo.25232966) · Concept DOI (all versions): [`10.5281/zenodo.25216217`](https://doi.org/10.5281/zenodo.25216217)
 
 ---
 
@@ -61,6 +61,6 @@ lean lean/wreath_paper_master.lean
 ## Citation & Licensing
 
 - **Author / Maintainer:** Lin Gui (`guileen@gmail.com`)
-- **Permanent Archive (Zenodo v1.0.0):** [`10.5281/zenodo.25216218`](https://doi.org/10.5281/zenodo.25216218)
+- **Permanent Archive (Zenodo v1.0.2):** [`10.5281/zenodo.25232966`](https://doi.org/10.5281/zenodo.25232966) (Concept DOI, all versions: [`10.5281/zenodo.25216217`](https://doi.org/10.5281/zenodo.25216217))
 - **Code & Lean Proofs:** MIT License
 - **Manuscripts & Certificate Data:** CC BY 4.0

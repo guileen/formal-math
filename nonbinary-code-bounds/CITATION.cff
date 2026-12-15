@@ -7,7 +7,16 @@ authors:
     given-names: "Lin"
     affiliation: "Independent Researcher"
     email: "guileen@gmail.com"
-date-released: "2026-12-14"
+version: "1.0.2"
+doi: "10.5281/zenodo.25232966"
+date-released: "2026-12-15"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25232966"
+    description: "Zenodo archive for version v1.0.2"
+  - type: doi
+    value: "10.5281/zenodo.25216217"
+    description: "Zenodo concept DOI (all versions)"
 repository-code: "https://github.com/guileen/formal-math/tree/main/nonbinary-code-bounds"
 license: "MIT"
 keywords:
@@ -27,3 +36,5 @@ preferred-citation:
       affiliation: "Independent Researcher"
       email: "guileen@gmail.com"
   year: 2026
+  doi: "10.5281/zenodo.25232966"
+  url: "https://github.com/guileen/formal-math/tree/main/nonbinary-code-bounds"

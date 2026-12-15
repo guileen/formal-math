@@ -2,7 +2,7 @@
 
 **Wreath-Equivariant Multiplier Lifting and Spectral Parity Dichotomy for Prime-Order $T$-Matrices and Cyclotomic Hadamard Designs**
 
-Part of [`guileen/formal-math`](https://github.com/guileen/formal-math/tree/main/hadamard-wreath-t271). This subproject provides zero-dependency C99 verifiers and solvers, JSON proof certificates, a Python 22-construction Table 4/7 Hadamard order auditor, Bare Lean 4.36.0 kernel checking of core arithmetic pillars and explicit witnesses (`lean/wreath_paper_master.lean` with zero Mathlib dependencies, zero `sorryAx`, and zero custom axioms), and the LaTeX manuscript (`paper/wreath_lifting_t271_hadamard.tex` / `.pdf`).
+Part of [`guileen/formal-math`](https://github.com/guileen/formal-math/tree/main/hadamard-wreath-t271) (Permanent Archive, Zenodo v1.0.2: [`10.5281/zenodo.25232966`](https://doi.org/10.5281/zenodo.25232966); Concept DOI: [`10.5281/zenodo.25216217`](https://doi.org/10.5281/zenodo.25216217)). This subproject provides zero-dependency C99 verifiers and solvers, JSON proof certificates, a Python 22-construction Table 4/7 Hadamard order auditor, Bare Lean 4.36.0 kernel checking of core arithmetic pillars and explicit witnesses (`lean/wreath_paper_master.lean` with zero Mathlib dependencies, zero `sorryAx`, and zero custom axioms), and the LaTeX manuscript (`paper/wreath_lifting_t271_hadamard.tex` / `.pdf`).
 
 ---
 
@@ -146,6 +146,8 @@ See [`CITATION.cff`](CITATION.cff), or cite in BibTeX as:
   author       = {Lin Gui},
   title        = {Wreath-Equivariant Multiplier Lifting and Spectral Parity Dichotomy for Prime-Order {$T$}-Matrices and Cyclotomic Hadamard Designs},
   year         = {2026},
+  version      = {v1.0.2},
+  doi          = {10.5281/zenodo.25232966},
   howpublished = {GitHub repository \texttt{guileen/formal-math/hadamard-wreath-t271}},
   url          = {https://github.com/guileen/formal-math/tree/main/hadamard-wreath-t271},
   email        = {guileen@gmail.com}
