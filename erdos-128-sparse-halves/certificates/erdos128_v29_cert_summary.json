@@ -1,0 +1,266 @@
+{
+  "schema_version": "erdos128-v29-complete-global-summary-v1",
+  "c_min_exact": "51/2000",
+  "c_min_float": 0.0255,
+  "n0_threshold": 1,
+  "global_coverage_pct": 100.0,
+  "num_2color_tf6_graphs": 1031,
+  "num_psd_blocks": 63,
+  "analytic_sparse_wing": [
+    "0",
+    "51/250"
+  ],
+  "analytic_dense_wings": [
+    [
+      "43/100",
+      "11/25"
+    ],
+    [
+      "11/25",
+      "1/2"
+    ]
+  ],
+  "num_exact_flag_slices": 13,
+  "total_exact_fraction_terms_verified": 9148,
+  "total_simplex_coords_lean_checked": 13403,
+  "min_strict_farkas_margin": 9.96495188e-05,
+  "adversarial_graphs_checked": 26,
+  "adversarial_violations": 0,
+  "lean4_file": "Erdos128_v29.lean",
+  "lean4_exit_code": 0,
+  "lean4_elapsed_s": 5.864,
+  "lean4_sorry_ax": 0,
+  "lean4_custom_axioms": 0,
+  "lean4_axioms_audit": [
+    "'Erdos128V29.concave_pair_move_noninc' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Erdos128V29.floor_half_meets_erdos128_size' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Erdos128V29.bilateral_blockswap_exact_identity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Erdos128V29.exclusion_witness_weight_in_unit_interval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Erdos128V29.c_51_over_2000_beats_all_benchmarks' does not depend on any axioms",
+    "'Erdos128V29.analytic_wings_exact_51_over_2000' does not depend on any axioms"
+  ],
+  "blind_fraction_verified_slices": [
+    {
+      "slice": [
+        "51/250",
+        "11/50"
+      ],
+      "s_slice": [
+        "1/2",
+        "1"
+      ],
+      "c": "51/2000",
+      "dmax": "213/1000",
+      "active_terms": 523,
+      "oracle_cuts_verified": 0,
+      "strict_margin": "897960013/9000000000000",
+      "strict_margin_float": 9.977333477777777e-05,
+      "max_comb_bits": 39
+    },
+    {
+      "slice": [
+        "11/50",
+        "6/25"
+      ],
+      "s_slice": [
+        "1/2",
+        "1"
+      ],
+      "c": "51/2000",
+      "dmax": "7/25",
+      "active_terms": 666,
+      "oracle_cuts_verified": 0,
+      "strict_margin": "1496479861/15000000000000",
+      "strict_margin_float": 9.976532406666667e-05,
+      "max_comb_bits": 39
+    },
+    {
+      "slice": [
+        "6/25",
+        "13/50"
+      ],
+      "s_slice": [
+        "1/2",
+        "1"
+      ],
+      "c": "51/2000",
+      "dmax": "317/1000",
+      "active_terms": 736,
+      "oracle_cuts_verified": 0,
+      "strict_margin": "5979427267/60000000000000",
+      "strict_margin_float": 9.965712111666666e-05,
+      "max_comb_bits": 41
+    },
+    {
+      "slice": [
+        "13/50",
+        "7/25"
+      ],
+      "s_slice": [
+        "1/2",
+        "1"
+      ],
+      "c": "51/2000",
+      "dmax": "343/1000",
+      "active_terms": 898,
+      "oracle_cuts_verified": 40,
+      "strict_margin": "124701817/1250000000000",
+      "strict_margin_float": 9.97614536e-05,
+      "max_comb_bits": 42
+    },
+    {
+      "slice": [
+        "7/25",
+        "29/100"
+      ],
+      "s_slice": [
+        "1/2",
+        "1"
+      ],
+      "c": "51/2000",
+      "dmax": "353/1000",
+      "active_terms": 943,
+      "oracle_cuts_verified": 70,
+      "strict_margin": "374303423/3750000000000",
+      "strict_margin_float": 9.981424613333334e-05,
+      "max_comb_bits": 44
+    },
+    {
+      "slice": [
+        "29/100",
+        "3/10"
+      ],
+      "s_slice": [
+        "1/2",
+        "1"
+      ],
+      "c": "51/2000",
+      "dmax": "181/500",
+      "active_terms": 904,
+      "oracle_cuts_verified": 70,
+      "strict_margin": "1796249071/18000000000000",
+      "strict_margin_float": 9.979161505555555e-05,
+      "max_comb_bits": 46
+    },
+    {
+      "slice": [
+        "3/10",
+        "31/100"
+      ],
+      "s_slice": [
+        "1/2",
+        "1"
+      ],
+      "c": "51/2000",
+      "dmax": "369/1000",
+      "active_terms": 901,
+      "oracle_cuts_verified": 69,
+      "strict_margin": "59853839/600000000000",
+      "strict_margin_float": 9.975639833333333e-05,
+      "max_comb_bits": 44
+    },
+    {
+      "slice": [
+        "31/100",
+        "8/25"
+      ],
+      "s_slice": [
+        "1/2",
+        "1"
+      ],
+      "c": "51/2000",
+      "dmax": "47/125",
+      "active_terms": 869,
+      "oracle_cuts_verified": 64,
+      "strict_margin": "5986384579/60000000000000",
+      "strict_margin_float": 9.977307631666667e-05,
+      "max_comb_bits": 44
+    },
+    {
+      "slice": [
+        "8/25",
+        "17/50"
+      ],
+      "s_slice": [
+        "1/2",
+        "1"
+      ],
+      "c": "51/2000",
+      "dmax": "97/250",
+      "active_terms": 730,
+      "oracle_cuts_verified": 33,
+      "strict_margin": "8980223083/90000000000000",
+      "strict_margin_float": 9.978025647777777e-05,
+      "max_comb_bits": 43
+    },
+    {
+      "slice": [
+        "17/50",
+        "7/20"
+      ],
+      "s_slice": [
+        "1/2",
+        "1"
+      ],
+      "c": "51/2000",
+      "dmax": "393/1000",
+      "active_terms": 593,
+      "oracle_cuts_verified": 0,
+      "strict_margin": "249123797/2500000000000",
+      "strict_margin_float": 9.96495188e-05,
+      "max_comb_bits": 44
+    },
+    {
+      "slice": [
+        "7/20",
+        "19/50"
+      ],
+      "s_slice": [
+        "1/2",
+        "1"
+      ],
+      "c": "51/2000",
+      "dmax": "81/200",
+      "active_terms": 594,
+      "oracle_cuts_verified": 0,
+      "strict_margin": "11977863739/120000000000000",
+      "strict_margin_float": 9.981553115833333e-05,
+      "max_comb_bits": 43
+    },
+    {
+      "slice": [
+        "19/50",
+        "41/100"
+      ],
+      "s_slice": [
+        "1/2",
+        "1"
+      ],
+      "c": "51/2000",
+      "dmax": "83/200",
+      "active_terms": 533,
+      "oracle_cuts_verified": 0,
+      "strict_margin": "2492187/25000000000",
+      "strict_margin_float": 9.968748e-05,
+      "max_comb_bits": 41
+    },
+    {
+      "slice": [
+        "41/100",
+        "43/100"
+      ],
+      "s_slice": [
+        "1/2",
+        "1"
+      ],
+      "c": "51/2000",
+      "dmax": "421/1000",
+      "active_terms": 258,
+      "oracle_cuts_verified": 0,
+      "strict_margin": "199561877/2000000000000",
+      "strict_margin_float": 9.97809385e-05,
+      "max_comb_bits": 40
+    }
+  ],
+  "elapsed_s": 16.04
+}

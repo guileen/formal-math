@@ -1,0 +1,25 @@
+$ lean lean/Erdos128_v29.lean
+exit_code=0
+'Erdos128V29.concave_pair_move_noninc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos128V29.floor_half_meets_erdos128_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos128V29.bilateral_blockswap_exact_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos128V29.exclusion_witness_weight_in_unit_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos128V29.c_51_over_2000_beats_all_benchmarks' does not depend on any axioms
+'Erdos128V29.analytic_wings_exact_51_over_2000' does not depend on any axioms
+'Erdos128V29.global_100_percent_partition_stitching' does not depend on any axioms
+'Erdos128V29.farkas_simplex_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos128V29.ceil_neg_implies_exact_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos128V29.global_slice_0_strict_neg' does not depend on any axioms
+'Erdos128V29.global_slice_1_strict_neg' does not depend on any axioms
+'Erdos128V29.global_slice_2_strict_neg' does not depend on any axioms
+'Erdos128V29.global_slice_3_strict_neg' does not depend on any axioms
+'Erdos128V29.global_slice_4_strict_neg' does not depend on any axioms
+'Erdos128V29.global_slice_5_strict_neg' does not depend on any axioms
+'Erdos128V29.global_slice_6_strict_neg' does not depend on any axioms
+'Erdos128V29.global_slice_7_strict_neg' does not depend on any axioms
+'Erdos128V29.global_slice_8_strict_neg' does not depend on any axioms
+'Erdos128V29.global_slice_9_strict_neg' does not depend on any axioms
+'Erdos128V29.global_slice_10_strict_neg' does not depend on any axioms
+'Erdos128V29.global_slice_11_strict_neg' does not depend on any axioms
+'Erdos128V29.global_slice_12_strict_neg' does not depend on any axioms
+'Erdos128V29.erdos128_v29_global_closure_51_over_2000' does not depend on any axioms

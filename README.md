@@ -14,6 +14,7 @@ Repository: [`https://github.com/guileen/formal-math`](https://github.com/guilee
 | :--- | :--- | :--- | :--- | :--- |
 | **`nonbinary-code-bounds/`** | Non-Binary Coding Theory ($A_q(n,d)$, $q \in \{3,4,5\}$) | **31 new upper bounds** over Brouwer's published tables (**8 ternary** + **13 quaternary** + **10 quinary**) via the **Galois-Orbit AM–GM Cyclotomic Norm Theorem** and half-dimension **$\mathbb{F}_2$-subgroup averaging**, including beating Gijswijt–Schrijver–Tanaka's SDP bound on $A_5(11,5)$ ($44379 \to 43561$, via puncturing from $A_5(10,4)$) and Lang–Quistorff–Schneider on $A_5(11,3)$ ($1085053 \to 1046139$); blind-checked by `verify_all_certs.py` with `U_s` DAG provenance | `lean/qary_farkas_master.lean` (**42 theorems**: 31 conditional Farkas cut-system refutations + 11 integer algebraic norm lemmas; code-to-cut bridge proved on paper & checked in Python; `~10 s`, `0` warnings, `0` `sorryAx`, `0` `Classical.choice`, `[propext, Quot.sound]`) | [Directory](https://github.com/guileen/formal-math/tree/main/nonbinary-code-bounds) · [PDF (9 pp.)](https://github.com/guileen/formal-math/blob/main/nonbinary-code-bounds/paper/main.pdf) |
 | **`hadamard-wreath-t271/`** | Algebraic Combinatorics / Hadamard Matrices & Cyclotomic Designs | **Independent explicit zero-collision $T(271)$** & $H(1084)$ via $U_{15}/U_5$ wreath lifting (crediting Kolpakov Nov 2026 `butson_towers`), reaching **28 incremental-reach semiprime Hadamard orders** ($s < 1000$, under the 22-construction Table 4/7 audit of Egan et al. `arXiv:2610.27175v3`); **1,508** canonical $T(127)$ via `359.97M`-node FP-DFS; FP-DFS exclusions for **$T(193)$** (`2.957B` nodes) & **$T(331)$** $k_w \le 9$ (`4.475B` nodes); explicit $\mathrm{BH}(46,6)$, $\mathrm{BH}(86,6)$ Norm-85 & exact $\mathbb{Z}[\zeta_6]$ MITM, & Skew-356 triple blockade | `lean/wreath_paper_master.lean` (**Master theorem**: core arithmetic pillars for all 4 theorems + explicit $T(127)$, $T(271)$, $\mathrm{BH}(46,6)$ witnesses; DFT bridges, FP-DFS exclusions, & Table 4/7 audit sit outside Lean; `~55–80 s`, `0` warnings, `0` `sorryAx`, `0` custom axioms, `[propext, Classical.choice, Quot.sound]`) | [Directory](https://github.com/guileen/formal-math/tree/main/hadamard-wreath-t271) · [PDF (15 pp.)](https://github.com/guileen/formal-math/blob/main/hadamard-wreath-t271/paper/wreath_lifting_t271_hadamard.pdf) |
+| **`erdos-128-sparse-halves/`** | Extremal Graph Theory (Erdős Problem #128) | **Unconditional all-finite-$n$ ($N_0 = 1$) bound $e(G[U]) \le (51/2000)n^2 = 0.0255n^2$** across 100.0% of $[0, 1/2]$ (strictly improving $100/3901$, $1/39$, Razborov's asymptotic $27/1024$, and $2/75$) via 2-colored 6-vertex homomorphism flag algebras (1,031 types, 63 PSD blocks), 112 exact two-vertex exclusion witnesses, and 13 contiguous exact `Fraction` Farkas+SOS slices (9,148 active terms; blind-checked by `verify_erdos128_v29.py`) | `lean/Erdos128_v29.lean` (concave rounding, bilateral block-swap, analytic wings, 16-interval zero-gap stitching, abstract 1,031-simplex Farkas lemma, and 13,403 kernel-checked scaled simplex coordinates; Bare Lean 4.37.0, `~6 s`, `0` `sorryAx`, `0` custom axioms) | [Directory](https://github.com/guileen/formal-math/tree/main/erdos-128-sparse-halves) · [PDF (7 pp.)](https://github.com/guileen/formal-math/blob/main/erdos-128-sparse-halves/paper/erdos128_sparse_halves.pdf) |
 
 ---
 
@@ -54,6 +55,18 @@ CUDA_VISIBLE_DEVICES="" make verify-t127-search
 
 # Or run Bare Lean 4.36.0 verification directly (~55-80 s):
 lean lean/wreath_paper_master.lean
+```
+
+### 3. `erdos-128-sparse-halves/`
+
+```bash
+cd erdos-128-sparse-halves
+
+# Bare Lean 4.37.0 verification (~6 s, 0 sorryAx, 0 custom axioms):
+lean lean/Erdos128_v29.lean
+
+# Zero-dependency Python fractions.Fraction blind check (13/13 slices, 9,148 terms):
+python3 scripts/verify_erdos128_v29.py
 ```
 
 ---
