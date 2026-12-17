@@ -70,6 +70,18 @@ lean lean/Erdos128_v29.lean
 python3 scripts/verify_erdos128_v29.py
 ```
 
+### 4. `conway-99-no-involution/`
+
+```bash
+cd conway-99-no-involution
+
+# Zero-dependency SHA-256 manifest, 64-shard closure, and Bare Lean 4 hygiene check:
+python3 scripts/verify_conway99_z2_closure.py
+
+# Re-compile all 7 Bare Lean 4 proof modules from scratch (109 theorems, 0 sorryAx, 0 native_decide):
+make verify-lean LEAN=/path/to/lean
+```
+
 ---
 
 ## Citation & Licensing
