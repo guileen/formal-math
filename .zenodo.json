@@ -9,7 +9,7 @@
       "affiliation": "Independent Researcher"
     }
   ],
-  "description": "<p>Algebraic obstructions, rational Farkas refutations, explicit frontier constructions, and zero-Mathlib Bare Lean 4.36.0 kernel verifications.</p><ul><li><strong>nonbinary-code-bounds:</strong> 31 upper-bound improvements over Brouwer's ternary (8), quaternary (13), and quinary (10) code tables (algebraic norm floors decisive on 6/31; integer projections, subspace cuts, and cascades drive the remaining 25) via the Galois-Orbit AM-GM Cyclotomic Norm Theorem, half-dimension F2-subgroup averaging, exact rational Farkas/capacity certificates (verified with U_s DAG provenance), and Bare Lean 4.36.0 kernel checks of 11 integer algebraic norm lemmas and 31 conditional Farkas cut-system refutations.</li><li><strong>hadamard-wreath-t271:</strong> Wreath-equivariant multiplier lifting and spectral parity dichotomy delivering an independent explicit zero-collision T(271) and H(1084) (crediting Kolpakov Nov 2026), 28 incremental-reach Hadamard orders audited against all 22 Table 4 constructions and 50 Table 7 prime T-orders of Egan et al. (arXiv:2610.27175v3), 1,508 classified canonical T(127) witnesses (FP-DFS), FP-DFS exclusions for T(193) and T(331), Skew-356 triple blockade, exact Z[zeta_6] MITM and Norm-85 Theorem for BH(46/86/94,6), and Bare Lean 4.36.0 checks of core arithmetic lemmas and explicit T(127), T(271), and BH(46,6) witnesses.</li></ul>",
+  "description": "<p>Algebraic obstructions, rational Farkas refutations, explicit frontier constructions, and zero-Mathlib Bare Lean 4.36.0 kernel verifications.</p><ul><li><strong>nonbinary-code-bounds:</strong> 31 upper-bound improvements over Brouwer's ternary (8), quaternary (13), and quinary (10) code tables (algebraic norm floors decisive on 6/31; integer projections, subspace cuts, and cascades drive the remaining 25) via the Galois-Orbit AM-GM Cyclotomic Norm Theorem, half-dimension F2-subgroup averaging, exact rational Farkas/capacity certificates (verified with U_s DAG provenance), and Bare Lean 4.36.0 kernel checks of 11 integer algebraic norm lemmas and 31 conditional Farkas cut-system refutations.</li><li><strong>hadamard-wreath-t271:</strong> Wreath-equivariant multiplier lifting and spectral parity dichotomy delivering an independent explicit zero-collision T(271) and H(1084) (crediting Kolpakov Nov 2026), 28 incremental-reach Hadamard orders audited against all 22 Table 4 constructions and 50 Table 7 prime T-orders of Egan et al. (arXiv:2610.27175v3), 1,508 classified canonical T(127) witnesses (FP-DFS), FP-DFS exclusions for T(193) and T(331), Skew-356 triple blockade, exact Z[zeta_6] MITM and Norm-85 Theorem for BH(46/86/94,6), and Bare Lean 4.36.0 checks of core arithmetic lemmas and explicit T(127), T(271), and BH(46,6) witnesses.</li></ul> Version 1.1.0 adds erdos-128-sparse-halves (unconditional all-finite-n 51/2000 bound for Erdős Problem #128) and conway-99-no-involution (unconditional nonexistence of order-2 automorphisms of any putative Conway 99-graph srg(99, 14, 1, 2), 10.366T-node 64-shard certificates, and zero-axiom Bare Lean 4 proofs).",
   "keywords": [
     "non-binary codes",
     "Delsarte linear programming",
@@ -20,5 +20,6 @@
     "Butson Hadamard matrices",
     "skew-Hadamard matrices",
     "Lean 4"
-  ]
+  ],
+  "version": "1.1.0"
 }

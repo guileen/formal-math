@@ -1,0 +1,21 @@
+{
+  "shard_id": 58,
+  "rank_start": 1361,
+  "rank_end": 1421,
+  "orbits_closed": 61,
+  "pairs_total": 1859468,
+  "pgraph_kills": 0,
+  "bridge_kills": 15848,
+  "empty_slot_kills": 2,
+  "pairs_entered_dfs": 1843618,
+  "dfs_nodes": 107095260698,
+  "max_depth": 3,
+  "solutions": 0,
+  "depth_hits": [1625525939,1429421508,10626720967,64062,0,0,0,0,0,0,0],
+  "rp0_filter_s": 0.012,
+  "hoist_s": 1.229,
+  "solve_s": 16983.794,
+  "elapsed_s": 16985.040,
+  "peak_vram_mib": 1240.88,
+  "gpu_name": "Tesla T4"
+}

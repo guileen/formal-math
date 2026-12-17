@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use these proofs, solvers, or certificates, please cite this work as below."
+authors:
+  - family-names: "Gui"
+    given-names: "Lin"
+    email: "guileen@gmail.com"
+title: "Nonexistence of Order-2 Automorphisms of a Putative Conway 99-Graph srg(99, 14, 1, 2)"
+version: 1.1.0
+date-released: 2026-12-17
+url: "https://github.com/guileen/formal-math"
+license:
+  - MIT
+  - CC-BY-4.0

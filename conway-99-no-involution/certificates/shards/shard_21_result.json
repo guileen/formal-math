@@ -1,0 +1,21 @@
+{
+  "shard_id": 21,
+  "rank_start": 412,
+  "rank_end": 428,
+  "orbits_closed": 17,
+  "pairs_total": 773300,
+  "pgraph_kills": 0,
+  "bridge_kills": 3486,
+  "empty_slot_kills": 0,
+  "pairs_entered_dfs": 769814,
+  "dfs_nodes": 150687042779,
+  "max_depth": 4,
+  "solutions": 0,
+  "depth_hits": [587250247,515544514,18306776158,3831938,2,0,0,0,0,0,0],
+  "rp0_filter_s": 0.004,
+  "hoist_s": 0.260,
+  "solve_s": 9064.283,
+  "elapsed_s": 9064.549,
+  "peak_vram_mib": 1456.00,
+  "gpu_name": "NVIDIA L4"
+}

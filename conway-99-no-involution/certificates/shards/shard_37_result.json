@@ -1,0 +1,21 @@
+{
+  "shard_id": 37,
+  "rank_start": 711,
+  "rank_end": 732,
+  "orbits_closed": 22,
+  "pairs_total": 924336,
+  "pgraph_kills": 0,
+  "bridge_kills": 4089,
+  "empty_slot_kills": 0,
+  "pairs_entered_dfs": 920247,
+  "dfs_nodes": 138953435838,
+  "max_depth": 3,
+  "solutions": 0,
+  "depth_hits": [753979242,661132537,17671156323,1601939,0,0,0,0,0,0,0],
+  "rp0_filter_s": 0.001,
+  "hoist_s": 0.122,
+  "solve_s": 3288.262,
+  "elapsed_s": 3288.386,
+  "peak_vram_mib": 1974.19,
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+}

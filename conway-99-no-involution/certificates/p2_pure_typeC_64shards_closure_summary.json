@@ -1,0 +1,18 @@
+{
+  "sealed_utc": "2026-12-17T12:58:00Z",
+  "theorem": "No Conway 99-graph srg(99,14,1,2) admits an automorphism of order 2 (Aut(Gamma) subset {1, Z_3_fpf})",
+  "typeA_nA_eq_0_proved": true,
+  "typeB_nB_eq_0_proved": true,
+  "pure_typeC_shards_verified": 64,
+  "pure_typeC_orbits_closed": 2581,
+  "pure_typeC_pairs_total": 74102730,
+  "pure_typeC_pgraph_kills": 106,
+  "pure_typeC_bridge_kills": 563065,
+  "pure_typeC_empty_slot_kills": 51,
+  "pure_typeC_pairs_entered_dfs": 73539508,
+  "pure_typeC_dfs_nodes": 9704746800981,
+  "pure_typeC_max_depth": 5,
+  "pure_typeC_gpu_solve_s_sum": 386650.597,
+  "pure_typeC_solutions": 0,
+  "exhaustive_Z2_eliminated": true
+}

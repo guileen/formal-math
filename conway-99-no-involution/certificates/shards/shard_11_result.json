@@ -1,0 +1,21 @@
+{
+  "shard_id": 11,
+  "rank_start": 242,
+  "rank_end": 258,
+  "orbits_closed": 17,
+  "pairs_total": 788356,
+  "pgraph_kills": 0,
+  "bridge_kills": 26,
+  "empty_slot_kills": 0,
+  "pairs_entered_dfs": 788330,
+  "dfs_nodes": 168183057613,
+  "max_depth": 4,
+  "solutions": 0,
+  "depth_hits": [658336913,577303794,19579472013,6555054,1,0,0,0,0,0,0],
+  "rp0_filter_s": 0.001,
+  "hoist_s": 0.163,
+  "solve_s": 5405.141,
+  "elapsed_s": 5405.306,
+  "peak_vram_mib": 1877.62,
+  "gpu_name": "NVIDIA GeForce RTX 5070 Ti"
+}

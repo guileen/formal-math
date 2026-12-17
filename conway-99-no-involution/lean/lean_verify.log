@@ -1,0 +1,97 @@
+Lean Runner: {"kind": "host_bin", "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"}
+
+=== conway99_aut_rigidity.lean (sha256=35eb69eca641f61f566cbf3fa54804ff6a9ff1fa225ded4c9e70e840e3ec519a, rc=0, 29.743s) ===
+'Conway99Rigidity.pos_control_rook_3x3_is_srg' does not depend on any axioms
+'Conway99Rigidity.pos_control_rook_quotients_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Rigidity.p3_fpf_T_in_6_or_27' depends on axioms: [propext, Quot.sound]
+'Conway99Rigidity.p3_quotient_spectrum_T27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Rigidity.p3_quotient_spectrum_T6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Rigidity.p3_fpf_indep_row_distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Rigidity.farkas_infeasibility_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Rigidity.p3_T27_all_1024_AI_exhaustively_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Rigidity.t27_rep_00_killed_exact_Farkas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Rigidity.t27_rep_01_killed_exact_Farkas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Rigidity.t27_rep_02_killed_G_not_PSD' depends on axioms: [propext]
+'Conway99Rigidity.t27_rep_03_killed_exact_Farkas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Rigidity.t27_rep_04_killed_exact_Farkas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Rigidity.t27_rep_05_killed_exact_Farkas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Rigidity.t27_rep_06_killed_WI_not_PSD' depends on axioms: [propext]
+'Conway99Rigidity.t27_rep_07_killed_G_not_PSD' depends on axioms: [propext]
+'Conway99Rigidity.t27_rep_08_killed_WI_not_PSD' depends on axioms: [propext]
+'Conway99Rigidity.t27_rep_09_killed_WI_not_PSD' depends on axioms: [propext]
+'Conway99Rigidity.t27_rep_10_killed_WI_not_PSD' depends on axioms: [propext]
+'Conway99Rigidity.t27_rep_11_killed_WI_not_PSD' depends on axioms: [propext]
+'Conway99Rigidity.t27_rep_12_killed_exact_Farkas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Rigidity.t27_rep_13_killed_G_not_PSD' depends on axioms: [propext]
+'Conway99Rigidity.t27_rep_14_killed_G_not_PSD' depends on axioms: [propext]
+'Conway99Rigidity.t27_rep_15_killed_G_not_PSD' depends on axioms: [propext]
+'Conway99Rigidity.t27_rep_16_killed_exact_Farkas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Rigidity.p2_all_odd_f_3_to_97_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Rigidity.p2_f1_unique_e7' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== conway99_wave2_rigidity.lean (sha256=763da8e4acee9c3f312d95a757c09c96e55151bad38ea3bd5b29d541ce05a450, rc=0, 11.694s) ===
+'Conway99Wave2.pos_control_paley9_projectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Wave2.t6_quotient_and_eisenstein_spectra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Wave2.t6_AI_row_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Wave2.cut_cone_farkas_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Wave2.gram_psd_witness_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Wave2.t6_all_25_GT_nonpsd_killed' depends on axioms: [propext]
+'Conway99Wave2.t6_all_6_WT_nonpsd_killed' depends on axioms: [propext]
+'Conway99Wave2.t6_class_02_cut_cone_farkas_killed' depends on axioms: [propext]
+'Conway99Wave2.t6_class_06_cut_cone_farkas_killed' depends on axioms: [propext]
+'Conway99Wave2.t6_class_09_cut_cone_farkas_killed' depends on axioms: [propext]
+'Conway99Wave2.t6_class_11_cut_cone_farkas_killed' depends on axioms: [propext]
+'Conway99Wave2.t6_class_20_cut_cone_farkas_killed' depends on axioms: [propext]
+'Conway99Wave2.t6_class_24_cut_cone_farkas_killed' depends on axioms: [propext]
+'Conway99Wave2.t6_class_30_cut_cone_farkas_killed' depends on axioms: [propext]
+'Conway99Wave2.t6_class_41_cut_cone_farkas_killed' depends on axioms: [propext]
+'Conway99Wave2.t6_class_43_cut_cone_farkas_killed' depends on axioms: [propext]
+'Conway99Wave2.t6_class_54_cut_cone_farkas_killed' depends on axioms: [propext]
+'Conway99Wave2.t6_class_56_cut_cone_farkas_killed' depends on axioms: [propext]
+'Conway99Wave2.t6_class_63_cut_cone_farkas_killed' depends on axioms: [propext]
+'Conway99Wave2.t6_all_12_new_farkas_classes_killed' depends on axioms: [propext]
+'Conway99Wave2.p2_f1_Mout_Dout_spectra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Wave2.p2_f1_kneser_parity_contradiction' depends on axioms: [propext, Quot.sound]
+'Conway99Wave2.p2_f1_triangle_pair_product_one' depends on axioms: [propext, Quot.sound]
+'Conway99Wave2.p2_f1_pair_basis_and_kneser_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Wave2.p2_f1_105_forbidden_16sets' depends on axioms: [propext]
+'Conway99Wave2.p2_f1_n2_ge_19_impossible' depends on axioms: [propext]
+'Conway99Wave2.p2_f1_n2_eq_18_exact_770_killed' depends on axioms: [propext]
+=== conway99_wave4_rigidity.lean (sha256=6356063c5dd5cc031c16e1c5bdee64e30b7d541b123f734b3a3747c2d3f775da, rc=0, 0.55s) ===
+'Conway99Wave4.p3_sat_srg_cardinality_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Wave4.p3_fpf_w2_factor_exact' does not depend on any axioms
+'Conway99Wave4.pos_control_paley9_3shift_sat_witness' does not depend on any axioms
+'Conway99Wave4.p2_v3_m_before_d_exact_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Wave4.p2_v3_avx2_m_band_soundness' depends on axioms: [propext, Quot.sound]
+'Conway99Wave4.p2_local_sign_obstruction_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Wave4.p2_wave4_orbit_partition_and_census' does not depend on any axioms
+=== conway99_wave5_rigidity.lean (sha256=a673d4305a858c51a045529b8e35a71d53accc525c6b9e0e11471cfda75a66f5, rc=0, 11.371s) ===
+'Conway99Wave5.p2_typeB_erest_degree_lower_bound' depends on axioms: [propext, Quot.sound]
+'Conway99Wave5.p2_typeB_erest_pigeonhole_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Wave5.p2_cuda_packed_meta_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Wave5.p2_cuda_warp_m_before_d_lazy_e_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Wave5.p2_row0_allow_rp0_parity_and_bound_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Wave5.p2_swap_involution_pair_symmetry_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Wave5.p2_wave5_reduction_and_closure_ledger' does not depend on any axioms
+=== conway99_wave6_rigidity.lean (sha256=d55760ca74371ea619ec5c7668171f02f15e46495e7549ccf766645998412088, rc=0, 6.145s) ===
+'Conway99Wave6.p2_pure_typeC_after_AB_closed' depends on axioms: [propext, Quot.sound]
+'Conway99Wave6.p2_typeC_21pair_global_min_rank_exact' depends on axioms: [propext, Quot.sound]
+'Conway99Wave6.p2_typeC_transitivity_map_to_0pC_exact' depends on axioms: [propext]
+'Conway99Wave6.p2_best10_subset_sound' does not depend on any axioms
+'Conway99Wave6.p2_gpu_rp0_bitmask_filter_sound' depends on axioms: [propext]
+'Conway99Wave6.p2_e0e1_first_gen_rowk_pruning_sound' depends on axioms: [propext, Quot.sound]
+'Conway99Wave6.p2_wave6_compression_ledger' does not depend on any axioms
+=== conway99_wave7_rigidity.lean (sha256=1cd85b31a785fed17480a780f10b77e50a4eb652f3dbf2c5312cfb1ade4750f9, rc=0, 3.854s) ===
+'Conway99Wave7.overlap_bounds_and_parity' depends on axioms: [propext, Quot.sound]
+'Conway99Wave7.pure_typeC_dual_pgraph_sound' does not depend on any axioms
+'Conway99Wave7.fpf_involution_even_length' depends on axioms: [propext, Quot.sound]
+'Conway99Wave7.pure_typeC_hardness_rearrangement_sound' depends on axioms: [propext, Quot.sound]
+'Conway99Wave7.typeB_transitivity_map_to_0pB_exact' depends on axioms: [propext]
+'Conway99Wave7.no_typeA_k22_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99Wave7.station1_typeA_closure_ledger' does not depend on any axioms
+'Conway99Wave7.no_typeB_k22_pairs' does not depend on any axioms
+'Conway99Wave7.z2_reduces_to_pure_typeC_21' depends on axioms: [propext, Quot.sound]
+'Conway99Wave7.station3_typeB_closure_ledger' does not depend on any axioms
+=== conway99_wave7_world_record.lean (sha256=af8666d91741e7788071eac46e2f02bd4c0a9e170a524930f53a1b25fb6e4f1f, rc=0, 0.338s) ===
+'Conway99WorldRecord.conway99_no_order2_automorphism' depends on axioms: [propext, Quot.sound]
+'Conway99WorldRecord.aut_conway99_subset_1_or_Z3' depends on axioms: [propext, Quot.sound]
+'Conway99WorldRecord.wave7_complete_z2_closure_ledger' does not depend on any axioms

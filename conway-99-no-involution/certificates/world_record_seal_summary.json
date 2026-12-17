@@ -1,0 +1,12 @@
+{
+  "world_record_sealed": true,
+  "theorem": "conway99_no_order2_automorphism",
+  "lean_file": "conway99_wave7_world_record.lean",
+  "lean_verified_inline": false,
+  "latex_manuscript": "conway99_no_involution.tex",
+  "pdf_built": false,
+  "typeA_solutions": 0,
+  "typeB_solutions": 0,
+  "typeC_solutions": 0,
+  "typeC_shards_closed": 64
+}

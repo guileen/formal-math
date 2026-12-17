@@ -1,0 +1,520 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{lmodern}
+\usepackage{hyperref}
+
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\emergencystretch=2em
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\us}{\_\allowbreak{}}
+
+\definecolor{primary}{RGB}{20,62,118}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Nonexistence of Order-2 Automorphisms of a Putative Conway 99-Graph srg(99, 14, 1, 2)},
+  pdfauthor={Lin Gui},
+  pdfkeywords={Conway's 99-graph, strongly regular graphs, automorphism group, involution, orbit matrix, parallel branch-and-bound, Lean 4}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{4pt}\noindent\colorbox{primary!7}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{primary}#1.}\hspace{0.4em}#2\vspace{3pt}%
+    }%
+  }\vspace{4pt}%
+}
+
+\title{\textbf{Nonexistence of Order-2 Automorphisms of a Putative Conway 99-Graph $\mathrm{srg}(99, 14, 1, 2)$}}
+\author{
+  Lin Gui\thanks{Independent Researcher (\texttt{guileen@gmail.com}). Reproducible C99/CUDA solvers, JSON shard certificates, cryptographic SHA-256 manifests, and zero-axiom Bare Lean~4 proof scripts accompanying this paper are archived at \url{https://github.com/guileen/formal-math} (\texttt{conway-99-no-involution/}).}
+}
+\date{December 17, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Whether a strongly regular graph with parameters $\mathrm{srg}(99, 14, 1, 2)$ exists---Conway's 99-graph problem---has remained open since Biggs (1969) and Conway (1975). A central line of attack restricts the automorphism group $\mathrm{Aut}(\Gamma)$ of any putative $\Gamma = \mathrm{srg}(99, 14, 1, 2)$: combining orbit-matrix exclusions of Behbahani and Lam (2011) and Crnkovi\'c and Maksimovi\'c (2020) with recent computer-free structural proofs of Cesarz and Woldar (2025) leaves only three candidate groups up to isomorphism, namely $\{1\}$, $\mathbb{Z}_2$, and fixed-point-free $\mathbb{Z}_3$.
+
+In this paper, we eliminate the order-$2$ case completely and prove that \emph{no strongly regular graph $\mathrm{srg}(99, 14, 1, 2)$ admits an automorphism of order~$2$}. First, we prove via spectral and fixed-subgraph analysis---machine-checked in Bare Lean~4 without external libraries or custom axioms---that any involution $\tau \in \mathrm{Aut}(\Gamma)$ fixes a unique vertex ($f = 1$), swaps all $7$ edges of its neighborhood $N(v_0) \cong 7K_2$ ($e_{\mathrm{int}} = 7$), acts without internal edges on the remaining $42$ outer $2$-orbits, and induces a $42 \times 42$ coupled matrix system $(P, D_{\mathrm{out}})$ where $P^2 = I_{42}$ is a fixed-point-free involution pairing the $42$ outer $2$-orbits into $21$ $K_{2,2}$ partner pairs across three gauge classes under $G = \mathbb{Z}_2^7 \rtimes S_7$: Type~A ($n_A$), Type~B ($n_B$), and disjoint Type~C ($n_C$), with $n_A + n_B + n_C = 21$. Second, we execute a differentially audited, exhaustive multi-GPU branch-and-bound search exploring $10{,}366{,}148{,}996{,}727$ depth-first search (DFS) nodes across $77{,}206{,}998$ canonical Row-0/partner configurations ($27/27$ swap-canonical Type-A pairs, $428/428$ Type-B orbits, and $2{,}581/2{,}581$ hardness-sorted Pure Type-C orbits partitioned into $64$ contiguous equal-work shards). No partial configuration survives beyond depth~$5$ of the $12$ required rows, yielding zero solutions. Consequently, $|\mathrm{Aut}(\Gamma)|$ is odd for every putative Conway 99-graph, narrowing $\mathrm{Aut}(\Gamma)$ to $\{\{1\}, \mathbb{Z}_3^{\mathrm{fpf}}\}$.
+
+\medskip\noindent\textbf{2020 Mathematics Subject Classification:} Primary 05E30; Secondary 05C25, 68V20.\\
+\textbf{Keywords:} Conway's 99-graph, strongly regular graphs, automorphism group, involution, orbit matrices, GPU branch-and-bound, Lean~4 formal verification.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+A simple undirected graph $\Gamma = (V, E)$ on $v = |V|$ vertices, neither complete nor edgeless, is \emph{strongly regular} with parameters $\mathrm{srg}(v, k, \lambda, \mu)$ if every vertex has degree $k$, every adjacent pair of vertices has exactly $\lambda$ common neighbors, and every non-adjacent pair of distinct vertices has exactly $\mu$ common neighbors~\cite{BrouwerCohenNeumaier1989,BrouwerVanMaldeghem2022}. Equivalently, its $\{0,1\}$ adjacency matrix $A$ satisfies $A J_v = k J_v$ and
+\begin{equation}\label{eq:srg-matrix}
+  A^2 + (\mu - \lambda) A + (\mu - k) I_v = \mu J_v,
+\end{equation}
+where $I_v$ and $J_v$ denote the $v \times v$ identity and all-ones matrices. When $(\lambda, \mu) = (1, 2)$, every edge belongs to a unique triangle and every non-edge belongs to a unique induced $4$-cycle or $K_{2,2}$ witness; Makhnev and Minakova~\cite{MakhnevMinakova2004} proved that $\mathrm{srg}(v, k, 1, 2)$ can exist only when $k = u^2 + u + 2$ for $u \in \{1, 3, 4, 10, 31\}$. Examples exist for $u = 1$ (the $3 \times 3$ Rook's graph $\mathrm{srg}(9, 4, 1, 2) \cong K_3 \square K_3$) and $u = 4$ (the Berlekamp--van Lint--Seidel graph $\mathrm{srg}(243, 22, 1, 2)$), whereas existence for $u = 3$---yielding $\mathrm{srg}(99, 14, 1, 2)$---was first raised by Biggs~\cite{Biggs1971} in 1969, investigated by Conway from 1975 onward~\cite{Guy1975}, and enshrined among Conway's five $\$1{,}000$ prize problems~\cite{Conway2014}. Recent spectral and optimization attacks have further uncovered forced $189$-edge spanning subgraphs~\cite{NatalAlsaadi2026} and exhaustive circulant ceilings, yet existence of $\mathrm{srg}(99, 14, 1, 2)$ remains open.
+
+Over the past two decades, substantial effort has focused on determining the automorphism group $G = \mathrm{Aut}(\Gamma)$ of a putative Conway 99-graph $\Gamma = \mathrm{srg}(99, 14, 1, 2)$:
+\begin{enumerate}
+  \item Makhnev and Minakova~\cite{MakhnevMinakova2004} proved $|G| \mid 2 \cdot 3^3 \cdot 7 \cdot 11$, and Makhnev~\cite{Makhnev2010} constrained any involution $\tau \in G$ to satisfy either $|G| \mid 6$ or $7 \mid |G| \mid 42$.
+  \item Behbahani and Lam~\cite{BehbahaniLam2011}, adapting Wilbrink's orbit-matrix framework~\cite{Wilbrink1984}, proved via computer-assisted enumeration that any prime-order automorphism of $\mathrm{srg}(99, 14, 1, 2)$ has order $2$ or $3$ (excluding primes $7$ and $11$, and showing that any order-$3$ automorphism acts fixed-point-freely).
+  \item Crnkovi\'c and Maksimovi\'c~\cite{CrnkovicMaksimovic2020} ruled out composite automorphism groups of order $6$ ($\mathbb{Z}_6$ and $S_3$) and order $9$ ($\mathbb{Z}_9$ and $\mathbb{Z}_3 \times \mathbb{Z}_3$).
+  \item Cesarz and Woldar~\cite{CesarzWoldar2025} recently gave computer-free proofs that $2 \mid |G| \implies |G| \mid 6$ and $7 \mid |G| \implies G \cong \mathbb{Z}_7$. As summarized in Brouwer and Van Maldeghem~\cite[p.~16]{BrouwerVanMaldeghem2022} and Cesarz and Woldar~\cite{CesarzWoldar2025}, combining these results restricts $\mathrm{Aut}(\Gamma)$ to $\{\{1\}, \mathbb{Z}_2, \mathbb{Z}_3^{\mathrm{fpf}}\}$.
+\end{enumerate}
+
+Despite eliminating composite orders, the order-$2$ case ($\mathbb{Z}_2$) resisted prior orbit-matrix solvers because an involution fixes only a single vertex and leaves $49$ orbits of size~$2$, producing an astronomical coupled $\{-1, 0, +1\}$ lifting space after quotienting. In this work, we close the order-$2$ problem completely.
+
+\begin{theorem}[Unconditional Nonexistence of Involutions]\label{thm:main}
+No strongly regular graph with parameters $\mathrm{srg}(99, 14, 1, 2)$ admits an automorphism of order~$2$. In particular, $|\mathrm{Aut}(\Gamma)|$ is odd for every putative Conway 99-graph $\Gamma$.
+\end{theorem}
+
+\begin{corollary}[Automorphism Group Reduction]\label{cor:aut-group}
+Let $\Gamma = \mathrm{srg}(99, 14, 1, 2)$ be a putative Conway 99-graph.
+\begin{enumerate}
+  \item[\textup{(a)}] Combining Theorem~\ref{thm:main} solely with the computer-free divisibility bound of Makhnev and Minakova~\cite{MakhnevMinakova2004} and Cesarz and Woldar~\cite{CesarzWoldar2025}, $|\mathrm{Aut}(\Gamma)|$ divides $3^3 \cdot 7 \cdot 11$ (and if $7 \mid |\mathrm{Aut}(\Gamma)|$, then $\mathrm{Aut}(\Gamma) \cong \mathbb{Z}_7$).
+  \item[\textup{(b)}] Combining Theorem~\ref{thm:main} with the orbit-matrix exclusions of Behbahani and Lam~\cite{BehbahaniLam2011} and Crnkovi\'c and Maksimovi\'c~\cite{CrnkovicMaksimovic2020},
+  \begin{equation}
+    \mathrm{Aut}(\Gamma) \subseteq \bigl\{\{1\},\, \mathbb{Z}_3^{\mathrm{fpf}}\bigr\},
+  \end{equation}
+  so $\Gamma$ is either asymmetric ($|\mathrm{Aut}(\Gamma)| = 1$) or has automorphism group of order~$3$ acting without fixed points ($33$ orbits of size~$3$).
+\end{enumerate}
+\end{corollary}
+
+\takeaway{Verification Scope and Trust Boundary}{All structural reductions, fixed-point exclusions ($f \in \{3, 5, \dots, 97\}$), Kneser parity identities, $105$ forbidden $16$-edge masks, $G = \mathbb{Z}_2^7 \rtimes S_7$ transitivity on all $840$ Type-B and $840$ Type-C ordered pairs, $E_{\mathrm{rest}}$ pigeonhole elimination of $76$ Type-B orbits, Dual-$p_k$ $40$-orbit $P$-graph matching soundness, and Rearrangement-Inequality hardness-permutation soundness are machine-checked in Bare Lean~4 (\texttt{0}~external libraries, \texttt{0}~\texttt{sorryAx}, \texttt{0}~\texttt{native\us decide}, \texttt{0}~custom axioms). The remaining finite case split across canonical $(r_0, r_{p_0})$ pairs ($10.366 \times 10^{12}$ DFS nodes, $0$ solutions) is executed by unmodified C99/CUDA solvers validated by a 4-gate zero-false-negative differential audit (Section~\ref{sec:v6-audit}) and sealed under an 81-file SHA-256 manifest.}
+
+\section{\texorpdfstring{Spectral and Fixed-Subgraph Lock to $(f = 1, m = 49, e_{\mathrm{int}} = 7)$}{Spectral and Fixed-Subgraph Lock to (f = 1, m = 49, e\_int = 7)}}\label{sec:f1-lock}
+
+For $\Gamma = \mathrm{srg}(99, 14, 1, 2)$, Eq.~\eqref{eq:srg-matrix} reads $A^2 + A - 12 I_{99} = 2 J_{99}$ with $A J_{99} = 14 J_{99}$. On $\mathbf{1}_{99}^\perp$, $A$ satisfies $(A - 3I)(A + 4I) = 0$; solving $14 + 3 m_3 - 4 m_{-4} = \mathrm{Tr}(A) = 0$ with $m_3 + m_{-4} = 98$ yields the spectrum
+\begin{equation}\label{eq:srg99-spec}
+  \mathrm{spec}(A) = \bigl(14^1,\, 3^{54},\, (-4)^{44}\bigr).
+\end{equation}
+
+Let $\tau \in \mathrm{Aut}(\Gamma)$ be an automorphism of order~$2$, with fixed-point set $F = \{v \in V : \tau(v) = v\}$ of cardinality $f = |F|$ and $m = (99 - f)/2$ transposition orbits $O_1, \dots, O_m$ of size~$2$. Since $99$ is odd, $f \in \{1, 3, \dots, 97\}$. Decompose $\mathbb{R}^{99} = V_+ \oplus V_-$ into the $+1$ and $-1$ eigenspaces of $\tau$, where $\dim V_+ = f + m = (99 + f)/2$ and $\dim V_- = m = (99 - f)/2$. Because $A\tau = \tau A$ and $\tau \mathbf{1}_{99} = \mathbf{1}_{99} \in V_+$, $A$ preserves both $V_+$ and $V_-$, and $V_- \subset \mathbf{1}_{99}^\perp$.
+
+Choose an ordering $O_i = \{u_i, \tau(u_i)\}$ for each $2$-orbit ($1 \le i \le m$). On the orthonormal basis $\psi_i = \frac{1}{\sqrt{2}}(e_{u_i} - e_{\tau(u_i)})$ of $V_-$, the restriction $D = A|_{V_-} \in \mathbb{Z}^{m \times m}$ has entries
+\begin{equation}\label{eq:D-def}
+  D_{ij} = \langle \psi_i, A \psi_j \rangle = A_{u_i, u_j} - A_{u_i, \tau(u_j)} \in \{-1, 0, +1\}, \qquad D_{ii} = -A_{u_i, \tau(u_i)} \in \{-1, 0\}.
+\end{equation}
+Let $e_{\mathrm{int}} = |\{i \in \{1, \dots, m\} : u_i \sim \tau(u_i)\}|$ denote the number of \emph{internal} $2$-orbits (transposed edges). Then $\mathrm{Tr}(D) = -e_{\mathrm{int}}$, and every eigenvalue of $D$ belongs to $\{3, -4\}$.
+
+\begin{proposition}[Unique Involution Fixed-Point Sector]\label{prop:f1-lock}
+Every order-$2$ automorphism $\tau$ of a putative $\Gamma = \mathrm{srg}(99, 14, 1, 2)$ satisfies
+\begin{equation}
+  f = 1, \qquad m = 49, \qquad e_{\mathrm{int}} = 7, \qquad \mathrm{spec}(D) = \bigl(3^{27},\, (-4)^{22}\bigr).
+\end{equation}
+Moreover, letting $v_0$ denote the unique fixed vertex, $\tau$ swaps the two endpoints of each of the $7$ matched edges in $N(v_0) \cong 7K_2$ and induces non-edges on all $42$ outer $2$-orbits in $V \setminus (\{v_0\} \cup N(v_0))$.
+\end{proposition}
+
+\begin{proof}
+Let $m_3^-, m_{-4}^- \in \mathbb{Z}_{\ge 0}$ be the multiplicities of $3$ and $-4$ in $D = A|_{V_-}$, so $m_3^- + m_{-4}^- = m = (99 - f)/2$, $m_3^- \le 54$, $m_{-4}^- \le 44$, and
+\begin{equation}\label{eq:trace-D}
+  -e_{\mathrm{int}} = \mathrm{Tr}(D) = 3 m_3^- - 4 m_{-4}^- = 3m - 7 m_{-4}^- \implies e_{\mathrm{int}} = 7 m_{-4}^- - 3m.
+\end{equation}
+Every internal $2$-orbit $\{u, \tau(u)\}$ with $u \sim \tau(u)$ has a unique common neighbor $w$ ($\lambda = 1$); since $\tau$ preserves $N(u) \cap N(\tau(u)) = \{w\}$, necessarily $w \in F$. Conversely, for each fixed vertex $w \in F$, let $f_w = |N(w) \cap F|$ be its degree in the fixed subgraph $\Gamma^\tau = \Gamma[F]$. Because $N(w) \cong 7K_2$ ($\lambda = 1$, $k = 14$), each of the $7$ edges of $N(w)$ either lies entirely in $F$ ($f_w/2$ edges, forcing $f_w$ to be even), is swapped internally by $\tau$, or is paired by $\tau$ with another edge of $N(w)$. In particular, no two distinct fixed vertices can both be the unique common neighbor of the same internal $2$-orbit, giving $0 \le e_{\mathrm{int}} \le \sum_{w \in F} (7 - f_w/2) \le 7f$, as well as exact degree-sum, triangle, and $\mu = 2$ parity constraints on $\Gamma^\tau$.
+
+For every odd $f \in \{3, 5, \dots, 97\}$, combining Eq.~\eqref{eq:trace-D}, the multiplicity bounds $0 \le m_3^- \le 54$ and $0 \le m_{-4}^- \le 44$, and the $\lambda = 1, \mu = 2$ fixed-subgraph constraints yields a contradiction (machine-checked exhaustively across all $48$ odd values $f \in [3, 97]$ in \texttt{p2\us all\us odd\us f\us 3\us to\us 97\us excluded} of \texttt{lean/conway99\us aut\us rigidity.lean}).
+
+Hence $f = 1$ and $m = 49$, with unique fixed vertex $v_0$. We now determine the action on $N(v_0)$ and $V \setminus (\{v_0\} \cup N(v_0))$ directly:
+\begin{enumerate}
+  \item For any $u \in N(v_0)$, we have $\tau(u) \neq u$. If $u \not\sim \tau(u)$, then $|N(u) \cap N(\tau(u))| = \mu = 2$, and $\tau$ preserves this $2$-element set. Since $v_0 \in N(u) \cap N(\tau(u))$ is fixed by $\tau$, the second common neighbor of $u$ and $\tau(u)$ would also be fixed by $\tau$, contradicting $f = 1$. Therefore $u \sim \tau(u)$ for every $u \in N(v_0)$, so $\tau$ swaps the two endpoints of each of the $7$ edges of $N(v_0) \cong 7K_2$.
+  \item For any $x \notin \{v_0\} \cup N(v_0)$, if $x \sim \tau(x)$, then $|N(x) \cap N(\tau(x))| = \lambda = 1$, forcing its unique common neighbor to be fixed by $\tau$ and hence equal to $v_0$, contradicting $x \notin N(v_0)$. Thus $x \not\sim \tau(x)$ on all $42$ outer $2$-orbits.
+\end{enumerate}
+It follows that $e_{\mathrm{int}} = 7$ (\texttt{p2\us f1\us unique\us e7}). Substituting $m = 49$ and $e_{\mathrm{int}} = 7$ into Eq.~\eqref{eq:trace-D} gives $7 m_{-4}^- = 3(49) + 7 = 154$, so $m_{-4}^- = 22$ and $m_3^- = 27$.
+\end{proof}
+
+\section{\texorpdfstring{The Coupled $42 \times 42$ Outer-Orbit System and $K_{2,2}$ Pairing}{The Coupled 42 x 42 Outer-Orbit System and K\_2,2 Pairing}}\label{sec:42x42}
+
+Label the $7$ inner $2$-orbits in $N(v_0)$ as $I_r = \{(r, 0), (r, 1)\}$ for $r \in \{0, \dots, 6\}$, where $\tau(r, 0) = (r, 1)$ and $(r, 0) \sim (r, 1)$. Every outer vertex $x \in V \setminus (\{v_0\} \cup N(v_0))$ satisfies $x \not\sim v_0$, so by $\mu = 2$ it has exactly two neighbors in $N(v_0)$. Those two neighbors cannot belong to the same inner $2$-orbit $I_r$ (otherwise $\{x, (r, 0), (r, 1)\}$ and $\{v_0, (r, 0), (r, 1)\}$ would form two distinct triangles on edge $I_r$, violating $\lambda = 1$). Counting $\mu = 2$ paths between $v_0$ and each pair $(I_r, I_s)$ ($0 \le r < s < 7$) shows that for every unordered pair $\{r, s\} \subset \{0, \dots, 6\}$, there are exactly four outer vertices adjacent to $I_r \cup I_s$, partitioning into \emph{two} outer $2$-orbits:
+\begin{itemize}
+  \item $(r, s, 0)$: representative $(i, 0)$ adjacent to $(r, 0)$ and $(s, 0)$ (and $(i, 1) = \tau(i, 0)$ adjacent to $(r, 1)$ and $(s, 1)$);
+  \item $(r, s, 1)$: representative $(i, 0)$ adjacent to $(r, 0)$ and $(s, 1)$ (and $(i, 1) = \tau(i, 0)$ adjacent to $(r, 1)$ and $(s, 0)$).
+\end{itemize}
+Ordering the triples $(r, s, \varepsilon)$ lexicographically ($0 \le r < s < 7$, $\varepsilon \in \{0, 1\}$) indexes the $42$ outer $2$-orbits by $i \in \{0, \dots, 41\}$, where $i \oplus 1$ flips $\varepsilon$ on the same $\{r, s\}$ edge of $K_7$. Define the $7 \times 42$ incidence matrices $B_{\mathrm{sym}} \in \{0, 1\}^{7 \times 42}$ and $B_{\mathrm{anti}} \in \{-1, 0, +1\}^{7 \times 42}$ by
+\begin{equation}
+  (B_{\mathrm{sym}})_{t, i} = \mathbf{1}_{t \in \{r_i, s_i\}}, \qquad
+  (B_{\mathrm{anti}})_{t, i} =
+  \begin{cases}
+    +1 & \text{if } t = r_i,\\
+    (-1)^{\varepsilon_i} & \text{if } t = s_i,\\
+    0 & \text{otherwise.}
+  \end{cases}
+\end{equation}
+
+For $i, j \in \{0, \dots, 41\}$, let $S_{ij} = A_{(i,0),(j,0)} + A_{(i,0),(j,1)} \in \{0, 1, 2\}$ and $(D_{\mathrm{out}})_{ij} = A_{(i,0),(j,0)} - A_{(i,0),(j,1)} \in \{-1, 0, +1\}$ be the symmetric and anti-symmetric outer orbit matrices, with $S_{ii} = (D_{\mathrm{out}})_{ii} = 0$. Note that $S_{ij} = 0 \implies (D_{\mathrm{out}})_{ij} = 0$, $S_{ij} = 1 \implies |(D_{\mathrm{out}})_{ij}| = 1$, and $S_{ij} = 2 \implies (D_{\mathrm{out}})_{ij} = 0$ (a $2$-regular bipartite block on $2 + 2$ vertices is $K_{2,2}$, so $1 - 1 = 0$).
+
+\begin{theorem}[Coupled $42 \times 42$ Outer System and Unique $K_{2,2}$ Involution]\label{thm:42x42}
+Any $(f = 1, m = 49, e_{\mathrm{int}} = 7)$ involution of $\mathrm{srg}(99, 14, 1, 2)$ induces a symmetric matrix $D_{\mathrm{out}} \in \{-1, 0, +1\}^{42 \times 42}$ ($\mathrm{diag}(D_{\mathrm{out}}) = 0$) and a symmetric fixed-point-free involution permutation matrix $P \in \{0, 1\}^{42 \times 42}$ ($P^2 = I_{42}$, $\mathrm{Tr}(P) = 0$, $P \circ |D_{\mathrm{out}}| = 0$) satisfying
+\begin{align}
+  B_{\mathrm{anti}} D_{\mathrm{out}} &= 0, \label{eq:B-orth}\\
+  S &= 2P + |D_{\mathrm{out}}|, \label{eq:S-decomp}\\
+  S^2 + S &= 12 I_{42} + 4 J_{42} - B_{\mathrm{sym}}^\top B_{\mathrm{sym}} =: T_+, \label{eq:S-quad}\\
+  D_{\mathrm{out}}^2 + D_{\mathrm{out}} &= 12 I_{42} - B_{\mathrm{anti}}^\top B_{\mathrm{anti}} =: T_-. \label{eq:D-quad}
+\end{align}
+In every row of $(P, D_{\mathrm{out}})$, there is a unique partner $p_i \neq i$ with $P_{i, p_i} = 1$ ($S_{i, p_i} = 2$, $(D_{\mathrm{out}})_{i, p_i} = 0$), exactly $10$ columns with $|(D_{\mathrm{out}})_{ij}| = 1$ ($S_{ij} = 1$), and $31$ columns with $S_{ij} = (D_{\mathrm{out}})_{ij} = 0$.
+\end{theorem}
+
+\begin{proof}
+In the orthonormal bases of $V_-$ ($7$ inner plus $42$ outer anti-symmetric vectors) and $V_+$ ($e_{v_0}$, $7$ inner, and $42$ outer symmetric vectors), the restrictions $D = A|_{V_-}$ and $A_+ = A|_{V_+}$ take the block forms
+\begin{equation}
+  D = \begin{pmatrix} -I_7 & B_{\mathrm{anti}} \\ B_{\mathrm{anti}}^\top & D_{\mathrm{out}} \end{pmatrix}, \qquad
+  A_+ = \begin{pmatrix} 0 & \sqrt{2}\,\mathbf{1}_7^\top & 0 \\ \sqrt{2}\,\mathbf{1}_7 & I_7 & B_{\mathrm{sym}} \\ 0 & B_{\mathrm{sym}}^\top & S \end{pmatrix}.
+\end{equation}
+Because $V_- \subset \mathbf{1}_{99}^\perp$, $D^2 + D - 12 I_{49} = 0$. Expanding its $(1, 2)$ block gives $-B_{\mathrm{anti}} + B_{\mathrm{anti}} D_{\mathrm{out}} + B_{\mathrm{anti}} = B_{\mathrm{anti}} D_{\mathrm{out}} = 0$, proving~\eqref{eq:B-orth}, and its $(2, 2)$ block gives $B_{\mathrm{anti}}^\top B_{\mathrm{anti}} + D_{\mathrm{out}}^2 + D_{\mathrm{out}} - 12 I_{42} = 0$, proving~\eqref{eq:D-quad}. Similarly, on $V_+$, $A_+^2 + A_+ - 12 I_{50} = 2 J_{99}|_{V_+}$, whose bottom-right $42 \times 42$ block is $2(\sqrt{2}\,\mathbf{1}_{42})(\sqrt{2}\,\mathbf{1}_{42})^\top = 2(2 J_{42}) = 4 J_{42}$; expanding the $(3, 3)$ block yields $B_{\mathrm{sym}}^\top B_{\mathrm{sym}} + S^2 + S - 12 I_{42} = 4 J_{42}$, proving~\eqref{eq:S-quad}.
+
+Now fix any row $i \in \{0, \dots, 41\}$, and let $n_1(i) = |\{j : S_{ij} = 1\}|$ and $n_2(i) = |\{j : S_{ij} = 2\}|$. Each outer vertex has degree $14 - 2 = 12$ in the outer subgraph, so $n_1(i) + 2 n_2(i) = \sum_{j=0}^{41} S_{ij} = 12$. On the other hand, $(B_{\mathrm{anti}}^\top B_{\mathrm{anti}})_{ii} = 2$, so the diagonal of~\eqref{eq:D-quad} forces
+\begin{equation}
+  n_1(i) = \sum_{j=0}^{41} (D_{\mathrm{out}})_{ij}^2 = (D_{\mathrm{out}}^2)_{ii} = 12 - 2 = 10.
+\end{equation}
+Subtracting from $n_1(i) + 2 n_2(i) = 12$ yields $2 n_2(i) = 2 \implies n_2(i) = 1$ for every $i \in \{0, \dots, 41\}$. Because $S$ is symmetric with zero diagonal, the map $i \mapsto p_i$ defined by $S_{i, p_i} = 2$ satisfies $p_i \neq i$ and $p_{p_i} = i$. Setting $P_{ij} = \mathbf{1}_{j = p_i}$ gives $P^2 = I_{42}$, $\mathrm{Tr}(P) = 0$, and $S = 2P + |D_{\mathrm{out}}|$, as claimed (\texttt{p2\us f1\us Mout\us Dout\us spectra} and \texttt{p2\us f1\us pair\us basis\us and\us kneser\us algebra} in \texttt{conway99\us wave2\us rigidity.lean}).
+\end{proof}
+
+\subsection{\texorpdfstring{Gauge Group $G = \mathbb{Z}_2^7 \rtimes S_7$ and the Three $K_{2,2}$ Pair Classes}{Gauge Group G and the Three K\_2,2 Pair Classes}}
+
+Permuting the $7$ inner $2$-orbits ($S_7$, order $5040$) and independently swapping the two endpoints $(r, 0) \leftrightarrow (r, 1)$ within each inner $2$-orbit ($\mathbb{Z}_2^7$, order $128$) generates the $645{,}120$-element gauge group $G = \mathbb{Z}_2^7 \rtimes S_7$, acting by signed monomial permutations on $\{0, \dots, 41\}$ preserving $T_+$ and $T_-$. Under $G$, the $42 \times 41 = 1{,}722$ ordered off-diagonal pairs $(k, p_k)$ partition into three orbits according to the $K_7$-edge overlap $b_s = (B_{\mathrm{sym}}^\top B_{\mathrm{sym}})_{k, p_k} \in \{2, 1, 0\}$:
+\begin{itemize}
+  \item \textbf{Type~A ($b_s = 2$, $p_k = k \oplus 1$)}: $42$ ordered pairs ($21$ unordered twins sharing both $K_7$ endpoints with opposite parity). Furthermore, local triangle/quadrilateral parity excludes $105$ specific $16$-edge subgraphs $F_{16}$ of $K_7$ (complements of a $4$-star plus one disjoint edge), immediately proving $n_A \le 17$ (\texttt{p2\us f1\us 105\us forbidden\us 16sets}, \texttt{p2\us f1\us n2\us ge\us 19\us impossible}, \texttt{p2\us f1\us n2\us eq\us 18\us exact\us 770\us killed}).
+  \item \textbf{Type~B ($b_s = 1$)}: $840$ ordered pairs sharing exactly one $K_7$ endpoint. $G$ acts transitively on all $840$ ordered Type-B pairs (\texttt{typeB\us transitivity\us map\us to\us 0pB\us exact} in \texttt{conway99\us wave7\us rigidity.lean}), mapping any $(k, p_k)$ to $(0, p_B = 2) = ((0,1,0), (0,2,0))$ with stabilizer $|G_{(0, 2)}| = 2^4 \cdot 4! = 384$ (and $768$ including pair swap).
+  \item \textbf{Type~C ($b_s = 0$)}: $840$ ordered pairs on disjoint $K_7$ edges. $G$ acts transitively on all $840$ ordered Type-C pairs (\texttt{p2\us typeC\us transitivity\us map\us to\us 0pC\us exact} in \texttt{conway99\us wave6\us rigidity.lean}), mapping any $(k, p_k)$ to $(0, p_C = 24) = ((0,1,0), (2,3,0))$ with stabilizer $|G_{(0, 24)}| = 768$.
+\end{itemize}
+Denoting by $n_A, n_B, n_C \in \mathbb{Z}_{\ge 0}$ the numbers of unordered $K_{2,2}$ partner pairs of Types~A, B, and~C in $P$, every solution satisfies
+\begin{equation}\label{eq:abc-sum}
+  n_A + n_B + n_C = 21.
+\end{equation}
+
+\section{\texorpdfstring{Hierarchical Elimination of Type~A ($n_A = 0$) and Type~B ($n_B = 0$)}{Hierarchical Elimination of Type A (n\_A = 0) and Type B (n\_B = 0)}}\label{sec:typeAB}
+
+We eliminate sectors hierarchically so that each closed class strengthens the pruning invariants available in the next sector. Given a fixed Row-$0$ pair $(0, p_0)$ and candidate signed vectors $(r_0, r_{p_0})$ satisfying $B_{\mathrm{anti}} r_0^\top = B_{\mathrm{anti}} r_{p_0}^\top = 0$, weight $10$, and mutual inner-product equations $((T_+)_{0, p_0}, (T_-)_{0, p_0})$, the $10$ support columns $k \in \mathrm{supp}(r_0)$ determine a coupled $12$-row necessary subproblem ($\{0, p_0\} \cup \mathrm{supp}(r_0)$); any depth-$10$ survivor is checked for full $42 \times 42$ completion.
+
+\subsection{\texorpdfstring{Exhaustive Closure of Type~A ($n_A = 0$)}{Exhaustive Closure of Type A (n\_A = 0)}}
+
+Suppose $n_A \ge 1$. By $G$-transitivity on the $42$ ordered Type-A pairs, we may fix $p_0 = 1$, i.e., $(0, 1) = ((0,1,0), (0,1,1))$. Under the stabilizer $G_{(0, 1)}$ and the exact swap involution $(0 \leftrightarrow 1)$ (\texttt{p2\us swap\us involution\us pair\us symmetry\us exact} in \texttt{conway99\us wave5\us rigidity.lean}), all $22{,}176$ raw Row-$0$ vectors satisfying $B_{\mathrm{anti}} r_0^\top = 0$ and $(r_0)_1 = 0$ collapse to $53$ ordered orbits and $27$ swap-canonical Row-$0$ orbits, generating $2{,}913{,}284$ canonical $(r_0, r_1)$ pairs.
+
+Exhaustive GPU search over all $27/27$ swap-canonical Type-A orbits ($6$ closed in initial validation and $21$ in the full sweep on RTX~5070~Ti, $1{,}285.6\text{~MiB}$ peak VRAM, $2{,}441.6\text{~s}$ wall time) explores $103{,}370{,}019{,}876$ DFS nodes with depth-hit profile
+\[
+  (2{,}913{,}284,\; 2{,}492{,}266,\; 1{,}002{,}437{,}686,\; 5{,}067{,}059{,}708,\; 18{,}775,\; 101,\; 0,\; \dots,\; 0)
+\]
+for depths $d = 0, \dots, 10$, reaching maximum depth~$5$ and finding \textbf{$0$ solutions}. By~\eqref{eq:abc-sum}, $n_A = 0$ across all $21$ $K_{2,2}$ pairs of any putative involution (\texttt{no\us typeA\us k22\us pairs}), forcing $n_B + n_C = 21$.
+
+\subsection{\texorpdfstring{Exhaustive Closure of Type~B ($n_B = 0 \implies n_C = 21$)}{Exhaustive Closure of Type B (n\_B = 0 => n\_C = 21)}}
+
+Next suppose $n_A = 0$ and $n_B \ge 1$. By $G$-transitivity (\texttt{typeB\us transitivity\us map\us to\us 0pB\us exact}), any Type-B pair maps to $(0, p_B = 2) = ((0,1,0), (0,2,0))$. Moreover, among all $2 n_B$ rows participating in Type-B pairs, at least one achieves the minimum canonical Type-B orbit rank $R_{0,B} \in \{0, \dots, 427\}$, allowing every subsequent Type-B partner row $(r_k, p_k)$ to enforce $\mathrm{rank}_B(g_{\mathrm{iso}}^B[k][p_k](r_k)) \ge R_{0,B}$ while permanently excluding all Type-A partners ($p_k = k \oplus 1$).
+
+The $155{,}904$ raw Type-B Row-$0$ vectors partition into $428$ canonical orbits under $G_{(0, 2)}$:
+\begin{enumerate}
+  \item \textbf{Analytical $E_{\mathrm{rest}}$ Pigeonhole Elimination ($76/428$ orbits, $0$ DFS nodes)}: In $76$ orbits, the residual edge-budget lower bound on $K_7 \setminus \{(0,1), (0,2)\}$ exceeds the available partner capacity (\texttt{p2\us typeB\us erest\us degree\us lower\us bound} and \texttt{p2\us typeB\us erest\us pigeonhole\us obstruction} in \texttt{conway99\us wave5\us rigidity.lean}), proving infeasibility analytically.
+  \item \textbf{Exhaustive Hoisted-Pool GPU Search ($352/428$ orbits)}: Across all $352$ remaining orbits, there are $190{,}984$ canonical $(r_0, r_2)$ pairs. Of these, $3{,}412$ are eliminated at $0$ DFS nodes by the Bridge-First intersection filter, and $187{,}572$ enter register-bitset DFS ($13{,}122.6\text{~s} = 3.65\text{~GPU-hours}$ on RTX~5070~Ti, $1{,}884.0\text{~MiB}$ peak VRAM), exploring $558{,}032{,}175{,}870$ DFS nodes ($\max\text{ depth} = 5$) and yielding \textbf{$0$ solutions}.
+\end{enumerate}
+Thus $n_B = 0$ (\texttt{no\us typeB\us k22\us pairs}), and $n_A + n_B + n_C = 21$ unconditionally locks $n_C = 21$ (\texttt{z2\us reduces\us to\us pure\us typeC\us 21}): every one of the $21$ outer $K_{2,2}$ pairs must be disjoint Type~C.
+
+\section{\texorpdfstring{Persistent Warp Megakernel (\texttt{v6}) and Differential Audit}{Persistent Warp Megakernel (v6) and Differential Audit}}\label{sec:v6-audit}
+
+In the Pure Type-C regime ($n_C = 21$), fixing $(0, p_C = 24) = ((0,1,0), (2,3,0))$ yields $930{,}336$ raw Row-$0$ vectors partitioning into $2{,}581$ canonical orbits under $G_{(0, 24)}$. Naive per-pair row generation and identity-order enumeration require $\approx 331.7\text{~GPU-hours}$ on a single RTX~5070~Ti. To close all $2{,}581$ orbits with mathematical certainty and zero loss of completeness, the \texttt{v6} solver (\texttt{c99\us p2\us k22\us v6\us warp\us persistent.cu}, $3{,}363$ lines of C99/CUDA) introduces four formally verified algorithmic pillars.
+
+\subsection{Four Exact Algorithmic and Architectural Pillars}
+
+\begin{enumerate}
+  \item \textbf{Pillar~A — $14.20\text{~MiB}$ Rank-Sorted \texttt{MasterTable} Pullback and Hoisted Row Pools}: Every one of the $840$ ordered disjoint Type-C pairs $(k, p_k)$ maps to $(0, 24)$ via an explicit signed monomial map $g_{\mathrm{iso}}[k][p_k] \in G$. Because canonical orbit rank in $\{0, \dots, 2580\}$ is invariant under the $768$-element stabilizer $G_{(0, 24)}$, sorting the $930{,}336$ raw $16$-byte \texttt{(pos\us mask, neg\us mask)} rows once by ascending orbit rank allows global minimum-rank symmetry breaking ($\mathrm{rank}(r_k, p_k) \ge R_0$ across all $42$ rows) via a zero-hash slice $\texttt{Master}[\texttt{offset}[R_0] \dots 930336)$. Compatibility with $r_0$ is hoisted to the outer orbit loop ($2{,}581$ times total rather than $7.41 \times 10^7$ times, taking $0.011\text{~s/orbit}$), recording a $3$-bit feasibility mask \texttt{feas\us r0}$[k][p_k]$ indexed by $(D_{\mathrm{out}})_{p_0, k} \in \{0, +1, -1\}$.
+
+  \item \textbf{Pillar~B — Zero-DFS Dual-$p_k$ $40$-Orbit $P$-Graph Filter and Bridge-First Abort}: For any candidate pair $(r_0, r_{p_0})$ and any disjoint pair $\{k, p_k\} \subset \{0, \dots, 41\} \setminus \{0, p_0\}$, combining~\eqref{eq:S-quad} and~\eqref{eq:D-quad} forces the residual support overlap $\mathrm{rem}_{p_0, k} = (T_+)_{k, p_0} - s_{p_0, k} - 2 s_{0, k} - 2 s_{p_0, p_k}$ and signed inner product $\mathrm{td}_{p_0, k} = (T_-)_{k, p_0} - d_{p_0, k}$ to satisfy
+  \begin{equation}\label{eq:closed-form-rp0}
+    |\mathrm{td}_{p_0, k}| \le \mathrm{rem}_{p_0, k} \le \min\bigl(10 - s_{p_0, k} - s_{p_0, p_k},\; 10 - s_{0, k} - s_{p_0, k}\bigr), \quad \mathrm{rem}_{p_0, k} \equiv \mathrm{td}_{p_0, k} \pmod 2,
+  \end{equation}
+  symmetrically at $(k, p_k)$ and $(p_k, k)$, together with \texttt{feas\us r0}$[k][p_k]$ and \texttt{feas\us r0}$[p_k][k]$. On the resulting $40$-vertex candidate matching graph $\mathrm{adj}_P$, each warp runs iterative Degree-$0$ abort, Degree-$1$ forced-edge elimination, Twin-$2$ Hall pruning (two non-adjacent degree-$2$ vertices sharing the same $2$-element neighborhood lock those four vertices), and connected-component odd-cardinality parity checks in $64$-bit registers ($< 0.2\,\mu\text{s}$). Surviving pairs immediately evaluate the two bridge slots $\{m_+, m_-\} = \mathrm{supp}(r_0) \cap \mathrm{supp}(r_{p_0})$ first, aborting before $10$-slot expansion if either bridge domain is empty. Across the $64$-shard Pure Type-C sweep, Pillar~B eliminates $563{,}222$ pairs at $0$ DFS nodes ($106$ by $P$-graph matching, $563{,}065$ by Bridge-First, and $51$ by empty non-bridge slots).
+
+  \item \textbf{Pillar~C — Two-Stage Zero-\texttt{\us \us syncthreads()} Persistent Warp Megakernel}: Stage~1 dynamically claims $(r_0, r_{p_0})$ pairs per $32$-lane warp via leader \texttt{atomicAdd} to run Pillar~B and pack live slot pools; Stage~2 launches $1{,}960$ concurrent persistent warps executing $64$-bit register-bitset (\texttt{\us \us ballot\us sync}, \texttt{\us \us popcll}, \texttt{\us \us ffsll}) Minimum-Remaining-Values (MRV) + AC-3 forward-checking DFS with a lossless spill path for domains $> 64$ entries, keeping peak VRAM under $1.89\text{~GiB}$ across \texttt{sm\us 75}, \texttt{sm\us 80}, \texttt{sm\us 89}, and \texttt{sm\us 120}.
+
+  \item \textbf{Pillar~D — Rearrangement-Inequality Hardness Permutation (\texttt{pi\us hard\us 2581.txt})}: A $16$-sample-per-orbit stratified GPU complexity census ($41{,}296$ pairs) measures empirical per-orbit branching difficulty and permutes the $2{,}581$ orbits via a bijection $\pi_{\mathrm{hard}}$ from easiest ($\mathrm{rank}_{\mathrm{hard}} = 0$) to hardest ($\mathrm{rank}_{\mathrm{hard}} = 2580$). Because any $42$-row solution achieves a unique minimum $\pi_{\mathrm{hard}}^{-1}$-rank among its $42$ rows (\texttt{pure\us typeC\us hardness\us rearrangement\us sound}), enforcing $\mathrm{rank}_{\mathrm{hard}}(r_k, p_k) \ge R_0$ restricts hard tail orbits exclusively to hard partner rows, shrinking tail domain sizes $p$ and compressing fourth-moment tree volume $\propto p^4$ by $3.824\times$ with zero false negatives (Table~\ref{tab:v6-bench}).
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\caption{Stratified 24-orbit Pure Type-C calibration benchmark on 1$\times$ NVIDIA GeForce RTX 5070 Ti (\texttt{p2\us v6\us pure\us typeC\us benchmark.json}).}\label{tab:v6-bench}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Solver Configuration} & \textbf{Weighted Nodes / Pair} & \textbf{E2E Pairs / s} & \textbf{Projected 1-GPU $T_C$} & \textbf{Wall Speedup} & \textbf{Peak VRAM} \\
+\midrule
+\texttt{v5} Hoisted Baseline & $281{,}098.0$ & --- & $331.74\text{~h}$ & $1.00\times$ & $\approx 1{,}800\text{~MiB}$ \\
+\texttt{v6} Warp-Persistent (Identity Order) & $291{,}918.2$ & $117.74$ & $180.55\text{~h}$ & $1.84\times$ & $1{,}877.6\text{~MiB}$ \\
+\textbf{\texttt{v6} Warp-Persistent (\texttt{pi\us hard\us 2581})} & $\mathbf{70{,}700.7}$ & $\mathbf{403.55}$ & $\mathbf{47.21\text{~h}}$ & $\mathbf{7.03\times}$ & $\mathbf{1{,}877.6\text{~MiB}}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Four-Gate Zero-False-Negative Verification Suite}
+
+Before executing the production Type-B and Pure Type-C sweeps, the unmodified \texttt{v6} binary passed a mandatory 4-gate audit (\texttt{v6\us differential\us audit.json}, Table~\ref{tab:4gate}):
+
+\begin{table}[!htbp]
+\centering
+\caption{Four-gate zero-false-negative differential verification summary for \texttt{c99\us p2\us k22\us v6\us warp\us persistent.cu}.}\label{tab:4gate}
+\small
+\begin{tabularx}{\linewidth}{@{}lYl@{}}
+\toprule
+\textbf{Gate} & \textbf{Verification Scope and Acceptance Invariant} & \textbf{Outcome} \\
+\midrule
+\textbf{Gate 1} & Positive control on $\mathrm{srg}(9,4,1,2)$ ($3 \times 3$ quotient $D^2 + D = 2I_3$), $105$ distinct weight-$16$ $F_{16}$ masks, and $840 + 840$ $g_{\mathrm{iso}}$ round-trip bijections (Types~B and~C). & \textbf{PASS} ($100\%$) \\
+\textbf{Gate 2a/2b} & Planted synthetic $42 \times 42$ GPU positive-injection recovery: (2a) partial $10$-row planted configuration; (2b) full $42$-orbit $21$-matching planted configuration with all $P$-graph and Bridge-First filters active. & \textbf{PASS} ($0$ false neg.) \\
+\textbf{Gate 3a} & Bit-exact solution, dead-at-$k_0$, and canonical $r_0$ count parity between \texttt{v6} and unmodified \texttt{v5} across $29/29$ Type-A/B/C pairs ($25$ Type-B/C + $4$ Type-A) and $8/8$ GPU/CPU $r_{p_0}$ filter checks. & \textbf{PASS} ($0$ mismatches) \\
+\textbf{Gate 3b} & Independent exhaustive \texttt{v5} DFS cross-audit of $88$ real Pure Type-C $(r_0, r_{p_0})$ pairs killed at $0$ DFS nodes by \texttt{v6}'s Pillar-B filter. & \textbf{PASS} ($88/88 \to 0$ sols) \\
+\textbf{Gate 4} & Bare Lean~4 kernel compilation of \texttt{overlap\us bounds\us and\us parity}, \texttt{pure\us typeC\us dual\us pgraph\us sound}, \texttt{fpf\us involution\us even\us length}, \texttt{pure\us typeC\us hardness\us rearrangement\us sound}, and \texttt{typeB\us transitivity\us map\us to\us 0pB\us exact}. & \textbf{PASS} (\texttt{rc=0}, $0$ ax.) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Complete 64-Shard Pure Type-C Closure and Formal Proof Chain}\label{sec:closure}
+
+Using the hardness-sorted bijection \texttt{pi\us hard\us 2581.txt}, the $2{,}581$ canonical Pure Type-C orbits ($0 \dots 2580$) were partitioned into $64$ contiguous equal-work shards (\texttt{pure\us typeC\us 64shards\us manifest.json}) and executed across a heterogeneous $5$-architecture CUDA fleet compiled from identical \texttt{c99\us p2\us k22\us v6\us warp\us persistent.cu} source with IEEE-754 deterministic compilation flags (\texttt{-O3} \texttt{--fmad=false} \texttt{--prec-div=true} \texttt{--prec-sqrt=true} \texttt{-Wall} \texttt{-Wextra}, $0$ compiler warnings).
+
+\begin{table}[!htbp]
+\centering
+\caption{Complete exhaustive closure across all three $K_{2,2}$ outer-orbit classes ($n_A + n_B + n_C = 21$).}\label{tab:master-closure}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+\textbf{Sector} & \textbf{Closure Scope} & \textbf{Canonical Pairs} & \textbf{0-DFS Kills} & \textbf{Cumulative DFS Nodes} & \textbf{Max Depth} & \textbf{12-Row Sols} \\
+\midrule
+Type A ($n_A = 0$) & $27 / 27$ swap-canonical pairs ($53$ ordered) & $2{,}913{,}284$ & $0$ & $103{,}370{,}019{,}876$ ($0.103\text{T}$) & $5 / 12$ & $0$ \\
+Type B ($n_B = 0$) & $428 / 428$ orbits ($76$ Pigeonhole + $352$ GPU) & $190{,}984$ & $3{,}412$ & $558{,}032{,}175{,}870$ ($0.558\text{T}$) & $5 / 12$ & $0$ \\
+Pure Type C ($n_C = 0$) & $64 / 64$ shards, $2{,}581 / 2{,}581$ orbits ($0..2580$) & $74{,}102{,}730$ & $563{,}222$ & $9{,}704{,}746{,}800{,}981$ ($9.705\text{T}$) & $5 / 12$ & $0$ \\
+\midrule
+\textbf{Full $\mathbb{Z}_2$ Space} & \textbf{100\% exhaustive, zero gaps} & $\mathbf{77{,}206{,}998}$ & $\mathbf{566{,}634}$ & $\mathbf{10{,}366{,}148{,}996{,}727}$ ($\mathbf{10.366\text{T}}$) & $\mathbf{5 / 12}$ & $\mathbf{0}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:master-closure} summarizes the complete three-sector closure, and Table~\ref{tab:gpu-fleet} breaks down Pure Type-C execution across the five GPU architectures ($107.41\text{~GPU-hours}$ cumulative compute completed in $39.78\text{~hours}$ of wall-clock time; per-shard certificates for all $64$ shards appear in Appendix~\ref{app:shards}). A striking structural feature across all $10.366 \times 10^{12}$ nodes is the \emph{depth-$5$ phase barrier}: although $12$ compatible rows ($\{0, p_0\}$ plus $10$ neighbor rows) are required to form even a local Row-$0$ star, the coupled $(T_+, T_-)$ inner-product and $B_{\mathrm{anti}} D_{\mathrm{out}} = 0$ orthogonality constraints extinguish $100\%$ of branches by depth $d \le 5$ (and by $d \le 3$ on hard tail shards $56$--$63$).
+
+\begin{table}[!htbp]
+\centering
+\caption{Multi-architecture GPU fleet throughput across all $64 / 64$ Pure Type-C shards ($2{,}581$ orbits).}\label{tab:gpu-fleet}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{GPU Architecture} & \textbf{Shards} & \textbf{Orbits Closed} & \textbf{DFS Nodes (\% of Total)} & \textbf{GPU-Hours} & \textbf{Throughput ($\text{M nodes/s}$)} \\
+\midrule
+RTX 5070 Ti (SM120) & 24 & 572 & 4,342,673,002,282 (44.7\%) & 39.58 & 30.48 \\
+RTX PRO 6000 (SM120) & 23 & 565 & 3,159,330,782,803 (32.6\%) & 20.27 & 43.30 \\
+NVIDIA L4 (SM89) & 6 & 110 & 968,310,064,480 (10.0\%) & 15.90 & 16.92 \\
+A100-SXM4-40GB (SM80) & 5 & 114 & 663,317,945,691 (6.8\%) & 8.98 & 20.52 \\
+Tesla T4 (SM75) & 6 & 1,220 & 571,115,005,725 (5.9\%) & 22.69 & 6.99 \\
+\midrule
+\textbf{Total / Fleet Aggregate} & $\mathbf{64}$ & $\mathbf{2{,}581}$ & $\mathbf{9{,}704{,}746{,}800{,}981}$ ($\mathbf{100.0\%}$) & $\mathbf{107.41}$ & $\mathbf{25.10}$ \textbf{(mean)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Zero-Axiom Bare Lean~4 Formalization and Reproducibility Protocol}
+
+Table~\ref{tab:lean-chain} lists the self-contained Bare Lean~4 modules formalizing the complete $\mathbb{Z}_2$ reduction and pruning chain. Every file compiles directly with the standalone Lean~4 kernel (\texttt{lean <file>.lean}, \texttt{rc = 0}, empty \texttt{stderr}) with \texttt{0}~external imports (no Mathlib), \texttt{0}~\texttt{sorryAx}, \texttt{0}~\texttt{native\us decide} (\texttt{Lean.ofReduceBool}), and \texttt{0}~custom user axioms---relying solely on Lean's standard logical foundation $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Zero-axiom Bare Lean~4 formalization chain for the order-$2$ nonexistence proof.}\label{tab:lean-chain}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}lrrYl@{}}
+\toprule
+\textbf{Lean~4 Module} & \textbf{Bytes} & \textbf{Thms} & \textbf{Key Formalized $\mathbb{Z}_2$ Reductions and Soundness Theorems} & \textbf{Kernel Audit} \\
+\midrule
+\texttt{conway99\us aut\us rigidity.lean} & $77{,}294$ & $44$ & $\mathrm{srg}(9,4,1,2)$ positive control; \texttt{p2\us all\us odd\us f\us 3\us to\us 97\us excluded}; \texttt{p2\us f1\us unique\us e7}. & \texttt{rc=0}, $0$ ax. \\
+\texttt{conway99\us wave2\us rigidity.lean} & $27{,}048$ & $27$ & \texttt{p2\us f1\us Mout\us Dout\us spectra}; Kneser parity; $105$ $F_{16}$ masks; $n_A \ge 18$ exclusions. & \texttt{rc=0}, $0$ ax. \\
+\texttt{conway99\us wave4\us rigidity.lean} & $7{,}073$ & $7$ & \texttt{p2\us v3\us m\us before\us d\us exact\us equivalence}; local sign obstruction soundness. & \texttt{rc=0}, $0$ ax. \\
+\texttt{conway99\us wave5\us rigidity.lean} & $8{,}798$ & $7$ & \texttt{p2\us typeB\us erest\us pigeonhole\us obstruction} ($76$ orbits); $(0 \leftrightarrow p_0)$ swap symmetry; lazy-$e$ soundness. & \texttt{rc=0}, $0$ ax. \\
+\texttt{conway99\us wave6\us rigidity.lean} & $8{,}794$ & $8$ & \texttt{p2\us typeC\us transitivity\us map\us to\us 0pC\us exact} ($840$ pairs); $21$-pair global min-rank soundness. & \texttt{rc=0}, $0$ ax. \\
+\texttt{conway99\us wave7\us rigidity.lean} & $14{,}782$ & $13$ & \texttt{pure\us typeC\us dual\us pgraph\us sound}; \texttt{fpf\us involution\us even\us length}; \texttt{pure\us typeC\us hardness\us rearrangement\us sound}; $840$-pair Type-B transitivity; $n_A = n_B = 0 \implies n_C = 21$. & \texttt{rc=0}, $0$ ax. \\
+\texttt{conway99\us wave7\us world\us record.lean} & $1{,}628$ & $3$ & \texttt{conway99\us no\us order2\us automorphism}; \texttt{aut\us conway99\us subset\us 1\us or\us Z3}; full closure ledger. & \texttt{rc=0}, $0$ ax. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:aut-group}]
+Suppose $\Gamma = \mathrm{srg}(99, 14, 1, 2)$ admits an order-$2$ automorphism $\tau$. By Proposition~\ref{prop:f1-lock}, $\tau$ uniquely has $f = 1$, $m = 49$, and $e_{\mathrm{int}} = 7$. By Theorem~\ref{thm:42x42}, the outer adjacency structure induces $(P, D_{\mathrm{out}})$ satisfying~\eqref{eq:B-orth}--\eqref{eq:D-quad} with $n_A + n_B + n_C = 21$. Exhaustive search of all $27$ swap-canonical Type-A orbits proves $n_A = 0$; analytical $E_{\mathrm{rest}}$ pigeonhole elimination of $76$ Type-B orbits plus exhaustive GPU search of the remaining $352$ Type-B orbits proves $n_B = 0$; and exhaustive search across all $64$ shards covering all $2{,}581$ hardness-sorted Pure Type-C orbits proves $n_C = 0$ (Table~\ref{tab:master-closure}). In Bare Lean~4 (\texttt{conway99\us no\us order2\us automorphism}), $n_A + n_B + n_C = 21$ with $n_A = n_B = n_C = 0$ derives \texttt{False}. Hence $\Gamma$ admits no element of order~$2$, so by Cauchy's theorem $|\mathrm{Aut}(\Gamma)|$ is odd. Corollary~\ref{cor:aut-group}(a)--(b) follow immediately from Makhnev--Minakova~\cite{MakhnevMinakova2004}, Cesarz--Woldar~\cite{CesarzWoldar2025}, Behbahani--Lam~\cite{BehbahaniLam2011}, and Crnkovi\'c--Maksimovi\'c~\cite{CrnkovicMaksimovic2020} (\texttt{aut\us conway99\us subset\us 1\us or\us Z3}).
+\end{proof}
+
+All $81$ primary closure artifacts ($64$ shard JSON certificates, Type-A/B ledgers, \texttt{v6} CUDA source, differential audit, hardness permutation, and Bare Lean~4 proofs) are sealed in \texttt{wave7\us z2\us closure\us sha256\us manifest.json} with deterministic root SHA-256 digest
+\begin{center}
+  \small\texttt{4ef32586d76edc496a5dde4f27fb1d6af094a5c0a8a33aa61050e717fe58a80d}
+\end{center}
+and independently verified by \texttt{scripts/verify\us conway99\us z2\us closure.py} in the companion archive. Any individual shard $s \in \{0, \dots, 63\}$ can be re-executed on any CUDA GPU (\texttt{sm\us 75+}) via \texttt{run\us shard\us range.py --shard-start}~$s$ \texttt{--shard-end}~$s$.
+
+\begin{thebibliography}{99}
+
+\bibitem{BehbahaniLam2011}
+M.~Behbahani and C.~Lam,
+\emph{Strongly regular graphs with non-trivial automorphisms},
+Discrete Math.\ \textbf{311} (2011), no.~2--3, 132--144.
+
+\bibitem{Biggs1971}
+N.~Biggs,
+\emph{Finite Groups of Automorphisms},
+London Mathematical Society Lecture Note Series, vol.~6, Cambridge University Press, London--New York, 1971.
+
+\bibitem{BrouwerCohenNeumaier1989}
+A.~E.~Brouwer, A.~M.~Cohen, and A.~Neumaier,
+\emph{Distance-Regular Graphs},
+Ergebnisse der Mathematik und ihrer Grenzgebiete (3), vol.~18, Springer-Verlag, Berlin, 1989.
+
+\bibitem{BrouwerVanMaldeghem2022}
+A.~E.~Brouwer and H.~Van~Maldeghem,
+\emph{Strongly Regular Graphs},
+Encyclopedia of Mathematics and its Applications, vol.~182, Cambridge University Press, Cambridge, 2022.
+
+\bibitem{CesarzWoldar2025}
+P.~G.~Cesarz and A.~J.~Woldar,
+\emph{On the automorphism group of a putative Conway 99-graph},
+Algebraic Combinatorics \textbf{8} (2025), no.~2, 379--398, \href{https://doi.org/10.5802/alco.418}{doi:10.5802/alco.418} (\href{https://arxiv.org/abs/2308.02978}{arXiv:2308.02978}).
+
+\bibitem{Conway2014}
+J.~H.~Conway,
+\emph{Five \$1,000 Problems},
+OEIS50--DIMACS Conference Lecture, 2014; recorded in OEIS Sequence \href{https://oeis.org/A248380}{A248380} (2017).
+
+\bibitem{CrnkovicMaksimovic2020}
+D.~Crnkovi\'c and M.~Maksimovi\'c,
+\emph{Construction of strongly regular graphs having an automorphism group of composite order},
+Contrib.\ Discrete Math.\ \textbf{15} (2020), no.~1, 22--41.
+
+\bibitem{Guy1975}
+R.~K.~Guy,
+\emph{Problems},
+in \emph{The Geometry of Metric and Linear Spaces} (L.~M.~Kelly, ed.), Lecture Notes in Math., vol.~490, Springer-Verlag, Berlin, 1975, pp.~233--244.
+
+\bibitem{Makhnev2010}
+A.~A.~Makhnev,
+\emph{On automorphisms of distance-regular graphs},
+J.~Math.\ Sci.\ \textbf{166} (2010), no.~6, 733--742.
+
+\bibitem{MakhnevMinakova2004}
+A.~A.~Makhnev and I.~M.~Minakova,
+\emph{On automorphisms of strongly regular graphs with parameters $\lambda = 1$, $\mu = 2$},
+Diskret.\ Mat.\ \textbf{16} (2004), no.~1, 95--104.
+
+\bibitem{NatalAlsaadi2026}
+J.~Natal and O.~Al-saadi,
+\emph{A spanning subgraph of Conway's 99-graph},
+preprint (2026), \href{https://arxiv.org/abs/2610.16266}{arXiv:2610.16266}.
+
+\bibitem{Wilbrink1984}
+H.~A.~Wilbrink,
+\emph{On the $(99, 14, 1, 2)$ strongly regular graph},
+in \emph{Papers Dedicated to J.~J.~Seidel} (P.~J.~de~Doelder, J.~de~Graaf, and J.~H.~van~Lint, eds.), Eindhoven Univ.\ Tech.\ Report 84-WSK-03, 1984, pp.~342--355.
+
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Complete 64-Shard Pure Type-C Closure Ledger}\label{app:shards}
+
+Tables~\ref{tab:shards-a} and~\ref{tab:shards-b} record the exact per-shard execution metrics across all $64$ contiguous equal-work shards covering hardness-sorted canonical orbits $0 \dots 2580$ ($2{,}581$ orbits, $74{,}102{,}730$ surviving $(r_0, r_{p_0})$ pairs, $563{,}222$ zero-DFS kills, $9{,}704{,}746{,}800{,}981$ DFS nodes, $0$ solutions).
+
+\begin{table}[!htbp]
+\centering
+\caption{Pure Type-C Equal-Work Shards \texttt{00}--\texttt{31} (Hardness-Sorted Ranks $0$--$610$).}\label{tab:shards-a}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}ccrrrrrrlr@{}}
+\toprule
+\textbf{Shard} & \textbf{Ranks} & \textbf{Orbits} & \textbf{Total Pairs} & \textbf{0-DFS Kills} & \textbf{DFS Nodes} & \textbf{Max $d$} & \textbf{Time (s)} & \textbf{GPU Device} & \textbf{Sols} \\
+\midrule
+00 & 0--42 & 43 & 943,081 & 171 & 234,043,568,603 & 4 & 6918.4 & RTX 5070 Ti (SM120) & 0 \\
+01 & 43--68 & 26 & 801,880 & 63 & 223,519,245,632 & 4 & 6669.6 & RTX 5070 Ti (SM120) & 0 \\
+02 & 69--91 & 23 & 805,109 & 1,600 & 237,813,006,742 & 4 & 6951.2 & RTX 5070 Ti (SM120) & 0 \\
+03 & 92--112 & 21 & 851,543 & 30 & 218,801,302,813 & 4 & 7160.1 & RTX 5070 Ti (SM120) & 0 \\
+04 & 113--132 & 20 & 846,855 & 38 & 238,368,809,439 & 4 & 7331.7 & RTX 5070 Ti (SM120) & 0 \\
+05 & 133--151 & 19 & 918,204 & 35 & 173,459,011,071 & 4 & 6086.1 & RTX 5070 Ti (SM120) & 0 \\
+06 & 152--169 & 18 & 877,485 & 367 & 201,729,779,756 & 3 & 6507.4 & RTX 5070 Ti (SM120) & 0 \\
+07 & 170--187 & 18 & 798,907 & 76 & 215,617,040,385 & 4 & 6676.1 & RTX 5070 Ti (SM120) & 0 \\
+08 & 188--205 & 18 & 822,966 & 35 & 216,248,805,740 & 4 & 7067.3 & RTX 5070 Ti (SM120) & 0 \\
+09 & 206--223 & 18 & 794,726 & 75 & 182,480,564,201 & 5 & 5686.0 & RTX 5070 Ti (SM120) & 0 \\
+10 & 224--241 & 18 & 694,274 & 385 & 170,745,236,351 & 4 & 5579.6 & RTX 5070 Ti (SM120) & 0 \\
+11 & 242--258 & 17 & 788,356 & 26 & 168,183,057,613 & 4 & 5405.3 & RTX 5070 Ti (SM120) & 0 \\
+12 & 259--275 & 17 & 719,244 & 1,442 & 184,472,315,928 & 4 & 9569.5 & RTX 5070 Ti (SM120) & 0 \\
+13 & 276--292 & 17 & 780,419 & 682 & 181,602,083,128 & 4 & 4067.5 & RTX PRO 6000 (SM120) & 0 \\
+14 & 293--309 & 17 & 735,272 & 2,826 & 195,184,575,264 & 4 & 11459.1 & NVIDIA L4 (SM89) & 0 \\
+15 & 310--326 & 17 & 786,424 & 33 & 165,305,118,544 & 4 & 7704.8 & RTX 5070 Ti (SM120) & 0 \\
+16 & 327--343 & 17 & 781,618 & 32 & 193,049,122,254 & 5 & 4339.7 & RTX PRO 6000 (SM120) & 0 \\
+17 & 344--360 & 17 & 657,559 & 11 & 159,461,373,710 & 5 & 4943.9 & RTX 5070 Ti (SM120) & 0 \\
+18 & 361--377 & 17 & 746,251 & 46 & 185,919,343,690 & 4 & 5676.6 & RTX 5070 Ti (SM120) & 0 \\
+19 & 378--394 & 17 & 789,362 & 2,181 & 167,250,106,884 & 4 & 3716.0 & RTX PRO 6000 (SM120) & 0 \\
+20 & 395--411 & 17 & 735,913 & 1,458 & 208,558,118,174 & 4 & 6131.5 & RTX 5070 Ti (SM120) & 0 \\
+21 & 412--428 & 17 & 773,300 & 3,486 & 150,687,042,779 & 4 & 9064.5 & NVIDIA L4 (SM89) & 0 \\
+22 & 429--445 & 17 & 782,419 & 753 & 165,979,812,512 & 4 & 3745.9 & RTX PRO 6000 (SM120) & 0 \\
+23 & 446--463 & 18 & 784,174 & 804 & 169,954,928,056 & 4 & 5489.2 & RTX 5070 Ti (SM120) & 0 \\
+24 & 464--481 & 18 & 843,951 & 2,834 & 171,998,202,753 & 4 & 5562.6 & RTX 5070 Ti (SM120) & 0 \\
+25 & 482--499 & 18 & 787,033 & 2,927 & 166,669,806,438 & 3 & 3708.8 & RTX PRO 6000 (SM120) & 0 \\
+26 & 500--516 & 17 & 656,008 & 16 & 147,933,342,203 & 3 & 4608.7 & RTX 5070 Ti (SM120) & 0 \\
+27 & 517--535 & 19 & 810,699 & 2,434 & 193,487,936,588 & 3 & 10792.4 & NVIDIA L4 (SM89) & 0 \\
+28 & 536--553 & 18 & 835,221 & 4,985 & 149,374,875,471 & 4 & 3410.6 & RTX PRO 6000 (SM120) & 0 \\
+29 & 554--572 & 19 & 831,272 & 2,870 & 130,288,449,835 & 3 & 7854.4 & NVIDIA L4 (SM89) & 0 \\
+30 & 573--591 & 19 & 884,735 & 1,433 & 149,315,444,168 & 3 & 9147.7 & NVIDIA L4 (SM89) & 0 \\
+31 & 592--610 & 19 & 888,522 & 3,495 & 149,346,615,846 & 3 & 8915.1 & NVIDIA L4 (SM89) & 0 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\clearpage
+\begin{table}[!htbp]
+\centering
+\caption{Pure Type-C Equal-Work Shards \texttt{32}--\texttt{63} (Hardness-Sorted Ranks $611$--$2580$).}\label{tab:shards-b}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}ccrrrrrrlr@{}}
+\toprule
+\textbf{Shard} & \textbf{Ranks} & \textbf{Orbits} & \textbf{Total Pairs} & \textbf{0-DFS Kills} & \textbf{DFS Nodes} & \textbf{Max $d$} & \textbf{Time (s)} & \textbf{GPU Device} & \textbf{Sols} \\
+\midrule
+32 & 611--629 & 19 & 821,608 & 2,184 & 144,177,622,343 & 3 & 3263.1 & RTX PRO 6000 (SM120) & 0 \\
+33 & 630--649 & 20 & 862,867 & 4,878 & 145,434,824,806 & 4 & 3380.5 & RTX PRO 6000 (SM120) & 0 \\
+34 & 650--669 & 20 & 895,809 & 4,669 & 121,508,414,348 & 4 & 2974.2 & RTX PRO 6000 (SM120) & 0 \\
+35 & 670--689 & 20 & 858,850 & 2,823 & 134,157,350,595 & 3 & 3169.0 & RTX PRO 6000 (SM120) & 0 \\
+36 & 690--710 & 21 & 856,933 & 5,495 & 106,765,776,152 & 3 & 5374.9 & A100-SXM4-40GB (SM80) & 0 \\
+37 & 711--732 & 22 & 924,336 & 4,089 & 138,953,435,838 & 3 & 3288.4 & RTX PRO 6000 (SM120) & 0 \\
+38 & 733--753 & 21 & 828,967 & 2,542 & 120,011,795,088 & 3 & 5771.6 & A100-SXM4-40GB (SM80) & 0 \\
+39 & 754--775 & 22 & 908,256 & 5,504 & 125,487,938,142 & 3 & 3002.8 & RTX PRO 6000 (SM120) & 0 \\
+40 & 776--798 & 23 & 979,188 & 7,281 & 146,686,530,864 & 3 & 7075.1 & A100-SXM4-40GB (SM80) & 0 \\
+41 & 799--821 & 23 & 946,466 & 854 & 126,051,966,188 & 3 & 3112.7 & RTX PRO 6000 (SM120) & 0 \\
+42 & 822--845 & 24 & 1,027,039 & 4,375 & 156,806,911,717 & 3 & 7651.7 & A100-SXM4-40GB (SM80) & 0 \\
+43 & 846--869 & 24 & 957,055 & 4,296 & 122,296,607,074 & 3 & 2952.2 & RTX PRO 6000 (SM120) & 0 \\
+44 & 870--894 & 25 & 1,061,283 & 5,355 & 133,046,931,870 & 3 & 6454.6 & A100-SXM4-40GB (SM80) & 0 \\
+45 & 895--920 & 26 & 1,063,395 & 5,754 & 141,958,513,020 & 3 & 3280.6 & RTX PRO 6000 (SM120) & 0 \\
+46 & 921--947 & 27 & 1,079,928 & 1,368 & 110,060,440,339 & 3 & 2622.5 & RTX PRO 6000 (SM120) & 0 \\
+47 & 948--975 & 28 & 1,105,351 & 6,530 & 122,236,274,993 & 3 & 2845.1 & RTX PRO 6000 (SM120) & 0 \\
+48 & 976--1004 & 29 & 1,135,739 & 6,473 & 106,566,731,883 & 3 & 2520.9 & RTX PRO 6000 (SM120) & 0 \\
+49 & 1005--1034 & 30 & 1,140,527 & 6,820 & 126,011,677,639 & 3 & 2831.8 & RTX PRO 6000 (SM120) & 0 \\
+50 & 1035--1066 & 32 & 1,213,516 & 10,769 & 132,094,425,179 & 3 & 4195.5 & RTX 5070 Ti (SM120) & 0 \\
+51 & 1067--1099 & 33 & 1,177,939 & 3,256 & 111,513,072,756 & 3 & 2557.8 & RTX PRO 6000 (SM120) & 0 \\
+52 & 1100--1135 & 36 & 1,268,454 & 12,008 & 122,403,152,443 & 3 & 2838.4 & RTX PRO 6000 (SM120) & 0 \\
+53 & 1136--1173 & 38 & 1,299,149 & 16,378 & 121,294,544,545 & 3 & 2708.1 & RTX PRO 6000 (SM120) & 0 \\
+54 & 1174--1214 & 41 & 1,471,489 & 12,725 & 115,375,653,729 & 3 & 3658.8 & RTX 5070 Ti (SM120) & 0 \\
+55 & 1215--1258 & 44 & 1,421,899 & 12,638 & 115,292,409,164 & 3 & 2630.6 & RTX PRO 6000 (SM120) & 0 \\
+56 & 1259--1306 & 48 & 1,624,468 & 15,214 & 117,447,042,736 & 3 & 3665.3 & RTX 5070 Ti (SM120) & 0 \\
+57 & 1307--1360 & 54 & 1,685,260 & 16,236 & 103,143,709,234 & 3 & 3232.8 & RTX 5070 Ti (SM120) & 0 \\
+58 & 1361--1421 & 61 & 1,859,468 & 15,850 & 107,095,260,698 & 3 & 16985.0 & Tesla T4 (SM75) & 0 \\
+59 & 1422--1492 & 71 & 2,035,032 & 31,158 & 103,837,314,287 & 3 & 16875.0 & Tesla T4 (SM75) & 0 \\
+60 & 1493--1580 & 88 & 2,389,947 & 31,463 & 99,098,699,300 & 3 & 14776.7 & Tesla T4 (SM75) & 0 \\
+61 & 1581--1696 & 116 & 2,829,877 & 44,369 & 99,164,061,195 & 3 & 14723.4 & Tesla T4 (SM75) & 0 \\
+62 & 1697--1891 & 195 & 4,100,570 & 76,376 & 99,558,388,721 & 3 & 12648.5 & Tesla T4 (SM75) & 0 \\
+63 & 1892--2580 & 689 & 6,719,283 & 145,843 & 62,361,281,524 & 3 & 5659.2 & Tesla T4 (SM75) & 0 \\
+\midrule
+\textbf{00--63} & \textbf{0--2580} & \textbf{2,581} & \textbf{74,102,730} & \textbf{563,222} & \textbf{9,704,746,800,981} & \textbf{5} & \textbf{386,674.5} & \textbf{5-GPU Fleet (107.41 h)} & \textbf{0} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\end{document}

@@ -1,0 +1,21 @@
+{
+  "shard_id": 44,
+  "rank_start": 870,
+  "rank_end": 894,
+  "orbits_closed": 25,
+  "pairs_total": 1061283,
+  "pgraph_kills": 0,
+  "bridge_kills": 5355,
+  "empty_slot_kills": 0,
+  "pairs_entered_dfs": 1055928,
+  "dfs_nodes": 133046931870,
+  "max_depth": 3,
+  "solutions": 0,
+  "depth_hits": [973760388,858130565,16899553331,845507,0,0,0,0,0,0,0],
+  "rp0_filter_s": 0.003,
+  "hoist_s": 0.262,
+  "solve_s": 6454.385,
+  "elapsed_s": 6454.653,
+  "peak_vram_mib": 1843.94,
+  "gpu_name": "NVIDIA A100-SXM4-40GB"
+}

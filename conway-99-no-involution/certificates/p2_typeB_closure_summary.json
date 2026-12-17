@@ -1,0 +1,18 @@
+{
+  "sector": "TypeB",
+  "orbits_total": 428,
+  "orbits_pigeonhole_Erest": 76,
+  "orbits_gpu_closed": 352,
+  "pairs_closed_total": 190984,
+  "pgraph_kills": 0,
+  "bridge_kills": 3412,
+  "empty_slot_kills": 0,
+  "pairs_entered_dfs": 187572,
+  "dfs_nodes_total": 558032175870,
+  "max_depth_reached": 5,
+  "solutions_12row": 0,
+  "hoist_s_total": 3.86,
+  "solve_s_total": 13118.755,
+  "peak_vram_mib": 1884.0,
+  "exhaustive_nB_eq_0_proved": true
+}
