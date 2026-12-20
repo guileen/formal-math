@@ -1,6 +1,7 @@
 # formal-math
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25232966.svg)](https://doi.org/10.5281/zenodo.25232966)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 **Machine-checked algebraic obstructions, rational Farkas refutations, explicit frontier constructions, and Bare Lean 4.36.0 kernel verifications.**
 
@@ -88,5 +89,5 @@ make verify-lean LEAN=/path/to/lean
 
 - **Author / Maintainer:** Lin Gui (`guileen@gmail.com`)
 - **Permanent Archive (Zenodo v1.0.2):** [`10.5281/zenodo.25232966`](https://doi.org/10.5281/zenodo.25232966) (Concept DOI, all versions: [`10.5281/zenodo.25216217`](https://doi.org/10.5281/zenodo.25216217))
-- **Code & Lean Proofs:** MIT License (see [`LICENSE`](LICENSE))
+- **Code & Lean Proofs:** MIT + NO CLAUDE License (`MITNC-1.0`, `LicenseRef-MITNC-1.0`; see [`LICENSE`](LICENSE))
 - **Manuscripts & Certificate Data (`*/paper/`, `*/certificates/`):** CC BY 4.0 (see [`LICENSE-CONTENT`](LICENSE-CONTENT))

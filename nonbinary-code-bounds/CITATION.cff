@@ -18,7 +18,7 @@ identifiers:
     value: "10.5281/zenodo.25216217"
     description: "Zenodo concept DOI (all versions)"
 repository-code: "https://github.com/guileen/formal-math/tree/main/nonbinary-code-bounds"
-license: "MIT"
+license-url: "https://github.com/guileen/formal-math/blob/main/nonbinary-code-bounds/LICENSE"
 keywords:
   - "non-binary codes"
   - "Delsarte linear programming"

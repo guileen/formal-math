@@ -134,7 +134,7 @@ hadamard-wreath-t271/
 
 ## Licensing
 
-- **Code (`c_verifiers/`, `scripts/`, `lean/`, `Makefile`)**: Licensed under the **MIT License** (see [`LICENSE`](LICENSE)).
+- **Code (`c_verifiers/`, `scripts/`, `lean/`, `Makefile`)**: Licensed under the **MIT + NO CLAUDE License (`MITNC-1.0`)** (see [`LICENSE`](LICENSE)).
 - **Manuscript & Certificate Data (`paper/`, `certificates/`)**: Licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
 
 ---

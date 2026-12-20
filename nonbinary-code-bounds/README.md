@@ -86,7 +86,7 @@ Expected Lean audit: exit code `0`, **0 warnings**, **0 Mathlib**, **0 `sorryAx`
 
 ## Directory Layout
 
-- `CITATION.cff` & `LICENSE` — Software/article citation metadata (CFF 1.2.0) and MIT / CC BY 4.0 dual licensing.
+- `CITATION.cff` & `LICENSE` — Software/article citation metadata (CFF 1.2.0) and MITNC-1.0 / CC BY 4.0 dual licensing.
 - `lean/qary_farkas_master.lean` — Self-contained Bare Lean 4.36.0 master proof (3,146 lines, 42 audited theorems: 11 integer norm lemmas + 31 conditional Farkas refutations).
 - `lean/lean_verify.log` — Captured `lean` compilation and `#print axioms` audit output.
 - `certificates/` — Exact rational JSON Farkas certificates for `q = 3, 4, 5` (59 certificates total: 31 Brouwer record breaks + 28 auxiliary LP-floor sweep certificates).
@@ -99,7 +99,7 @@ Expected Lean audit: exit code `0`, **0 warnings**, **0 Mathlib**, **0 `sorryAx`
 
 ## Licensing
 
-- **Code (`c_pricer/`, `scripts/`, `lean/`)**: Licensed under the **MIT License** (see [`LICENSE`](LICENSE)).
+- **Code (`c_pricer/`, `scripts/`, `lean/`)**: Licensed under the **MIT + NO CLAUDE License (`MITNC-1.0`)** (see [`LICENSE`](LICENSE)).
 - **Manuscript & Certificate Data (`paper/`, `certificates/`)**: Licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
 
 ---

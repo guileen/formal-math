@@ -18,7 +18,7 @@ identifiers:
     value: "10.5281/zenodo.25216217"
     description: "Zenodo concept DOI (all versions)"
 repository-code: "https://github.com/guileen/formal-math/tree/main/hadamard-wreath-t271"
-license: "MIT"
+license-url: "https://github.com/guileen/formal-math/blob/main/hadamard-wreath-t271/LICENSE"
 keywords:
   - "circulant T-matrices"
   - "Hadamard matrices"

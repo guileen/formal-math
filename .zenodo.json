@@ -2,7 +2,7 @@
   "title": "formal-math: Machine-Checked Algebraic Obstructions, Rational Farkas Refutations, Explicit Frontier Constructions, and Bare Lean 4.36.0 Kernel Verifications",
   "upload_type": "software",
   "access_right": "open",
-  "license": "MIT",
+  "notes": "Code and Lean 4 proofs are licensed under the MIT + NO CLAUDE License (MITNC-1.0, SPDX: LicenseRef-MITNC-1.0; see LICENSE). Manuscripts and certificate data are licensed under CC BY 4.0 (see LICENSE-CONTENT).",
   "creators": [
     {
       "name": "Gui, Lin",
